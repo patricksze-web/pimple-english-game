@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (超大臉·立體痛叫版)</title>
+<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (右側長欄筆記版)</title>
 <style>
   :root {
     --skin-base: #ffd4b2;
@@ -43,7 +43,7 @@
     justify-content: space-between;
     align-items: center;
     padding: 8px 16px;
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.8);
     backdrop-filter: blur(10px);
     border-radius: 0 0 20px 20px;
     box-shadow: 0 4px 15px rgba(255, 105, 135, 0.15);
@@ -92,7 +92,7 @@
   }
   .btn-speak:hover { transform: scale(1.1); }
 
-  /* 超大臉部畫布 (極限尺寸 420px × 520px) */
+  /* 超大臉部畫布 (始終居中) */
   .face-area {
     position: relative;
     width: 100%;
@@ -165,7 +165,7 @@
   .eye.r { right: 80px; }
   .pupil { width: 20px; height: 20px; background: #1a120b; border-radius: 50%; position: relative; }
   .pupil::after { content: ''; position: absolute; top: 3px; left: 4px; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
-  
+
   .face.pain .eye {
     height: 8px; top: 195px; background: #4a3525; border-radius: 8px;
   }
@@ -331,7 +331,9 @@
     100% { height: 95px; opacity: 0; }
   }
 
-  /* 底部已學筆記面板 */
+  /* ==========================================================
+     已學筆記面板：電腦端自動靠至最右側且表框長版化
+     ========================================================== */
   .history-box {
     width: 94%;
     max-width: 480px;
@@ -347,8 +349,9 @@
   .hb-head {
     display: flex; justify-content: space-between; align-items: center; font-size: 13px;
     font-weight: 800; color: #d81b60; margin-bottom: 8px;
+    flex-wrap: wrap; gap: 6px;
   }
-  .hb-actions { display: flex; gap: 8px; }
+  .hb-actions { display: flex; gap: 6px; }
   .hb-btn {
     padding: 5px 10px; font-size: 11px; font-weight: 800; border: none; border-radius: 10px;
     cursor: pointer; color: #fff; background: #3f51b5; transition: opacity 0.12s;
@@ -361,6 +364,37 @@
     border-left: 4px solid #ff4081;
   }
   .hb-spk { background: none; border: none; color: #3f51b5; cursor: pointer; font-size: 14px; }
+
+  /* 電腦寬螢幕排版：置於最右方，表框拉長，巨臉與單字卡維持完全居中 */
+  @media (min-width: 980px) {
+    .history-box {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      bottom: 18px;
+      width: 320px;
+      max-width: 340px;
+      height: calc(100vh - 36px);
+      max-height: calc(100vh - 36px);
+      margin: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 30px rgba(233, 30, 99, 0.15);
+    }
+    #recList {
+      flex: 1;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+    #recList::-webkit-scrollbar {
+      width: 6px;
+    }
+    #recList::-webkit-scrollbar-thumb {
+      background: #f8bbd0;
+      border-radius: 6px;
+    }
+  }
 </style>
 </head>
 <body>
@@ -372,7 +406,7 @@
   <button class="btn-add" id="btnAddPimple">✨ 瘋狂生痘 (+3)</button>
 </div>
 
-<!-- 當前生字學習卡片 -->
+<!-- 當前生字學習卡片 (居中) -->
 <div class="word-card" id="wordCard">
   <div class="wc-left">
     <div class="wc-title">
@@ -385,7 +419,7 @@
   <button class="btn-speak" id="btnVoice" title="真人發音">🔊</button>
 </div>
 
-<!-- 超大立體軟膠臉畫布 -->
+<!-- 超大立體軟膠臉畫布 (居中保持不變) -->
 <div class="face-area">
   <div class="ear l"></div>
   <div class="ear r"></div>
@@ -403,7 +437,7 @@
   </div>
 </div>
 
-<!-- 已解鎖筆記與匯出 -->
+<!-- 電腦端靠最右側·長表框詞彙筆記面板 -->
 <div class="history-box">
   <div class="hb-head">
     <span>📖 已學單詞筆記 (<span id="recCount">0</span>)</span>

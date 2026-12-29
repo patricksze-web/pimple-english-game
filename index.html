@@ -6,15 +6,15 @@
 <title>Pop & Learn! 捏捏脆脆爆痘英語大作戰</title>
 <style>
   :root {
---skin-base: #ffdfc4;
---skin-shadow: #eab082;
---skin-highlight: #fff3e6;
+    --skin-base: #ffdfc4;
+    --skin-shadow: #eab082;
+    --skin-highlight: #fff3e6;
   }
   * {
     box-sizing: border-box;
     user-select: none;
--webkit-user-select: none;
--webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
   body {
     margin: 0; padding: 0;
@@ -792,11 +792,9 @@ document.getElementById('btnSpawnMore').addEventListener('click', () => {
 // 匯出 CSV (包含真實例句)
 document.getElementById('btnExportCSV').addEventListener('click', () => {
   if (!learnedWords.length) return alert('請先捏爆暗瘡學習單字！');
-  let csv = '\uFEFF序號,英文單字,詞性,中文解釋,真實英文例句
-';
+  let csv = '\uFEFF序號,英文單字,詞性,中文解釋,真實英文例句\n';
   learnedWords.forEach((w, idx) => {
-    csv += `${idx + 1},"${w.word}","${w.pos}","${w.zh}","${w.ex.replace(/"/g, '""')}"
-`;
+    csv += `${idx + 1},"${w.word}","${w.pos}","${w.zh}","${w.ex.replace(/"/g, '""')}"\n`;
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
@@ -807,9 +805,7 @@ document.getElementById('btnExportCSV').addEventListener('click', () => {
 // 複製剪貼簿
 document.getElementById('btnCopyNotes').addEventListener('click', () => {
   if (!learnedWords.length) return alert('尚未解鎖任何單字！');
-  const txt = learnedWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) ${w.zh}
-   Example: ${w.ex}`).join('
-');
+  const txt = learnedWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) ${w.zh}\n   Example: ${w.ex}`).join('\n');
   navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${learnedWords.length} 個單字及真實例句！`));
 });
 
@@ -821,3 +817,4 @@ setInterval(spawnPimple, 2000);
 </script>
 </body>
 </html>
+

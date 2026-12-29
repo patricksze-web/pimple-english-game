@@ -12,7 +12,7 @@
         }
         body {
             margin: 0;
-            padding: 15px 10px;
+            padding: 15px 10px 30px;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
             min-height: 100vh;
@@ -24,11 +24,11 @@
         header {
             text-align: center;
             color: #3b1f1d;
-            margin-bottom: 8px;
+            margin-bottom: 12px;
         }
         h1 {
-            margin: 0 0 4px 0;
-            font-size: 1.7rem;
+            margin: 0 0 6px 0;
+            font-size: 1.8rem;
             text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
         }
         .stats-bar {
@@ -36,35 +36,50 @@
             gap: 12px;
             justify-content: center;
             align-items: center;
-            margin-top: 4px;
+            flex-wrap: wrap;
         }
         .scoreboard {
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: bold;
-            background: rgba(255, 255, 255, 0.85);
-            padding: 5px 16px;
+            background: rgba(255, 255, 255, 0.88);
+            padding: 5px 14px;
             border-radius: 20px;
             box-shadow: 0 2px 8px rgba(0,0,0,0.08);
             color: #4a211e;
         }
 
+        /* 雙欄佈局：左側遊戲主體，右側詞彙記錄 */
+        .game-layout {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: flex-start;
+            gap: 24px;
+            width: 100%;
+            max-width: 820px;
+            margin-top: 5px;
+        }
+
+        .face-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
         /* 自訂手指捏暗瘡游標 (Custom Pinch Fingers Cursor) */
-        /* 準備捏擠狀態：兩指就位 */
         #face-canvas, .pimple {
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><g transform="rotate(-15 19 19)"><ellipse cx="10" cy="19" rx="8" ry="5.5" fill="%23fcd2ad" stroke="%23a86234" stroke-width="1.8"/><path d="M4 16.5 Q8 16.5 8 19 Q8 21.5 4 21.5" fill="%23fff1e3" stroke="%23a86234" stroke-width="1"/><ellipse cx="28" cy="19" rx="8" ry="5.5" fill="%23fcd2ad" stroke="%23a86234" stroke-width="1.8"/><path d="M34 16.5 Q30 16.5 30 19 Q30 21.5 34 21.5" fill="%23fff1e3" stroke="%23a86234" stroke-width="1"/><circle cx="19" cy="19" r="2.5" fill="%23ff382e" opacity="0.85"/></g></svg>') 19 19, crosshair !important;
         }
 
-        /* 按下捏住狀態：兩指緊密捏死、指尖用力發紅充血 */
         #face-canvas:active, .pimple:active, .pimple.pressing {
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><g transform="rotate(-15 19 19)"><ellipse cx="13" cy="19" rx="7.5" ry="5" fill="%23ff9e92" stroke="%239e2e21" stroke-width="2"/><path d="M7 16.5 Q10.5 16.5 10.5 19 Q10.5 21.5 7 21.5" fill="%23ffe4de" stroke="%239e2e21" stroke-width="1"/><ellipse cx="25" cy="19" rx="7.5" ry="5" fill="%23ff9e92" stroke="%239e2e21" stroke-width="2"/><path d="M31 16.5 Q27.5 16.5 27.5 19 Q27.5 21.5 31 21.5" fill="%23ffe4de" stroke="%239e2e21" stroke-width="1"/><circle cx="19" cy="19" r="3.2" fill="%23fff176" stroke="%23d50000" stroke-width="1.6"/></g></svg>') 19 19, pointer !important;
         }
 
-        /* 放大後的臉部主畫布 (380px x 480px) */
+        /* 臉部畫布 (380px x 480px) */
         #face-canvas {
             position: relative;
             width: 380px;
             height: 480px;
-            max-width: 95vw;
             background: #ffe3c2;
             border-radius: 190px 190px 220px 220px;
             box-shadow: 0 18px 40px rgba(0,0,0,0.2), inset 0 -15px 30px rgba(232, 137, 105, 0.28);
@@ -74,7 +89,6 @@
             transition: transform 0.05s ease;
         }
 
-        /* 劇烈震屏動態特效 */
         .face-shake {
             animation: violentShake 0.22s cubic-bezier(.36,.07,.19,.97) both;
         }
@@ -87,7 +101,7 @@
             100% { transform: translate(0, 0) rotate(0deg) scale(1); }
         }
 
-        /* 卡通五官裝飾（適配大臉） */
+        /* 卡通五官裝飾 */
         .blush {
             position: absolute;
             top: 260px;
@@ -133,7 +147,7 @@
             border-radius: 0 0 28px 28px;
         }
 
-        /* 暗瘡物件 */
+        /* 暗瘡造型與動態 */
         .pimple {
             position: absolute;
             border-radius: 50%;
@@ -143,7 +157,6 @@
             animation: pimpleBreathe 2s infinite ease-in-out;
         }
 
-        /* 按下捏住時的劇烈充血膨脹與高頻顫抖 */
         .pimple:active, .pimple.pressing {
             transform: translate(-50%, -50%) scale(1.38) rotate(4deg);
             filter: brightness(1.25) contrast(1.15);
@@ -161,7 +174,7 @@
             100% { transform: translate(-48%, -52%) scale(1.42) skewY(-2deg); }
         }
 
-        /* 爆裂衝擊波環 */
+        /* 爆裂物理與流膿 */
         .shockwave {
             position: absolute;
             border-radius: 50%;
@@ -175,7 +188,6 @@
             100% { width: 150px; height: 150px; opacity: 0; border-width: 1px; }
         }
 
-        /* 爆汁噴發粒子 */
         .particle {
             position: absolute;
             border-radius: 50%;
@@ -188,7 +200,6 @@
             100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15); }
         }
 
-        /* 逼真濃稠流膿特效 (Pus Drips) */
         .pus-drip {
             position: absolute;
             background: linear-gradient(to bottom, rgba(255, 255, 220, 0.98) 0%, rgba(255, 242, 120, 0.92) 55%, rgba(255, 215, 30, 0.85) 100%);
@@ -205,7 +216,6 @@
             100% { height: 65px; opacity: 0; transform: translateY(42px) scaleX(0.7); }
         }
 
-        /* 痘疤殘留印記 */
         .zit-mark {
             position: absolute;
             border-radius: 50%;
@@ -219,6 +229,158 @@
             0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
             100% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
         }
+
+        /* ==================== 右側已學詞彙看板 ==================== */
+        .sidebar-column {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(8px);
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            height: 480px;
+            border: 2px solid #fff;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #fce3de;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        .sidebar-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #9c2522;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .badge-counter {
+            background: #ff5e62;
+            color: white;
+            font-size: 0.78rem;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: bold;
+        }
+
+        /* 匯出操作按鈕區 */
+        .action-btns {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .btn-export, .btn-copy {
+            flex: 1;
+            padding: 8px 6px;
+            border: none;
+            border-radius: 10px;
+            font-size: 0.82rem;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            transition: all 0.15s;
+        }
+        .btn-export {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            box-shadow: 0 3px 8px rgba(16, 185, 129, 0.35);
+        }
+        .btn-export:hover { filter: brightness(1.08); }
+        .btn-export:active { transform: scale(0.96); }
+
+        .btn-copy {
+            background: #fff;
+            color: #475569;
+            border: 1px solid #cbd5e1;
+        }
+        .btn-copy:hover { background: #f8fafc; }
+        .btn-copy:active { transform: scale(0.96); }
+
+        /* 詞彙滾動清單 */
+        .vocab-list-box {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        /* 自訂滾動條 */
+        .vocab-list-box::-webkit-scrollbar { width: 5px; }
+        .vocab-list-box::-webkit-scrollbar-thumb { background: #ffc2bb; border-radius: 10px; }
+
+        .empty-hint {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.88rem;
+            margin-top: 130px;
+            line-height: 1.5;
+        }
+
+        .history-item {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 10px 12px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border-left: 4px solid #ff6b6b;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideIn 0.25s ease-out;
+            user-select: text;
+            -webkit-user-select: text;
+        }
+        @keyframes slideIn {
+            0% { opacity: 0; transform: translateX(20px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+        .item-info {
+            flex: 1;
+        }
+        .item-word-line {
+            display: flex;
+            align-items: baseline;
+            gap: 6px;
+        }
+        .item-word {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #b91c1c;
+        }
+        .item-phonetic {
+            font-size: 0.78rem;
+            color: #64748b;
+        }
+        .item-meaning {
+            font-size: 0.85rem;
+            color: #334155;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+        .mini-speaker {
+            background: #fff1f1;
+            border: 1px solid #ffd8d8;
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+            margin-left: 6px;
+        }
+        .mini-speaker:active { transform: scale(0.9); }
 
         /* 單詞學習彈窗卡片 */
         #vocab-card {
@@ -286,6 +448,7 @@
             line-height: 1.45;
             margin-bottom: 20px;
             text-align: left;
+            user-select: text;
         }
         .card-btn {
             background: linear-gradient(135deg, #ff5e62, #ff9966);
@@ -300,9 +463,7 @@
             transition: transform 0.15s;
             width: 100%;
         }
-        .card-btn:active {
-            transform: scale(0.96);
-        }
+        .card-btn:active { transform: scale(0.96); }
         .audio-btn {
             background: #fff1f1;
             border: 1px solid #ffd4d4;
@@ -322,6 +483,20 @@
             font-size: 0.88rem;
             color: #4a211e;
             font-weight: 600;
+            text-align: center;
+        }
+
+        /* 響應式佈局：在手機端自動轉為上下堆疊 */
+        @media (max-width: 760px) {
+            .game-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+            .sidebar-column {
+                width: 380px;
+                max-width: 95vw;
+                height: 280px;
+            }
         }
     </style>
 </head>
@@ -331,30 +506,56 @@
         <h1>💥 Pop & Learn! 爆痘學英語</h1>
         <div class="stats-bar">
             <div class="scoreboard">已消滅痘痘：<span id="pop-count">0</span></div>
-            <div class="scoreboard">詞庫容量：<span id="total-words">100</span> 核心動詞</div>
+            <div class="scoreboard">詞庫容量：100 核心動詞</div>
         </div>
     </header>
 
-    <main>
-        <div id="face-canvas">
-            <div class="eye left"></div>
-            <div class="eye right"></div>
-            <div class="blush left"></div>
-            <div class="blush right"></div>
-            <div class="nose"></div>
-            <div class="mouth"></div>
-            <!-- 動態暗瘡生成區 -->
+    <div class="game-layout">
+        <!-- 左側：大臉暗瘡遊戲區 -->
+        <div class="face-column">
+            <div id="face-canvas">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="blush left"></div>
+                <div class="blush right"></div>
+                <div class="nose"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="tip">🤏 游標即手指！長按蓄壓，鬆開瞬間爆炸噴發流膿！</div>
         </div>
-    </main>
 
-    <div class="tip">🤏 游標即手指！長按按住積蓄壓力，放手瞬間大爆發流膿！</div>
+        <!-- 右側：已學動詞清單與匯出面板 -->
+        <div class="sidebar-column">
+            <div class="sidebar-header">
+                <div class="sidebar-title">
+                    📝 已學動詞筆記
+                    <span class="badge-counter" id="learned-badge">0</span>
+                </div>
+            </div>
+
+            <div class="action-btns">
+                <button class="btn-export" onclick="exportToCSV()" title="匯出 Excel 可開啟的 CSV 格式">
+                    📥 匯出 Excel (CSV)
+                </button>
+                <button class="btn-copy" onclick="copyVocabText()" title="一鍵複製已學單字文字">
+                    📋 複製單詞
+                </button>
+            </div>
+
+            <div class="vocab-list-box" id="vocab-history-list">
+                <div class="empty-hint" id="empty-hint">
+                    尚未捏爆任何痘痘！<br>點擊或長按左邊暗瘡開始累積單字吧 💆
+                </div>
+            </div>
+        </div>
+    </div>
 
     <!-- 學習卡片彈窗 -->
     <div id="vocab-card">
         <div class="tag-badge">中學高頻必備動詞 (Verb)</div>
         <div class="vocab-word">
             <span id="card-word">Enhance</span>
-            <button class="audio-btn" onclick="speakWord()" title="播放發音">🔊</button>
+            <button class="audio-btn" onclick="speakCurrentWord()" title="播放發音">🔊</button>
         </div>
         <div class="vocab-phonetic" id="card-phonetic">v. /ɪnˈhæns/</div>
         <div class="vocab-meaning" id="card-meaning">增強、提高、提升</div>
@@ -363,7 +564,7 @@
     </div>
 
     <script>
-        // 100 個中學生必修核心動詞（含音標、繁體中文釋義、地道例句）
+        // 100 個中學生必修核心動詞
         const vocabList = [
             { word: "Achieve", phonetic: "v. /əˈtʃiːv/", meaning: "達成、實現、取得", sentence: "She worked diligently to achieve her academic goals." },
             { word: "Acquire", phonetic: "v. /əˈkwaɪər/", meaning: "獲得、學到、購得", sentence: "Students acquire language skills faster through daily practice." },
@@ -473,12 +674,17 @@
         ];
 
         let popCount = 0;
-        let currentWord = "";
+        let currentItem = null;
+        const learnedWordsList = []; // 玩家已捏爆解鎖的單字物件清單
+
         const face = document.getElementById('face-canvas');
         const countDisplay = document.getElementById('pop-count');
         const card = document.getElementById('vocab-card');
+        const historyContainer = document.getElementById('vocab-history-list');
+        const learnedBadge = document.getElementById('learned-badge');
+        const emptyHint = document.getElementById('empty-hint');
 
-        // Web Audio API：強化立體多層次大音量解壓爆破音效
+        // Web Audio API：立體聲三層大音量解壓爆破音效
         let audioCtx = null;
         function playEpicPopSound() {
             if (!audioCtx) {
@@ -490,40 +696,34 @@
 
             const now = audioCtx.currentTime;
 
-            // 1. 低音重擊層 (Thump / Sub Bass) - 模擬皮下擠破的衝擊感
+            // 1. 低音重擊層
             const bassOsc = audioCtx.createOscillator();
             const bassGain = audioCtx.createGain();
             bassOsc.type = 'sine';
             bassOsc.frequency.setValueAtTime(140, now);
             bassOsc.frequency.exponentialRampToValueAtTime(32, now + 0.18);
-
-            bassGain.gain.setValueAtTime(2.2, now); // 大音量
+            bassGain.gain.setValueAtTime(2.2, now);
             bassGain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
-
             bassOsc.connect(bassGain);
             bassGain.connect(audioCtx.destination);
-
             bassOsc.start(now);
             bassOsc.stop(now + 0.18);
 
-            // 2. 高音破皮爽裂層 (Snap / Pop)
+            // 2. 高音破皮爽裂層
             const popOsc = audioCtx.createOscillator();
             const popGain = audioCtx.createGain();
             popOsc.type = 'triangle';
             popOsc.frequency.setValueAtTime(280, now);
             popOsc.frequency.exponentialRampToValueAtTime(950, now + 0.04);
             popOsc.frequency.exponentialRampToValueAtTime(80, now + 0.15);
-
             popGain.gain.setValueAtTime(2.0, now);
             popGain.gain.exponentialRampToValueAtTime(0.01, now + 0.15);
-
             popOsc.connect(popGain);
             popGain.connect(audioCtx.destination);
-
             popOsc.start(now);
             popOsc.stop(now + 0.15);
 
-            // 3. 液體爆汁聲 (Squelch Noise Layer)
+            // 3. 液體爆汁噴發聲
             const bufferSize = audioCtx.sampleRate * 0.08;
             const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
             const output = noiseBuffer.getChannelData(0);
@@ -545,21 +745,19 @@
             whiteNoise.connect(filter);
             filter.connect(noiseGain);
             noiseGain.connect(audioCtx.destination);
-
             whiteNoise.start(now);
         }
 
-        // 觸發全臉力回饋震動
+        // 觸發全臉震動
         function triggerFaceShake() {
             face.classList.remove('face-shake');
-            void face.offsetWidth; // 強制重繪
+            void face.offsetWidth;
             face.classList.add('face-shake');
             setTimeout(() => face.classList.remove('face-shake'), 250);
         }
 
-        // 生成高能噴射爆裂粒子與衝擊波
+        // 生成噴射粒子、衝擊波與流膿
         function createEpicBurstParticles(x, y) {
-            // 衝擊波環
             const ring = document.createElement('div');
             ring.className = 'shockwave';
             ring.style.left = x + 'px';
@@ -567,7 +765,6 @@
             face.appendChild(ring);
             setTimeout(() => ring.remove(), 400);
 
-            // 痘疤印記
             const mark = document.createElement('div');
             mark.className = 'zit-mark';
             mark.style.width = '20px';
@@ -577,14 +774,12 @@
             face.appendChild(mark);
             setTimeout(() => mark.remove(), 3000);
 
-            // 噴射粒子群 (白汁、黃油脂、血紅液滴、閃亮碎片)
             const colors = ['#ffffff', '#fff9a6', '#ff2e2e', '#ffeb3b', '#ffa07a'];
             const particleCount = 24;
 
             for (let i = 0; i < particleCount; i++) {
                 const p = document.createElement('div');
                 p.className = 'particle';
-
                 const size = Math.random() * 11 + 4;
                 p.style.width = size + 'px';
                 p.style.height = size + 'px';
@@ -592,28 +787,25 @@
                 p.style.left = x + 'px';
                 p.style.top = y + 'px';
 
-                // 360 度隨機爆散
                 const angle = Math.random() * Math.PI * 2;
                 const speed = Math.random() * 95 + 35;
                 p.style.setProperty('--tx', `${Math.cos(angle) * speed}px`);
-                p.style.setProperty('--ty', `${Math.sin(angle) * speed + 15}px`); // 帶一點重力下墜
+                p.style.setProperty('--ty', `${Math.sin(angle) * speed + 15}px`);
 
                 face.appendChild(p);
                 setTimeout(() => p.remove(), 650);
             }
 
-            // 逼真濃稠流膿動態 (Pus Drip)
             createPusDrip(x, y);
         }
 
-        // 生成向下流淌拉絲的濃膿
+        // 生成濃膿垂流動態
         function createPusDrip(x, y) {
-            const dripCount = Math.floor(Math.random() * 2) + 2; // 2 到 3 條膿流
+            const dripCount = Math.floor(Math.random() * 2) + 2;
             for (let d = 0; d < dripCount; d++) {
                 const drip = document.createElement('div');
                 drip.className = 'pus-drip';
-
-                const width = Math.random() * 4 + 5; // 5px ~ 9px 寬
+                const width = Math.random() * 4 + 5;
                 const offsetX = (d - (dripCount - 1) / 2) * 8 + (Math.random() * 4 - 2);
 
                 drip.style.width = width + 'px';
@@ -630,7 +822,7 @@
             const pimple = document.createElement('div');
             pimple.className = 'pimple';
 
-            const size = Math.floor(Math.random() * 18) + 32; // 32px - 50px，手感更扎實
+            const size = Math.floor(Math.random() * 18) + 32;
             const posX = Math.floor(Math.random() * 250) + 65;
             const posY = Math.floor(Math.random() * 290) + 85;
 
@@ -639,7 +831,6 @@
             pimple.style.left = `${posX}px`;
             pimple.style.top = `${posY}px`;
 
-            // 支援長按回饋與點擊釋放爆裂
             pimple.addEventListener('pointerdown', function (e) {
                 e.stopPropagation();
                 pimple.classList.add('pressing');
@@ -657,7 +848,7 @@
             face.appendChild(pimple);
         }
 
-        // 捏爆執行邏輯
+        // 捏爆邏輯
         function popPimple(elem, x, y) {
             playEpicPopSound();
             triggerFaceShake();
@@ -667,22 +858,61 @@
             popCount++;
             countDisplay.innerText = popCount;
 
-            // 從 100 個中學動詞庫中隨機挑選
+            // 隨機挑選動詞
             const item = vocabList[Math.floor(Math.random() * vocabList.length)];
-            currentWord = item.word;
+            currentItem = item;
 
+            // 記錄至已學清單中（若已有則置頂）
+            recordLearnedWord(item);
+
+            // 更新彈窗
             document.getElementById('card-word').innerText = item.word;
             document.getElementById('card-phonetic').innerText = item.phonetic;
             document.getElementById('card-meaning').innerText = item.meaning;
             document.getElementById('card-sentence').innerText = `"${item.sentence}"`;
 
             card.style.display = 'block';
-
-            // 自動以純美音標準語音朗讀
-            speakWord();
+            speakWord(item.word);
         }
 
-        // 關閉卡片並補足臉上的痘痘
+        // 記錄並將單詞渲染在右側側邊欄
+        function recordLearnedWord(item) {
+            if (emptyHint) {
+                emptyHint.style.display = 'none';
+            }
+
+            // 檢查是否已記錄過，避免重複陣列
+            const existingIndex = learnedWordsList.findIndex(w => w.word === item.word);
+            if (existingIndex !== -1) {
+                learnedWordsList.splice(existingIndex, 1);
+            }
+            learnedWordsList.unshift(item); // 最新出現在最上方
+            learnedBadge.innerText = learnedWordsList.length;
+
+            // 重新渲染右側清單
+            renderHistoryList();
+        }
+
+        function renderHistoryList() {
+            historyContainer.innerHTML = '';
+            learnedWordsList.forEach(item => {
+                const row = document.createElement('div');
+                row.className = 'history-item';
+                row.innerHTML = `
+                    <div class="item-info">
+                        <div class="item-word-line">
+                            <span class="item-word">${item.word}</span>
+                            <span class="item-phonetic">${item.phonetic}</span>
+                        </div>
+                        <div class="item-meaning">${item.meaning}</div>
+                    </div>
+                    <button class="mini-speaker" onclick="speakWord('${item.word}')" title="聆聽發音">🔊</button>
+                `;
+                historyContainer.appendChild(row);
+            });
+        }
+
+        // 關閉彈窗
         function closeCard() {
             card.style.display = 'none';
             spawnPimple();
@@ -691,15 +921,67 @@
             }
         }
 
-        // Web Speech API 自動朗讀發音
-        function speakWord() {
-            if ('speechSynthesis' in window && currentWord) {
-                window.speechSynthesis.cancel(); // 避免堆疊
-                const utter = new SpeechSynthesisUtterance(currentWord);
+        // 朗讀單詞
+        function speakCurrentWord() {
+            if (currentItem) speakWord(currentItem.word);
+        }
+
+        function speakWord(text) {
+            if ('speechSynthesis' in window && text) {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
                 utter.lang = 'en-US';
-                utter.rate = 0.85; // 稍慢標準語音，方便中學生聽清楚音節
+                utter.rate = 0.85;
                 window.speechSynthesis.speak(utter);
             }
+        }
+
+        // ==================== 匯出功能 ====================
+
+        // 1. 匯出為 Excel CSV 檔 (帶 UTF-8 BOM 防止中文亂碼)
+        function exportToCSV() {
+            if (learnedWordsList.length === 0) {
+                alert("尚未解鎖任何詞彙，請先捏爆痘痘！");
+                return;
+            }
+
+            let csvContent = "\uFEFF單詞 (Word),詞性與音標 (Phonetic),中文釋義 (Meaning),實用例句 (Sentence)\n";
+            learnedWordsList.forEach(item => {
+                const cleanWord = `"${item.word.replace(/"/g, '""')}"`;
+                const cleanPhonetic = `"${item.phonetic.replace(/"/g, '""')}"`;
+                const cleanMeaning = `"${item.meaning.replace(/"/g, '""')}"`;
+                const cleanSentence = `"${item.sentence.replace(/"/g, '""')}"`;
+                csvContent += `${cleanWord},${cleanPhonetic},${cleanMeaning},${cleanSentence}\n`;
+            });
+
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `爆痘英語筆記_${new Date().toISOString().slice(0,10)}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // 2. 一鍵複製純文字到剪貼簿
+        function copyVocabText() {
+            if (learnedWordsList.length === 0) {
+                alert("尚未解鎖任何詞彙，請先捏爆痘痘！");
+                return;
+            }
+
+            let textContent = "【Pop & Learn! 已學動詞筆記】\n\n";
+            learnedWordsList.forEach((item, idx) => {
+                textContent += `${idx + 1}. ${item.word} ${item.phonetic} - ${item.meaning}\n   例句: ${item.sentence}\n\n`;
+            });
+
+            navigator.clipboard.writeText(textContent).then(() => {
+                alert(`✅ 成功複製 ${learnedWordsList.length} 個動詞到剪貼簿！可以隨時貼上到 Word 或筆記中。`);
+            }).catch(() => {
+                alert("複製失敗，請手動選取文字。");
+            });
         }
 
         // 初始生成 3 顆痘痘

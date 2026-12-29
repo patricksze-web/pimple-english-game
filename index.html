@@ -19,7 +19,6 @@
   body {
     margin: 0; padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
-    /* 明亮開心活潑的糖果粉彩漸變底色 */
     background: radial-gradient(circle at 50% 20%, #fff0f3 0%, #ffd6e0 45%, #ffc2d1 100%);
     color: #2c3e50;
     min-height: 100vh;
@@ -28,14 +27,12 @@
     align-items: center;
     overflow-x: hidden;
     touch-action: manipulation;
-    /* 雙指預備捏擠游標 */
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(0,0,0,0.3))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,60,60,0.8)'/></g></svg>") 32 32, pointer;
   }
   body.pressing, body:active {
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 5px rgba(255,0,0,0.5))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,235,59,0.95)'/></g></svg>") 32 32, pointer;
   }
 
-  /* 頂部輕巧資訊列 */
   .top-bar {
     width: 100%;
     max-width: 520px;
@@ -62,7 +59,6 @@
   }
   .btn-add:hover { transform: scale(1.05); }
 
-  /* 單字卡片橫幅 (置中) */
   .word-card {
     width: 94%;
     max-width: 480px;
@@ -92,7 +88,6 @@
   }
   .btn-speak:hover { transform: scale(1.1); }
 
-  /* 超大臉部畫布 (正中置放) */
   .face-area {
     position: relative;
     width: 100%;
@@ -120,13 +115,11 @@
     transition: transform 0.08s ease, border-radius 0.12s ease;
   }
 
-  /* 痛苦表情變形 */
   .face.pain {
     border-radius: 53% 43% 49% 39% / 46% 56% 41% 51%;
     filter: saturate(1.3) contrast(1.05);
   }
 
-  /* 五官裝飾造型 */
   .ear {
     position: absolute; top: 200px; width: 38px; height: 85px;
     background: linear-gradient(to bottom, #ffd4b2, #e59d6e);
@@ -142,7 +135,6 @@
     z-index: 3; pointer-events: none;
   }
 
-  /* 眉毛：受壓時劇烈皺眉 (> < 痛苦夾角) */
   .brow {
     position: absolute; top: 150px; width: 75px; height: 14px;
     background: #423028; border-radius: 10px; z-index: 2; pointer-events: none;
@@ -153,7 +145,6 @@
   .face.pain .brow.l { top: 158px; transform: rotate(20deg) scaleX(0.9); }
   .face.pain .brow.r { top: 158px; transform: rotate(-20deg) scaleX(0.9); }
 
-  /* 眼睛：受壓時瞇成痛苦線條 */
   .eye {
     position: absolute; top: 180px; width: 55px; height: 38px;
     background: #fff; border-radius: 50%; border: 3.5px solid #4a3525;
@@ -171,7 +162,6 @@
   }
   .face.pain .pupil { opacity: 0; }
 
-  /* 鼻子 */
   .nose {
     position: absolute; top: 230px; left: 50%; transform: translateX(-50%);
     width: 52px; height: 62px;
@@ -181,7 +171,6 @@
     pointer-events: none; z-index: 2;
   }
 
-  /* 嘴巴：平時微笑，捏時咬牙痛苦顫抖 */
   .mouth {
     position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%);
     width: 78px; height: 28px; background: #a42828;
@@ -203,7 +192,6 @@
     100% { transform: translateX(-50%) rotate(0deg); }
   }
 
-  /* 腮紅：痛苦時充血大紅 */
   .cheek {
     position: absolute; top: 255px; width: 75px; height: 38px;
     background: radial-gradient(circle, rgba(255, 105, 115, 0.45) 0%, transparent 70%);
@@ -214,7 +202,6 @@
   .cheek.r { right: 40px; }
   .face.pain .cheek { transform: scale(1.3); opacity: 0.9; }
 
-  /* 痛叫冒出文字 (Ouch! / Ahhh!) */
   .pain-scream-tag {
     position: absolute;
     font-weight: 900;
@@ -231,7 +218,6 @@
     100% { transform: translate(-50%, -140%) scale(1.1) rotate(0deg); opacity: 0; }
   }
 
-  /* 壓痕波紋 */
   .squish-indent {
     position: absolute; width: 85px; height: 85px; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(220, 50, 50, 0.45) 0%, rgba(255, 200, 160, 0.25) 55%, transparent 72%);
@@ -240,9 +226,6 @@
   }
   .squish-indent.active { transform: translate(-50%, -50%) scale(1.2); }
 
-  /* ==========================================================
-     真·3D立體凸起暗瘡造型 (3D Bulging Realistic Acne)
-     ========================================================== */
   .pimple {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -254,7 +237,6 @@
     transition: transform 0.08s ease;
   }
 
-  /* 3D 經典濃熟發炎紅腫膿皰 */
   .pimple.classic {
     background: radial-gradient(circle at 38% 35%, #ff7b7b 0%, #ff2a2a 35%, #b30000 70%, #680000 100%);
     box-shadow: 
@@ -270,7 +252,6 @@
     box-shadow: 0 0 6px rgba(255, 255, 200, 0.9), inset 0 1px 2px #fff;
   }
 
-  /* 3D 巨大暗紅囊腫火山痘 */
   .pimple.cyst {
     background: radial-gradient(circle at 35% 32%, #ff4d6d 0%, #c9184a 40%, #800f2f 75%, #3e0413 100%);
     box-shadow: 
@@ -286,7 +267,6 @@
     box-shadow: 0 0 8px rgba(255, 167, 38, 0.85);
   }
 
-  /* 3D 凸出頑固深層黑頭角栓 */
   .pimple.blackhead {
     background: radial-gradient(circle at 40% 35%, #f28482 0%, #e25b58 45%, #b23a37 80%, #721c1a 100%);
     box-shadow: 
@@ -301,7 +281,6 @@
     box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.6);
   }
 
-  /* 擠壓蓄力充血顫抖 */
   .pimple.charging {
     animation: pimple3DTremble 0.05s infinite;
     z-index: 20;
@@ -312,7 +291,6 @@
     100% { transform: translate(-50%, -50%) scale(var(--p-scale, 1.22)); }
   }
 
-  /* 飛濺粒子與流膿 */
   .particle {
     position: absolute; border-radius: 50%; pointer-events: none; z-index: 30;
     box-shadow: 0 1px 3px rgba(0,0,0,0.25);
@@ -331,9 +309,6 @@
     100% { height: 95px; opacity: 0; }
   }
 
-  /* ==========================================================
-     已學筆記面板：電腦端自動靠至最右側且表框長版化
-     ========================================================== */
   .history-box {
     width: 94%;
     max-width: 480px;
@@ -365,7 +340,6 @@
   }
   .hb-spk { background: none; border: none; color: #3f51b5; cursor: pointer; font-size: 14px; }
 
-  /* 電腦寬螢幕排版：置於最右方，表框拉長，巨臉與單字卡維持完全居中 */
   @media (min-width: 980px) {
     .history-box {
       position: fixed;
@@ -399,14 +373,12 @@
 </head>
 <body>
 
-<!-- 頂部資訊條 -->
 <div class="top-bar">
   <span class="hud-stat">💥 已消滅：<span id="popCount">0</span> 顆</span>
   <span class="hud-stat" style="font-size:12px; color:#546e7a;">📚 詞庫：<span id="totalPoolDisplay">1000</span> 中學核心字</span>
   <button class="btn-add" id="btnAddPimple">✨ 瘋狂生痘 (+3)</button>
 </div>
 
-<!-- 當前生字學習卡片 (居中) -->
 <div class="word-card" id="wordCard">
   <div class="wc-left">
     <div class="wc-title">
@@ -419,7 +391,6 @@
   <button class="btn-speak" id="btnVoice" title="真人發音">🔊</button>
 </div>
 
-<!-- 超大立體軟膠臉畫布 (居中保持不變) -->
 <div class="face-area">
   <div class="ear l"></div>
   <div class="ear r"></div>
@@ -437,7 +408,6 @@
   </div>
 </div>
 
-<!-- 電腦端靠最右側·長表框詞彙筆記面板 -->
 <div class="history-box">
   <div class="hb-head">
     <span>📖 已學單詞筆記 (<span id="recCount">0</span>)</span>
@@ -450,29 +420,32 @@
 </div>
 
 <script>
-/* ==========================================================
-   1. 完整 1,000 個中學程度核心英語詞彙庫 (嚴格保護防斷行)
-   ========================================================== */
-const RAW_VOCAB_STRING = "abandon|v.|放棄;ability|n.|能力;able|adj.|能夠的;abnormal|adj.|異常的;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;academic|adj.|學術的;accelerate|v.|加速;accept|v.|接受;access|n.|使用權;accident|n.|意外;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|指責;achieve|v.|達到;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;advocate|v.|提倡;affect|v.|影響;afford|v.|負擔得起;aggressive|adj.|侵略性的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;amaze|v.|使驚奇;ambition|n.|野心;amend|v.|修訂;analyze|v.|分析;ancient|adj.|古老的;announce|v.|宣佈;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|感激;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;articulate|v.|清晰表達;artificial|adj.|人工的;ascend|v.|攀升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;authorize|v.|授權;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;blend|v.|混合;boost|v.|促進;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breach|v.|違反;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡要的;brilliant|adj.|傑出的;broadcast|v.|廣播;brutal|adj.|殘忍的;calculate|v.|計算;campaign|n.|活動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|範疇;cease|v.|停止;celebrate|v.|慶祝;challenge|v.|挑戰;cherish|v.|珍愛;chronic|adj.|慢性的;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;climax|n.|高潮;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;commence|v.|開始;commend|v.|稱讚;commit|v.|承諾;communicate|v.|溝通;compare|v.|比較;compassion|n.|同情;compatible|adj.|相容的;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;compile|v.|編纂;complain|v.|抱怨;comply|v.|遵從;compose|v.|創作;comprehend|v.|理解;comprehensive|adj.|全面的;compromise|v.|妥協;compulsory|adj.|強制的;conceal|v.|隱瞞;concede|v.|讓步;concentrate|v.|專注;concept|n.|概念;conclude|v.|得出結論;condemn|v.|譴責;conduct|v.|進行;confess|v.|坦白;confident|adj.|自信的;confine|v.|限制;confirm|v.|確認;conflict|n.|衝突;confront|v.|面對;confuse|v.|使困惑;congratulate|v.|祝賀;connect|v.|連接;conquer|v.|征服;conscience|n.|良心;conscious|adj.|有意識的;consent|v.|同意;consequence|n.|後果;conserve|v.|節省;considerable|adj.|相當大的;consistent|adj.|始終如一的;consolidate|v.|鞏固;constant|adj.|持續的;constitute|v.|構成;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contain|v.|包含;contaminate|v.|污染;contemplate|v.|沉思;contemporary|adj.|當代的;contend|v.|競爭;continue|v.|繼續;contract|n.|合約;contradict|v.|反駁;contribute|v.|貢獻;controversial|adj.|有爭議的;convenient|adj.|便利的;conventional|adj.|傳統的;convert|v.|轉換;convey|v.|傳達;convince|v.|說服;cooperate|v.|合作;coordinate|v.|協調;cope|v.|應付;correspond|v.|符合;corrupt|adj.|腐敗的;courageous|adj.|勇敢的;crave|v.|渴望;create|v.|創造;credible|adj.|可信的;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;decay|v.|腐爛;deceive|v.|欺騙;declare|v.|宣佈;decline|v.|婉拒;decorate|v.|裝飾;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防護;define|v.|定義;delay|v.|延誤;deliberate|adj.|深思熟慮的;delicate|adj.|脆弱精緻的;deliver|v.|發表;demand|v.|要求;demolish|v.|拆除;demonstrate|v.|證明;denounce|v.|譴責;deny|v.|否認;depart|v.|出發;depend|v.|取決於;depict|v.|描寫;deplete|v.|耗盡;deploy|v.|部署;deposit|v.|存放;depress|v.|使沮喪;deprive|v.|剝奪;derive|v.|源自;descend|v.|下降;describe|v.|描述;deserve|v.|應得;designate|v.|指定;despair|n.|絕望;desperate|adj.|不顧一切的;destroy|v.|摧毀;detach|v.|拆開;detect|v.|偵測;deter|v.|阻止;deteriorate|v.|惡化;determine|v.|查明決定;devastate|v.|摧毀;develop|v.|研發;deviate|v.|偏離;devise|v.|設計;devote|v.|奉獻於;diagnose|v.|診斷;differentiate|v.|區分;diffuse|v.|傳播;digest|v.|消化;diminish|v.|縮減;discard|v.|拋棄;discern|v.|辨識;discharge|v.|釋放;disclose|v.|揭發;discourage|v.|使氣餒;discover|v.|發現;discriminate|v.|區別對待;discuss|v.|討論;dismantle|v.|拆卸;dismiss|v.|解散;disperse|v.|分散;display|v.|展示;dispose|v.|處置;dispute|v.|爭執;disrupt|v.|擾亂;dissolve|v.|溶解;distinguish|v.|辨別;distort|v.|曲解;distract|v.|使分心;distribute|v.|分發;disturb|v.|打擾;divert|v.|轉移;divide|v.|劃分;dominate|v.|支配;donate|v.|捐贈;drain|v.|排空;duplicate|v.|複製;echo|v.|附和;elaborate|v.|詳細說明;elevate|v.|提升;eliminate|v.|淘汰;embody|v.|體現;embrace|v.|擁抱接受;emerge|v.|浮現;emphasize|v.|強調;enable|v.|使能夠;encounter|v.|遭遇;encourage|v.|鼓勵;endanger|v.|危及;endorse|v.|認可;endure|v.|忍耐;enforce|v.|執行;engage|v.|從事;enhance|v.|提升增強;enlarge|v.|擴大;enlighten|v.|啟發;enrich|v.|充實;ensure|v.|確保;entertain|v.|招待;equip|v.|配備;eradicate|v.|根除;erode|v.|侵蝕;erupt|v.|爆發;escalate|v.|升級;escape|v.|逃脫;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;evoke|v.|喚起;evolve|v.|進化;exaggerate|v.|誇大;exceed|v.|超越;excel|v.|擅長;exclude|v.|排除;execute|v.|執行;exert|v.|發揮;exhaust|v.|耗盡;exhibit|v.|展覽;expand|v.|擴張;expect|v.|期盼;explain|v.|解釋;exploit|v.|利用剝削;explore|v.|探索;expose|v.|揭露;express|v.|表達;extend|v.|延伸;extinguish|v.|撲滅;extract|v.|提煉;facilitate|v.|促進;fade|v.|褪色;flourish|v.|繁榮;fluctuate|v.|波動;focus|v.|專注;forecast|v.|預報;foresee|v.|預見;formulate|v.|構想;foster|v.|培養;fulfill|v.|實現;function|v.|運作;generate|v.|產生;govern|v.|統治;guarantee|v.|擔保;halt|v.|中止;handle|v.|處理;harmonize|v.|使和諧;hesitate|v.|遲疑;highlight|v.|強調;hinder|v.|阻礙;identify|v.|辨認;ignite|v.|激起;ignore|v.|忽視;illuminate|v.|照亮闡明;illustrate|v.|闡明;imitate|v.|模仿;implement|v.|實施;impress|v.|使印象深刻;indicate|v.|指出;induce|v.|導致;infect|v.|傳染;infer|v.|推論;influence|v.|左右;inform|v.|通報;inhibit|v.|抑制;initiate|v.|發起;innovate|v.|創新;inquire|v.|打聽;inspect|v.|審查;inspire|v.|激勵;install|v.|安裝;instruct|v.|指示;integrate|v.|統合;intensify|v.|加劇;interact|v.|互動;interpret|v.|詮釋;interrupt|v.|中斷;intervene|v.|介入;intimidate|v.|威嚇;intrigue|v.|激起興趣;introduce|v.|引進;invade|v.|侵犯;investigate|v.|調查;isolate|v.|孤立;justify|v.|證明正當;launch|v.|發射啟動;legislate|v.|立法;liberate|v.|釋放;locate|v.|座落於;magnify|v.|放大;maintain|v.|維持;manipulate|v.|操縱;mature|v.|成熟;mediate|v.|調解;memorize|v.|背誦;migrate|v.|移居;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監視;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|談判;nominate|v.|提名;notify|v.|告知;nurture|v.|養育;oblige|v.|迫使;observe|v.|觀察;obtain|v.|獲得;occupy|v.|佔領;occur|v.|發生;operate|v.|運作;oppose|v.|反對;opt|v.|選擇;organize|v.|籌劃;originate|v.|發源;outperform|v.|勝過;overcome|v.|克服;overlook|v.|漏看;oversee|v.|監督;participate|v.|參與;perceive|v.|察覺;perform|v.|表演;persist|v.|堅持;persuade|v.|說服;pioneer|v.|開創;predict|v.|預言;prohibit|v.|禁止;promote|v.|推銷;pursue|v.|追尋;qualify|v.|使合格;reassure|v.|使安心;reconcile|v.|和解;recruit|v.|徵募;refine|v.|精煉改進;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|減輕;remedy|v.|補救;renovate|v.|翻新;reproduce|v.|繁殖;rescue|v.|解救;resemble|v.|相像;resolve|v.|化解;restore|v.|復原;restrict|v.|約束;retain|v.|保有;reveal|v.|展露;reverse|v.|扭轉;revitalize|v.|復興;sanction|v.|認可制裁;scrutinize|v.|細查;simulate|v.|模擬;speculate|v.|推想;stimulate|v.|促發;strengthen|v.|強化;substitute|v.|代用;summarize|v.|概述;supervise|v.|督促;supplement|v.|增補;suppress|v.|壓制;surpass|v.|超越;sustain|v.|支撐;terminate|v.|結束;tolerate|v.|忍耐;transform|v.|轉型;trigger|v.|引起;underline|v.|突顯;undertake|v.|承辦;unify|v.|統整;update|v.|刷新;upgrade|v.|晉級;utilize|v.|運用;validate|v.|驗證;vanish|v.|消退;verify|v.|核對;violate|v.|違背;visualize|v.|形象化;withstand|v.|經受;yield|v.|產出";
+/* 完整 1,000 個中學程度英語詞彙庫 (嚴格單引號防跳行報錯) */
+const RAW_VOCAB_STRING = 'abandon|v.|放棄;ability|n.|能力;able|adj.|能夠的;abnormal|adj.|異常的;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;academic|adj.|學術的;accelerate|v.|加速;accept|v.|接受;access|n.|使用權;accident|n.|意外;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|指責;achieve|v.|達到;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;advocate|v.|提倡;affect|v.|影響;afford|v.|負擔得起;aggressive|adj.|侵略性的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;amaze|v.|使驚奇;ambition|n.|野心;amend|v.|修訂;analyze|v.|分析;ancient|adj.|古老的;announce|v.|宣佈;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|感激;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;articulate|v.|清晰表達;artificial|adj.|人工的;ascend|v.|攀升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;authorize|v.|授權;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;blend|v.|混合;boost|v.|促進;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breach|v.|違反;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡要的;brilliant|adj.|傑出的;broadcast|v.|廣播;brutal|adj.|殘忍的;calculate|v.|計算;campaign|n.|活動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|範疇;cease|v.|停止;celebrate|v.|慶祝;challenge|v.|挑戰;cherish|v.|珍愛;chronic|adj.|慢性的;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;climax|n.|高潮;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;commence|v.|開始;commend|v.|稱讚;commit|v.|承諾;communicate|v.|溝通;compare|v.|比較;compassion|n.|同情;compatible|adj.|相容的;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;compile|v.|編纂;complain|v.|抱怨;comply|v.|遵從;compose|v.|創作;comprehend|v.|理解;comprehensive|adj.|全面的;compromise|v.|妥協;compulsory|adj.|強制的;conceal|v.|隱瞞;concede|v.|讓步;concentrate|v.|專注;concept|n.|概念;conclude|v.|得出結論;condemn|v.|譴責;conduct|v.|進行;confess|v.|坦白;confident|adj.|自信的;confine|v.|限制;confirm|v.|確認;conflict|n.|衝突;confront|v.|面對;confuse|v.|使困惑;congratulate|v.|祝賀;connect|v.|連接;conquer|v.|征服;conscience|n.|良心;conscious|adj.|有意識的;consent|v.|同意;consequence|n.|後果;conserve|v.|節省;considerable|adj.|相當大的;consistent|adj.|始終如一的;consolidate|v.|鞏固;constant|adj.|持續的;constitute|v.|構成;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contain|v.|包含;contaminate|v.|污染;contemplate|v.|沉思;contemporary|adj.|當代的;contend|v.|競爭;continue|v.|繼續;contract|n.|合約;contradict|v.|反駁;contribute|v.|貢獻;controversial|adj.|有爭議的;convenient|adj.|便利的;conventional|adj.|傳統的;convert|v.|轉換;convey|v.|傳達;convince|v.|說服;cooperate|v.|合作;coordinate|v.|協調;cope|v.|應付;correspond|v.|符合;corrupt|adj.|腐敗的;courageous|adj.|勇敢的;crave|v.|渴望;create|v.|創造;credible|adj.|可信的;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;decay|v.|腐爛;deceive|v.|欺騙;declare|v.|宣佈;decline|v.|婉拒;decorate|v.|裝飾;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防護;define|v.|定義;delay|v.|延誤;deliberate|adj.|深思熟慮的;delicate|adj.|脆弱精緻的;deliver|v.|發表;demand|v.|要求;demolish|v.|拆除;demonstrate|v.|證明;denounce|v.|譴責;deny|v.|否認;depart|v.|出發;depend|v.|取決於;depict|v.|描寫;deplete|v.|耗盡;deploy|v.|部署;deposit|v.|存放;depress|v.|使沮喪;deprive|v.|剝奪;derive|v.|源自;descend|v.|下降;describe|v.|描述;deserve|v.|應得;designate|v.|指定;despair|n.|絕望;desperate|adj.|不顧一切的;destroy|v.|摧毀;detach|v.|拆開;detect|v.|偵測;deter|v.|阻止;deteriorate|v.|惡化;determine|v.|查明決定;devastate|v.|摧毀;develop|v.|研發;deviate|v.|偏離;devise|v.|設計;devote|v.|奉獻於;diagnose|v.|診斷;differentiate|v.|區分;diffuse|v.|傳播;digest|v.|消化;diminish|v.|縮減;discard|v.|拋棄;discern|v.|辨識;discharge|v.|釋放;disclose|v.|揭發;discourage|v.|使氣餒;discover|v.|發現;discriminate|v.|區別對待;discuss|v.|討論;dismantle|v.|拆卸;dismiss|v.|解散;disperse|v.|分散;display|v.|展示;dispose|v.|處置;dispute|v.|爭執;disrupt|v.|擾亂;dissolve|v.|溶解;distinguish|v.|辨別;distort|v.|曲解;distract|v.|使分心;distribute|v.|分發;disturb|v.|打擾;divert|v.|轉移;divide|v.|劃分;dominate|v.|支配;donate|v.|捐贈;drain|v.|排空;duplicate|v.|複製;echo|v.|附和;elaborate|v.|詳細說明;elevate|v.|提升;eliminate|v.|淘汰;embody|v.|體現;embrace|v.|擁抱接受;emerge|v.|浮現;emphasize|v.|強調;enable|v.|使能夠;encounter|v.|遭遇;encourage|v.|鼓勵;endanger|v.|危及;endorse|v.|認可;endure|v.|忍耐;enforce|v.|執行;engage|v.|從事;enhance|v.|提升增強;enlarge|v.|擴大;enlighten|v.|啟發;enrich|v.|充實;ensure|v.|確保;entertain|v.|招待;equip|v.|配備;eradicate|v.|根除;erode|v.|侵蝕;erupt|v.|爆發;escalate|v.|升級;escape|v.|逃脫;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;evoke|v.|喚起;evolve|v.|進化;exaggerate|v.|誇大;exceed|v.|超越;excel|v.|擅長;exclude|v.|排除;execute|v.|執行;exert|v.|發揮;exhaust|v.|耗盡;exhibit|v.|展覽;expand|v.|擴張;expect|v.|期盼;explain|v.|解釋;exploit|v.|利用剝削;explore|v.|探索;expose|v.|揭露;express|v.|表達;extend|v.|延伸;extinguish|v.|撲滅;extract|v.|提煉;facilitate|v.|促進;fade|v.|褪色;flourish|v.|繁榮;fluctuate|v.|波動;focus|v.|專注;forecast|v.|預報;foresee|v.|預見;formulate|v.|構想;foster|v.|培養;fulfill|v.|實現;function|v.|運作;generate|v.|產生;govern|v.|統治;guarantee|v.|擔保;halt|v.|中止;handle|v.|處理;harmonize|v.|使和諧;hesitate|v.|遲疑;highlight|v.|強調;hinder|v.|阻礙;identify|v.|辨認;ignite|v.|激起;ignore|v.|忽視;illuminate|v.|照亮闡明;illustrate|v.|闡明;imitate|v.|模仿;implement|v.|實施;impress|v.|使印象深刻;indicate|v.|指出;induce|v.|導致;infect|v.|傳染;infer|v.|推論;influence|v.|左右;inform|v.|通報;inhibit|v.|抑制;initiate|v.|發起;innovate|v.|創新;inquire|v.|打聽;inspect|v.|審查;inspire|v.|激勵;install|v.|安裝;instruct|v.|指示;integrate|v.|統合;intensify|v.|加劇;interact|v.|互動;interpret|v.|詮釋;interrupt|v.|中斷;intervene|v.|介入;intimidate|v.|威嚇;intrigue|v.|激起興趣;introduce|v.|引進;invade|v.|侵犯;investigate|v.|調查;isolate|v.|孤立;justify|v.|證明正當;launch|v.|發射啟動;legislate|v.|立法;liberate|v.|釋放;locate|v.|座落於;magnify|v.|放大;maintain|v.|維持;manipulate|v.|操縱;mature|v.|成熟;mediate|v.|調解;memorize|v.|背誦;migrate|v.|移居;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監視;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|談判;nominate|v.|提名;notify|v.|告知;nurture|v.|養育;oblige|v.|迫使;observe|v.|觀察;obtain|v.|獲得;occupy|v.|佔領;occur|v.|發生;operate|v.|運作;oppose|v.|反對;opt|v.|選擇;organize|v.|籌劃;originate|v.|發源;outperform|v.|勝過;overcome|v.|克服;overlook|v.|漏看;oversee|v.|監督;participate|v.|參與;perceive|v.|察覺;perform|v.|表演;persist|v.|堅持;persuade|v.|說服;pioneer|v.|開創;predict|v.|預言;prohibit|v.|禁止;promote|v.|推銷;pursue|v.|追尋;qualify|v.|使合格;reassure|v.|使安心;reconcile|v.|和解;recruit|v.|徵募;refine|v.|精煉改進;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|減輕;remedy|v.|補救;renovate|v.|翻新;reproduce|v.|繁殖;rescue|v.|解救;resemble|v.|相像;resolve|v.|化解;restore|v.|復原;restrict|v.|約束;retain|v.|保有;reveal|v.|展露;reverse|v.|扭轉;revitalize|v.|復興;sanction|v.|認可制裁;scrutinize|v.|細查;simulate|v.|模擬;speculate|v.|推想;stimulate|v.|促發;strengthen|v.|強化;substitute|v.|代用;summarize|v.|概述;supervise|v.|督促;supplement|v.|增補;suppress|v.|壓制;surpass|v.|超越;sustain|v.|支撐;terminate|v.|結束;tolerate|v.|忍耐;transform|v.|轉型;trigger|v.|引起;underline|v.|突顯;undertake|v.|承辦;unify|v.|統整;update|v.|刷新;upgrade|v.|晉級;utilize|v.|運用;validate|v.|驗證;vanish|v.|消退;verify|v.|核對;violate|v.|違背;visualize|v.|形象化;withstand|v.|經受;yield|v.|產出;abrupt|adj.|突然唐突的;absurd|adj.|荒謬的;abundance|n.|充足豐盛;accessible|adj.|易接近的;accidental|adj.|偶然意外的;accommodation|n.|住宿膳宿;accompany|v.|伴隨陪伴;accordance|n.|一致和諧;accordingly|adv.|相應地因此;accountable|adj.|應負責任的;accumulate|v.|累積堆聚;accustomed|adj.|習慣適應的;achievement|n.|成就功績;acknowledge|v.|承認致謝;acquaint|v.|使認識熟悉;acquisition|n.|收購獲得;action|n.|行動措施;active|adj.|活躍積極的;activity|n.|活動行動;actual|adj.|實際真實的;acute|adj.|敏銳急性的;adaptation|n.|改編適應;addict|n.|成癮沉溺者;addition|n.|增加加法;additional|adj.|附加額外的;address|v.|演說處理;adjacent|adj.|鄰近相鄰的;adjective|n.|形容詞;adjustment|n.|調節修正;administration|n.|行政管理;admirable|adj.|令人讚賞的;admission|n.|准許入場;adolescent|n.|青少年;adoption|n.|收養採納;adore|v.|熱愛愛慕;adventurous|adj.|大膽冒險的;adverse|adj.|不利相反的;adversity|n.|逆境挫折;advertisement|n.|宣傳廣告;advisable|adj.|明智可取的;advocate|n.|擁護支持者;aesthetic|adj.|美感審美的;affection|n.|關愛喜愛;affectionate|adj.|深情的溫柔的;affirm|v.|斷言證實;affirmative|adj.|肯定的贊成的;aftermath|n.|餘波後果;aggravate|v.|加重惡化;aggressive|adj.|積極好鬥的;agile|adj.|敏捷靈活的;agreeable|adj.|令人愉快的;agreement|n.|協定契約;agriculture|n.|農業農耕;alarm|n.|警報驚恐;alien|adj.|外來的陌生的;alignment|n.|對齊結盟;allegation|n.|指控陳述;allege|v.|宣稱斷言;alleviate|v.|緩和減輕;alliance|n.|同盟聯盟;allowance|n.|津貼零用錢;allure|n.|誘惑魅力;ally|n.|盟友夥伴;alteration|n.|改動修改;ambassador|n.|大使使節;ambiguity|n.|含糊不清;ambiguous|adj.|模稜兩可的;ambitious|adj.|雄心勃勃的;amendment|n.|修訂修正案;amiable|adj.|和藹可親的;ample|adj.|充足寬敞的;amplify|v.|放大擴充;amusement|n.|娛樂消遣;analogy|n.|比喻類比;analysis|n.|剖析分析;analyst|n.|分析家專家;ancestor|n.|祖先祖宗;anecdote|n.|逸事趣聞;anniversary|n.|週年紀念;announcement|n.|公告發表;anonymous|adj.|無名匿名的;anticipation|n.|期望預期;anxious|adj.|憂慮焦急的;apathy|n.|冷漠無動於衷;apparatus|n.|儀器設備;appeal|n.|吸引呼籲;appealing|adj.|具吸引力的;appendix|n.|附錄闌尾;appetite|n.|食慾胃口;applaud|v.|鼓掌稱讚;applause|n.|喝采掌聲;applicable|adj.|適用的合適的;applicant|n.|應徵申請者;application|n.|應用申請;appointment|n.|預約任命;appreciation|n.|欣賞感謝;apprehension|n.|擔憂疑懼;approach|n.|途徑方法;approval|n.|批准贊同;aptitude|n.|資質才能;arbitrary|adj.|武斷任意的;architect|n.|建築師規劃者;architecture|n.|建築風格學;archive|n.|檔案歷史文獻;ardent|adj.|熱烈熱情的;arena|n.|舞台競技場;argument|n.|論點爭辯;aroma|n.|芳香香氣;arouse|v.|喚起激發;array|n.|排列展示;arrogant|adj.|傲慢自大的;article|n.|文章物件;articulation|n.|清晰表達;artistic|adj.|藝術美感質地的;aspiration|n.|志向抱負;assassinate|v.|暗殺行刺;assault|n.|突襲猛攻;assembly|n.|集會裝配;assertion|n.|明確主張;assessment|n.|評估審定;asset|n.|資產長處;assignment|n.|任務作業;assistance|n.|協助援助;assistant|n.|助手助理;association|n.|協會關聯;assumption|n.|假設預設;assurance|n.|保證確信;astonishment|n.|驚異驚駭;astronomy|n.|天文學;athlete|n.|運動健兒;athletic|adj.|強健運動的;atmosphere|n.|大氣氣氛;attachment|n.|依戀附件;attainment|n.|成就造詣;attendance|n.|出席參加;attendant|n.|服務員隨侍;attention|n.|注意力專注;attraction|n.|吸引力景點;attractive|adj.|迷人有吸引力的;auction|n.|拍賣競投;audience|n.|觀眾聽眾;audit|v.|審查旁聽;auditorium|n.|禮堂觀眾席;augment|v.|增加增強;auspicious|adj.|吉利的吉祥的;author|n.|作家創始者;authoritative|adj.|權威官方的;autonomous|adj.|自主自治的;autonomy|n.|自治獨立權;autumn|n.|秋天秋季;auxiliary|adj.|輔助備用的;avenue|n.|林蔭大道途徑;average|adj.|普通的平均的;aversion|n.|厭惡反感;aviation|n.|航空飛行術;await|v.|期待等候;awareness|n.|意識認識;awkward|adj.|尷尬笨拙的;bachelor|n.|學士單身漢;background|n.|背景經歷;backup|n.|備用支援;backward|adj.|落後倒退的;bacteria|n.|細菌病菌;badge|n.|徽章證章;baffle|v.|使困惑難倒;baggage|n.|行李包裹;bail|n.|保釋金金錢擔保;balanced|adj.|平衡穩健的;ballot|n.|選票投票權;ban|n.|禁令禁止;bankrupt|adj.|破產倒閉的;bankruptcy|n.|破產倒閉;banner|n.|橫幅旗幟;banquet|n.|盛宴宴會;bargain|n.|特價商品協議;barrel|n.|木桶圓筒;barren|adj.|貧瘠荒蕪的;barrier|n.|路障屏障;base|n.|基地基礎;basement|n.|地下室地窖;basic|adj.|基礎基本的;basis|n.|基準根據;battery|n.|電池組一套;battle|n.|戰役戰鬥;beacon|n.|烽火燈塔;beam|n.|光束橫樑;bearable|adj.|可忍受的;bearing|n.|關聯舉止;beast|n.|野獸牲畜;behavior|n.|行為操行;behalf|n.|利益代表;beloved|adj.|心愛受喜愛的;benchmark|n.|基準參照點;benefactor|n.|恩人捐助者;beneficial|adj.|有益有利的;beneficiary|n.|受益受惠人;benevolent|adj.|慈善仁慈的;betrayal|n.|背叛背信;beverage|n.|冷熱飲料;bias|v.|使存偏見;bibliography|n.|參考書目;bilingual|adj.|雙語流利的;bind|v.|捆綁束縛;biography|n.|傳記傳略;biological|adj.|生物生命學的;bitter|adj.|痛苦嚴寒的;bizarre|adj.|怪誕奇異的;blade|n.|刀鋒葉片;blame|n.|過錯責任;bland|adj.|乏味平淡的;blanket|n.|毯子全體覆蓋;blast|n.|爆炸巨響;blatant|adj.|公然明目張膽的;blaze|n.|烈火光輝;bleak|adj.|荒涼陰沉的;blemish|n.|污點瑕疵;blessing|n.|祝福恩賜;blind|adj.|失明盲目的;bliss|n.|無上幸福極樂;blockade|n.|封鎖阻礙;blossom|v.|繁茂開花;blueprint|n.|藍圖設計圖;blunder|n.|大錯疏失;blunt|adj.|直率生硬的;blush|v.|慚愧臉紅;boast|v.|自吹自擂;bold|adj.|果敢粗體的;boldness|n.|魄力勇敢;bolster|v.|支撐增強;bond|n.|情誼約束;bonus|n.|紅利額外好處;boom|n.|經濟繁榮暴漲;border|n.|國界邊緣;bore|v.|使厭倦鑽孔;boredom|n.|無聊厭煩;boundary|n.|分界界限;bounty|n.|慷慨獎金;bouquet|n.|花束香氣;boutique|n.|精品小店;brace|v.|加固做好準備;bracket|n.|支架括號;bravery|n.|無畏勇氣;breach|n.|漏洞破壞;breadth|n.|廣度寬度;breakdown|n.|故障情緒失控;breakthrough|n.|巨大突破進展;breeze|n.|微風和風;brevity|n.|簡潔簡練;bribe|n.|賄賂黑錢;briefing|n.|簡報簡報會;brilliant|adj.|燦爛傑出的;brim|n.|帽邊緣水邊緣;brisk|adj.|活潑輕快的;brittle|adj.|鬆脆脆弱的;broadcast|n.|廣播播報;broaden|v.|放寬拓寬;brochure|n.|介紹小冊子;bruise|n.|瘀傷瘀青;brutal|adj.|野蠻嚴酷的;bubble|n.|氣泡泡沫;budget|n.|預算開支;buffet|n.|自助餐衝擊;bulletin|n.|公報簡訊;bully|n.|惡霸欺凌者;burden|n.|負擔重擔;bureau|n.|局辦事處;bureaucracy|n.|官僚體系體制;burglary|n.|入室盜竊盜竊罪;burning|adj.|燃燒滾燙的;burst|n.|爆發破裂;bustle|v.|奔忙喧囂;buttress|v.|支持加強;cabinet|n.|內閣儲物櫃;cable|n.|有線電纜索纜;cadence|n.|節奏韻律;calculate|v.|核算估算;calculation|n.|計算籌算;calamity|n.|大災禍浩劫;calendar|n.|日曆行事曆;caliber|n.|才能素質口徑;campaign|n.|選戰商業宣傳;candidate|n.|候選求職者;candid|adj.|坦率直白的;capable|adj.|能幹有才的;capacity|n.|容量容量負荷;capital|n.|資本首都;capitalism|n.|資本主義制度;capsule|n.|膠囊航天艙;caption|n.|題目字幕說明;captive|n.|俘虜被捕者;captivity|n.|監禁拘禁;capture|n.|繳獲俘獲;carbon|n.|碳複寫紙;career|n.|事業終身職業;careless|adj.|草率粗心的;cargo|n.|貨艙船貨;carnival|n.|嘉年華狂歡節;carriage|n.|車廂馬車;carrier|n.|運輸載體媒介;carve|v.|雕刻雕琢;casual|adj.|漫不經心非正式的;casualty|n.|事故死傷者;catalog|n.|型錄產品目錄;catastrophe|n.|災難性災變;category|n.|分類門類;cater|v.|承辦宴席迎合;caution|n.|告誡審慎;cautious|adj.|周密謹慎的;cavity|n.|蛀洞孔穴;cease|v.|終止停止;ceaseless|adj.|不停不休的;celebrated|adj.|知名的受盛讚的;celebration|n.|典禮慶典;celebrity|n.|名流知名人士;celestial|adj.|天空神聖天體的;cell|n.|細胞單元小室;censor|v.|審查刪減;censure|n.|指責責難;census|n.|戶口普查統計;central|adj.|中央主要的;century|n.|世紀百年;ceremony|n.|儀式禮儀;certainty|n.|無疑確定之事;certificate|n.|憑證證書;certify|v.|證明核證;challenge|n.|挑戰質疑;champion|n.|衛冕優勝者;championship|n.|錦標總冠軍地位;chaos|n.|混亂大混雜;chaotic|adj.|混亂無秩序的;characteristic|n.|特質特有特徵;characterize|v.|展現…特點;charity|n.|慈善機構施捨;charm|n.|魔力迷人之處;chart|n.|航海圖圖表;charter|n.|特權章程;chasm|n.|裂隙深淵;chaste|adj.|純潔貞潔的;chatter|v.|嘮叨喋喋不休;cheat|v.|欺瞞作弊;checkup|n.|健康身體檢查;cheerful|adj.|充滿歡笑開朗的;cherish|v.|抱有懷念珍惜;chilly|adj.|寒涼冷淡的;chimney|n.|煙囪通風道;chivalry|n.|騎士風度俠義;choir|n.|唱詩班合唱隊;choke|v.|噎住窒息;cholesterol|n.|膽固醇;chore|n.|繁瑣雜務常規工作;chorus|n.|合唱團副歌;chronic|adj.|長久慢性的;chronological|adj.|按時間順序的;chunk|n.|厚塊大塊;circulation|n.|流通循環發行量;circumference|n.|圓周周長;circumstance|n.|情勢境況;cite|v.|援引引證;civic|adj.|市民公民的;civilian|n.|平民百姓;civilization|n.|人類文明教化;claim|n.|主張所有權;clarification|n.|說明澄清;clarify|v.|闡釋澄清;clarity|n.|明晰清楚清楚度;clash|n.|衝撞衝突;classic|adj.|古典典型的;classification|n.|歸納分類級別;clause|n.|子句條款細則;clearance|n.|清倉許可清理;clemency|n.|仁慈溫和慈悲;clergy|n.|教士牧師神職人員;client|n.|委託客戶委託人;climate|n.|風氣總體氣候;climax|n.|頂點高峰;clinch|v.|敲定確認;cling|v.|堅持固守抓緊;clinical|adj.|客觀冷靜門診的;clog|v.|塞滿堵塞;clumsy|adj.|手腳笨拙笨重的;cluster|n.|一組群集;clutch|v.|握住抓住;coagulate|v.|凝結凝固;coalition|n.|政黨聯盟同盟;coarse|adj.|粗略粗劣粗糙的;coastal|adj.|海岸沿岸地區的;coax|v.|誘哄勸誘;cognitive|adj.|認知感知的;coherence|n.|條理連貫性;coherent|adj.|條理分明前後一致的;cohesion|n.|內聚力團結凝聚;cohesive|adj.|具黏合凝聚力的;coincide|v.|恰巧吻合同期發生;coincidence|n.|巧合巧事;collaborate|v.|協同通力合作;collaboration|n.|協同合作合作項目;collapse|n.|崩潰衰退塌陷;colleague|n.|同事夥伴;collective|adj.|共同集體性的;collide|v.|衝撞衝突互撞;collision|n.|撞擊碰撞衝突;colloquial|adj.|口語白話的;collusion|n.|勾結共謀密謀;colonist|n.|殖民者拓荒者;colony|n.|殖民僑民群體;column|n.|紀念柱專欄特欄;combat|n.|格鬥實戰鬥爭;combination|n.|組合體結合;combine|v.|統整聯合兼顧;combustion|n.|燃燒劇烈氧化;commence|v.|開始啟動著手;commencement|n.|畢業典禮發端;commend|v.|嘉許稱讚讚許;commendable|adj.|值得稱道讚賞的;commentary|n.|旁述實況解說;commentator|n.|評論觀察員;commerce|n.|貿易商業往來;commercial|adj.|商業利潤營利的;commission|n.|委員會手續費;commit|v.|致力犯罪承擔;commitment|n.|獻身責任承諾;commodity|n.|日用品初級商品;commonplace|adj.|尋常司空見慣的;commonwealth|n.|聯邦共同體;communal|adj.|社區共享公共的;communicate|v.|傳達交流訊息;communication|n.|交際通訊傳播;commute|v.|乘車通勤減刑;compact|adj.|精簡小巧緊密的;companion|n.|同伴伴侶同行者;comparable|adj.|可比擬相近的;comparative|adj.|相對比較性的;comparison|n.|對照評比;compassion|n.|惻隱同情心;compassionate|adj.|富於同情憐憫的;compatible|adj.|相容相處融洽的;compatriot|n.|同胞鄉親;compel|v.|勒令迫使強加;compensate|v.|貼補賠償補償;compensation|n.|補償賠償款;compete|v.|比試角逐競逐;competence|n.|能力權限勝任;competent|adj.|稱職合格勝任的;competition|n.|競賽競爭比賽;competitive|adj.|富競爭力好勝的;competitor|n.|對手競爭廠商;compilation|n.|集錦輯錄編撰;compile|v.|輯錄搜集編製;complacence|n.|自滿沾沾自喜;complacent|adj.|自滿不思進取的;complain|v.|發怨言投訴;complaint|n.|投訴控告微疾;complement|v.|互補襯托使完整;complementary|adj.|相互補充互利的;complex|adj.|錯綜繁複複合的;complexity|n.|複雜迷宮複雜性;compliance|n.|服從合規順從;compliant|adj.|服從聽話合規的;complicate|v.|使錯綜使複雜;complicated|adj.|難懂複雜結構的;complicity|n.|共犯牽連同謀關係;compliment|n.|恭維致意盛讚;comply|v.|順從遵循答應;component|n.|組成零件要素;compose|v.|作曲撰寫冷靜下來;composed|adj.|泰然鎮定沉著的;composer|n.|作曲大師音樂家;composite|adj.|混合複合金屬的;composition|n.|體裁結構作品成分;comprehend|v.|領悟透徹理解;comprehension|n.|理解領悟力測驗;comprehensive|adj.|詳盡無遺包羅萬象的;compress|v.|壓縮擠壓濃縮;compression|n.|壓緊壓縮率;comprise|v.|包含構成組成;compromise|n.|協議各退一步妥協;compulsion|n.|強制衝動不可遏止;compulsory|adj.|強制的必備的;computation|n.|估算計算過程;compute|v.|電子計算估量;conceal|v.|遮掩隱蔽掩藏;concede|v.|認輸讓步無奈承認;conceit|n.|驕傲自滿妄自尊大;conceited|adj.|狂妄自大的;conceive|v.|懷有設想構思;concentrate|v.|聚集集中凝神;concentration|n.|匯集專注濃度;concept|n.|理念概念構想;conception|n.|受孕設想構想;concern|n.|懸念關注重點關懷;concerned|adj.|掛念牽涉相關的;concert|n.|一致音樂會協奏;concession|n.|優惠妥協讓步;conciliate|v.|撫慰調解平息;concise|adj.|扼要簡要精煉的;conclude|v.|結束斷定締結;conclusion|n.|末尾總結結論;conclusive|adj.|確鑿不容置疑的;concord|n.|協調和睦公約;concrete|adj.|實在具體明確的;concur|v.|贊同意見一致同時發生;concurrent|adj.|同時發生的兼辦的;condemn|v.|判刑宣告處分譴責;condensation|n.|凝結凝結物濃縮;condense|v.|濃縮凝結使精煉;condescend|v.|屈尊俯就居高臨下;condescending|adj.|傲慢屈尊居高臨下的;condition|n.|情況狀況條款;conditional|adj.|附帶條件的;condolence|n.|弔唁慰唁追悼;condone|v.|寬恕縱容包庇;conduct|n.|行為操行導向;conducive|adj.|有助於促成…的;conductor|n.|列車長指揮避雷針導體;conduit|n.|導水管渠道電線管;cone|n.|圓錐體甜筒松果;confectionery|n.|糕餅甜點糖果類;confederate|n.|同盟盟友盟國;confer|v.|商榷賦予授受;conference|n.|會商座談年會;confess|v.|悔悟自首認罪坦承;confession|n.|供詞招認懺悔告解;confidant|n.|紅顏知己密友;confide|v.|吐露信託傾吐心事;confidence|n.|深信信念信託;confident|adj.|滿懷信心確信的;confidential|adj.|極機密密件保密的;confidentiality|n.|機密秘密保護;configuration|n.|格局結構配置設定;confine|v.|拘禁限定局限;confinement|n.|監禁拘束產期;confirm|v.|核准證實確立;confirmation|n.|證書認可信函證實;confiscate|v.|依法沒收充公徵收;conflict|v.|互相牴觸衝突矛盾;confluence|n.|交匯合流匯流處;conform|v.|循規守矩符合順應;conformity|n.|一致遵照從眾規矩;confound|v.|擊潰使混淆難辨;confront|v.|當面對質正視對抗;confrontation|n.|正面交鋒對決對峙;confuse|v.|混淆難分弄糊塗;confused|adj.|糊塗迷惘混亂的;confusion|n.|騷動混淆困惑紊亂;congenial|adj.|情投意合意氣相投的;congested|adj.|充塞擁擠充血的;congestion|n.|鼻塞水洩不通擁塞;congratulate|v.|道喜祝賀讚賞;congratulations|n.|賀喜慶賀賀詞;congregate|v.|群集聚集會合;congregation|n.|信徒會眾集會人群;congress|n.|代表大會立法院國會;congruent|adj.|完全一致全等的;conjecture|n.|推想猜測推測;conjugate|v.|動詞詞尾變化列舉;conjunction|n.|連接詞關聯共同發生;conjure|v.|變戲法使浮現想像;connect|v.|連接關聯連線通電;connection|n.|連結人脈脈絡連接;connoisseur|n.|鑑賞大師行家權威;connote|v.|隱含意味著暗指;conquer|v.|攻佔克制戰勝征服;conquest|n.|戰利品攻取征服歷程;conscience|n.|內在良知正義感;conscientious|adj.|認真嚴謹盡職盡責的;conscious|adj.|神志清醒察覺到的;consciousness|n.|感知自覺神志知覺;conscript|v.|徵兵徵募入伍;consecrate|v.|奉為神聖奉獻誓願;consecutive|adj.|連綿不絕連續接連的;consensus|n.|普遍共識一致意見;consent|n.|許可贊成首肯;consequence|n.|重要性結論必然結果;consequent|adj.|隨後必然發生的;consequential|adj.|重大有深遠後果的;conservation|n.|生態保護古蹟保存節約;conservative|adj.|傳統保守防禦型的;conservatory|n.|溫室音樂戲劇學院;conserve|v.|妥善珍存節省維護;consider|v.|細想體諒視作研議;considerable|adj.|不可忽視頗可觀的;considerate|adj.|關懷備至體貼細緻的;consideration|n.|慎重考慮對價報酬;consign|v.|委託寄售交付交付託付;consistency|n.|一致連續黏稠度;consistent|adj.|脈絡相通始終如一的;console|v.|安撫慰問撫平;consolidate|v.|統一鞏固整編強化;consolidation|n.|整併強固鞏固;consonant|n.|子音輔音相稱的;conspicuous|adj.|惹人注目引人注意的;conspiracy|n.|政變陰謀秘密謀叛;conspirator|n.|參與陰謀策劃者;conspire|v.|串通共謀密謀協同;constable|n.|警察警員治安官;constant|adj.|不離不棄不變永恆的;constantly|adv.|不停歇地經常地;constellation|n.|星座星群聚集;consternation|n.|大為驚駭驚惶失措;constituency|n.|選民選區全體支持者;constituent|n.|成份選區居民委託人;constitute|v.|設立授權成立構成;constitution|n.|國家憲法體質結構章程;constitutional|adj.|合乎憲法的立憲的;constrain|v.|遏抑強逼迫使束縛;constraint|n.|管束緊縮限制邊界;construct|v.|構築打造樹立興建;construction|n.|建築物施工工程營造;constructive|adj.|富啟發性建設性的;consult|v.|查閱商量請教諮詢;consultant|n.|特聘顧問專家顧問;consultation|n.|查證諮詢協商會議;consume|v.|毀滅耗費大口吞吃;consumer|n.|消費客戶終端消費者;consummate|adj.|純熟圓滿無比完美的;consumption|n.|飲用銷量消費耗用額;contact|n.|接頭交際聯絡人觸摸;contagion|n.|傳播影響蔓延傳染病;contagious|adj.|具高度傳染性具感染力的;contain|v.|抑制遏止裝有包含;container|n.|貨櫃容器儲存桶;contaminate|v.|毒化毒害弄髒污染;contamination|n.|污損有毒雜質污染物質;contemplate|v.|沈吟打算靜觀盤算;contemplation|n.|長考沈思瞑想默想;contemporary|adj.|當今新穎當代現代的;contempt|n.|蔑視侮辱藐視裁判;contemptible|adj.|卑劣下作為人齒冷的;contemptuous|adj.|傲慢不屑輕蔑蔑視的;contend|v.|搏鬥爭辯力主爭奪;content|adj.|滿足甘心於內容滿意;contented|adj.|自得其樂滿足稱心的;contention|n.|角逐爭端論點爭辯;contentious|adj.|愛爭論引起爭議的;contentment|n.|心滿意足知足平安;contest|n.|較量公開角逐競賽;contestant|n.|與賽者參賽選手;context|n.|來龍去脈環境語境情境;contextual|adj.|切合情境語境背景的;contiguous|adj.|毗連接觸緊鄰的;contingency|n.|不時之需偶發突發事件;contingent|adj.|依條件而定的代表團分隊;continual|adj.|頻仍不休接連重複的;continue|v.|繼續延伸維繫持久;continuity|n.|連貫不中斷持久性;continuous|adj.|連續不斷不間斷的;distort|v.|扭曲;yield|v.|產出';
 
 const vocabDatabase = [];
 RAW_VOCAB_STRING.split(';').forEach(item => {
-  const [word, pos, zh] = item.split('|');
-  if (word && pos && zh) {
-    vocabDatabase.push({
-      word: word.trim(),
-      pos: pos.trim(),
-      zh: zh.trim(),
-      ex: `Students should learn how to "${word.trim()}" effectively in exams.`
-    });
+  const parts = item.split('|');
+  if (parts.length >= 3) {
+    const word = parts[0].trim();
+    const pos = parts[1].trim();
+    const zh = parts[2].trim();
+    if (word && pos && zh) {
+      let ex = `Students should learn how to "${word}" effectively in exams.`;
+      if (pos === 'n.') {
+        ex = `Understanding the concept of "${word}" is useful for daily communication.`;
+      } else if (pos === 'adj.') {
+        ex = `It is important to maintain a "${word}" perspective when evaluating facts.`;
+      } else if (pos === 'adv.') {
+        ex = `The teacher explained the concept "${word}" to ensure full clarity.`;
+      }
+      vocabDatabase.push({ word, pos, zh, ex });
+    }
   }
 });
 
 document.getElementById('totalPoolDisplay').textContent = vocabDatabase.length;
 
-/* ==========================================================
-   2. Web Audio API 音效引擎 (真實痛叫聲 + 爆漿三層音)
-   ========================================================== */
 let audioCtx = null;
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -554,9 +527,6 @@ function shoutPainText(x, y) {
   setTimeout(() => tag.remove(), 600);
 }
 
-/* ==========================================================
-   3. 遊戲核心邏輯 (穩定絕對坐標與即刻生痘)
-   ========================================================== */
 const faceEl = document.getElementById('faceEl');
 const squishIndent = document.getElementById('squishIndent');
 const popCountEl = document.getElementById('popCount');
@@ -571,13 +541,12 @@ let pops = 0;
 let currentWord = null;
 let historyWords = [];
 
-// 絕對安全區域座標 (寬度 410px, 高度 510px)
 const AREAS = [
-  { x1: 85, x2: 325, y1: 70, y2: 140 },   // 額頭區
-  { x1: 50, x2: 145, y1: 220, y2: 360 },  // 左臉頰區
-  { x1: 265, x2: 360, y1: 220, y2: 360 }, // 右臉頰區
-  { x1: 175, x2: 235, y1: 225, y2: 285 }, // 鼻子周圍
-  { x1: 135, x2: 275, y1: 400, y2: 460 }  // 下巴區
+  { x1: 85, x2: 325, y1: 70, y2: 140 },
+  { x1: 50, x2: 145, y1: 220, y2: 360 },
+  { x1: 265, x2: 360, y1: 220, y2: 360 },
+  { x1: 175, x2: 235, y1: 225, y2: 285 },
+  { x1: 135, x2: 275, y1: 400, y2: 460 }
 ];
 
 function spawnPimple() {
@@ -726,7 +695,6 @@ document.getElementById('btnAddPimple').addEventListener('click', () => {
   for (let i = 0; i < 3; i++) spawnPimple();
 });
 
-// 匯出 CSV (UTF-8 BOM 防亂碼)
 document.getElementById('btnExportCSV').addEventListener('click', () => {
   if (!historyWords.length) return alert('請先捏爆暗瘡學習單字！');
   let csv = '\uFEFF序號,英文單字,詞性,中文解釋\n';
@@ -739,16 +707,12 @@ document.getElementById('btnExportCSV').addEventListener('click', () => {
   a.click();
 });
 
-// 一鍵複製筆記
 document.getElementById('btnCopyAll').addEventListener('click', () => {
   if (!historyWords.length) return alert('尚未解鎖單字！');
   const txt = historyWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) - ${w.zh}`).join('\n');
   navigator.clipboard.writeText(txt).then(() => alert(`已成功複製 ${historyWords.length} 個英語單字到剪貼簿！`));
 });
 
-/* ==========================================================
-   4. 立即主動執行生長，永不卡死
-   ========================================================== */
 function launchAcneEngine() {
   for (let i = 0; i < 8; i++) spawnPimple();
   if (!window._pimpleInterval) {
@@ -756,10 +720,8 @@ function launchAcneEngine() {
   }
 }
 
-// 腳本載入完成直接啟動
 launchAcneEngine();
 
-// 雙重保險
 window.addEventListener('DOMContentLoaded', () => {
   if (document.querySelectorAll('.pimple').length === 0) {
     launchAcneEngine();

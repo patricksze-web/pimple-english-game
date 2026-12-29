@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pop & Learn! 爆痘英語大作戰</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background: linear-gradient(135deg, #ffd3b6 0%, #ffaaa5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            text-align: center;
+            color: #4a2c2a;
+            margin-bottom: 12px;
+        }
+        h1 {
+            margin: 0 0 6px 0;
+            font-size: 1.8rem;
+        }
+        .scoreboard {
+            font-size: 1.1rem;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.7);
+            padding: 6px 18px;
+            border-radius: 20px;
+            display: inline-block;
+        }
+        /* 臉蛋主舞台 */
+        #face-canvas {
+            position: relative;
+            width: 340px;
+            height: 420px;
+            background: #ffdfba;
+            border-radius: 170px 170px 200px 200px;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15), inset 0 -10px 20px rgba(230, 150, 120, 0.2);
+            border: 4px solid #f3c299;
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+        /* 五官裝飾 */
+        .blush {
+            position: absolute;
+            top: 220px;
+            width: 55px;
+            height: 30px;
+            background: rgba(255, 120, 120, 0.35);
+            border-radius: 50%;
+            filter: blur(4px);
+        }
+        .blush.left { left: 25px; }
+        .blush.right { right: 25px; }
+
+        .eye {
+            position: absolute;
+            top: 170px;
+            width: 16px;
+            height: 16px;
+            background: #4a2c2a;
+            border-radius: 50%;
+        }
+        .eye.left { left: 80px; }
+        .eye.right { right: 80px; }
+
+        .nose {
+            position: absolute;
+            top: 215px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 14px;
+            height: 18px;
+            background: #e2a87d;
+            border-radius: 7px;
+        }
+        .mouth {
+            position: absolute;
+            top: 275px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 20px;
+            border-bottom: 4px solid #8e4a49;
+            border-radius: 0 0 22px 22px;
+        }
+
+        /* 暗瘡元素 */
+        .pimple {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fff 0%, #fff7a0 18%, #ff4b4b 65%, #c01e1e 100%);
+            box-shadow: 0 4px 8px rgba(180, 20, 20, 0.4);
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            animation: pulse 2s infinite ease-in-out;
+            transform: translate(-50%, -50%);
+        }
+        .pimple:active, .pimple.squeezing {
+            transform: translate(-50%, -50%) scale(1.25);
+            filter: brightness(1.15);
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); }
+            50% { transform: translate(-50%, -50%) scale(1.08); }
+        }
+
+        /* 爆開噴發動畫粒子 */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            animation: burst 0.6s forwards ease-out;
+        }
+
+        @keyframes burst {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.2);
+            }
+        }
+
+        /* 彈出英語學習卡片 */
+        #vocab-card {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            background: white;
+            padding: 24px 20px;
+            border-radius: 18px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+            z-index: 100;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        @keyframes popIn {
+            0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
+            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+        }
+
+        .vocab-word {
+            font-size: 1.8rem;
+            color: #d12e2e;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+        .vocab-phonetic {
+            font-size: 0.95rem;
+            color: #777;
+            margin-bottom: 10px;
+        }
+        .vocab-meaning {
+            font-size: 1.15rem;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .vocab-sentence {
+            font-size: 0.9rem;
+            color: #555;
+            background: #fff4f2;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-style: italic;
+            line-height: 1.4;
+            margin-bottom: 18px;
+        }
+        .card-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 25px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 107, 107, 0.4);
+            transition: background 0.2s;
+        }
+        .card-btn:hover {
+            background: #ee5253;
+        }
+        .audio-btn {
+            background: none;
+            border: none;
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .tip {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #5d3a37;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>💆 Pop & Learn! 爆痘學英語</h1>
+        <div class="scoreboard">已消滅暗瘡：<span id="pop-count">0</span> 顆</div>
+    </header>
+
+    <main>
+        <div id="face-canvas">
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+            <div class="blush left"></div>
+            <div class="blush right"></div>
+            <div class="nose"></div>
+            <div class="mouth"></div>
+            <!-- 暗瘡將隨機動態生成於此處 -->
+        </div>
+    </main>
+
+    <div class="tip">💡 點擊長按暗瘡擠爆它，享受爽快解壓與英文新詞！</div>
+
+    <!-- 英語單詞彈窗卡片 -->
+    <div id="vocab-card">
+        <div class="vocab-word">
+            <span id="card-word">Relief</span>
+            <button class="audio-btn" onclick="speakWord()" title="朗讀發音">🔊</button>
+        </div>
+        <div class="vocab-phonetic" id="card-phonetic">n. /rɪˈliːf/</div>
+        <div class="vocab-meaning" id="card-meaning">解脫、輕鬆、寬慰</div>
+        <div class="vocab-sentence" id="card-sentence">"Popping this zit gave me instant relief!"</div>
+        <button class="card-btn" onclick="closeCard()">繼續解壓 💆‍♂️</button>
+    </div>
+
+    <script>
+        // 內置英語單詞庫（包含發音、詞性、中文、例句）
+        const vocabList = [
+            { word: "Relief", phonetic: "n. /rɪˈliːf/", meaning: "解脫、寬慰、放鬆感", sentence: "Popping this gave me instant relief!" },
+            { word: "Blemish", phonetic: "n. /ˈblem.ɪʃ/", meaning: "瑕疵、斑點、痘痘", sentence: "A smooth skincare routine reduces skin blemishes." },
+            { word: "Soothe", phonetic: "v. /suːð/", meaning: "舒緩、緩和、使平靜", sentence: "Apply aloe vera to soothe irritated skin." },
+            { word: "Squeeze", phonetic: "v. /skwiːz/", meaning: "擠壓、捏緊", sentence: "Gently squeeze out the stress and tension." },
+            { word: "Erupt", phonetic: "v. /ɪˈrʌpt/", meaning: "爆發、突然冒出", sentence: "A tiny zit erupted on the cheek overnight." },
+            { word: "Pores", phonetic: "n. /pɔːrz/", meaning: "毛孔", sentence: "Steam can help cleanse and unclog your pores." },
+            { word: "Glowing", phonetic: "adj. /ˈɡloʊ.ɪŋ/", meaning: "容光煥發的、發光的", sentence: "Your skin looks glowing and refreshed today." },
+            { word: "Satisfying", phonetic: "adj. /ˈsæt̬.ɪs.faɪ.ɪŋ/", meaning: "令人極度滿足的、爽快的", sentence: "That was the most satisfying pop ever!" },
+            { word: "Inflamed", phonetic: "adj. /ɪnˈfleɪmd/", meaning: "發炎的、紅腫的", sentence: "Don't touch your face when it is inflamed." },
+            { word: "Detox", phonetic: "n./v. /ˈdiː.tɑːks/", meaning: "排毒、清理淨化", sentence: "Drink plenty of water to detox your body." }
+        ];
+
+        let popCount = 0;
+        let currentWord = "";
+        const face = document.getElementById('face-canvas');
+        const countDisplay = document.getElementById('pop-count');
+        const card = document.getElementById('vocab-card');
+
+        // 音頻合成（Web Audio API 生成捏爆聲音，無需外鏈資源）
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        function playPopSound() {
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(700, audioCtx.currentTime + 0.05);
+            osc.frequency.exponentialRampToValueAtTime(40, audioCtx.currentTime + 0.14);
+
+            gain.gain.setValueAtTime(1, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.14);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.14);
+        }
+
+        // 生成粒子噴射特效
+        function createBurstParticles(x, y) {
+            const colors = ['#fff', '#fff275', '#ff3838', '#ffeaa7'];
+            for (let i = 0; i < 18; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 8 + 4;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                p.style.left = x + 'px';
+                p.style.top = y + 'px';
+
+                // 隨機噴射方向與距離
+                const angle = Math.random() * Math.PI * 2;
+                const distance = Math.random() * 65 + 20;
+                p.style.setProperty('--tx', `${Math.cos(angle) * distance}px`);
+                p.style.setProperty('--ty', `${Math.sin(angle) * distance}px`);
+
+                face.appendChild(p);
+                setTimeout(() => p.remove(), 600);
+            }
+        }
+
+        // 生成一顆新暗瘡
+        function spawnPimple() {
+            const pimple = document.createElement('div');
+            pimple.className = 'pimple';
+
+            // 隨機大小與安全坐標（避開邊界與眼睛中央）
+            const size = Math.floor(Math.random() * 16) + 26; // 26px - 42px
+            const posX = Math.floor(Math.random() * 220) + 60;
+            const posY = Math.floor(Math.random() * 260) + 70;
+
+            pimple.style.width = `${size}px`;
+            pimple.style.height = `${size}px`;
+            pimple.style.left = `${posX}px`;
+            pimple.style.top = `${posY}px`;
+
+            // 點擊事件：擠爆
+            pimple.addEventListener('pointerdown', function (e) {
+                e.stopPropagation();
+                popPimple(pimple, posX, posY);
+            });
+
+            face.appendChild(pimple);
+        }
+
+        // 擠爆暗瘡邏輯
+        function popPimple(elem, x, y) {
+            playPopSound();
+            createBurstParticles(x, y);
+            elem.remove();
+
+            popCount++;
+            countDisplay.innerText = popCount;
+
+            // 隨機抽選英語單詞並展示
+            const item = vocabList[Math.floor(Math.random() * vocabList.length)];
+            currentWord = item.word;
+
+            document.getElementById('card-word').innerText = item.word;
+            document.getElementById('card-phonetic').innerText = item.phonetic;
+            document.getElementById('card-meaning').innerText = item.meaning;
+            document.getElementById('card-sentence').innerText = `"${item.sentence}"`;
+
+            card.style.display = 'block';
+
+            // 自動語音朗讀該單詞
+            speakWord();
+        }
+
+        // 關閉單詞卡片並產生下一顆暗瘡
+        function closeCard() {
+            card.style.display = 'none';
+            spawnPimple();
+            // 保持畫面上隨機有 2-3 顆可以連環擠
+            if (face.querySelectorAll('.pimple').length < 2) {
+                setTimeout(spawnPimple, 400);
+            }
+        }
+
+        // 語音朗讀
+        function speakWord() {
+            if ('speechSynthesis' in window && currentWord) {
+                const utter = new SpeechSynthesisUtterance(currentWord);
+                utter.lang = 'en-US';
+                utter.rate = 0.85;
+                window.speechSynthesis.speak(utter);
+            }
+        }
+
+        // 初始化遊戲：初始生成 3 顆暗瘡
+        window.onload = () => {
+            spawnPimple();
+            spawnPimple();
+            spawnPimple();
+        };
+    </script>
+</body>
+</html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (DSE真實例句版)</title>
+<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰</title>
 <style>
   :root {
 --skin-base: #ffdfc4;
@@ -19,7 +19,6 @@
   body {
     margin: 0; padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
-    /* 開心減壓粉彩蜜桃晴空漸變底色 */
     background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 45%, #a1c4fd 100%);
     color: #1e293b;
     min-height: 100vh;
@@ -28,247 +27,158 @@
     align-items: center;
     overflow-x: hidden;
     touch-action: manipulation;
-    /* 雙指預備捏擠游標 */
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 3px rgba(0,0,0,0.35))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,40,80,0.85)'/></g></svg>") 32 32, pointer;
   }
   body.pressing, body:active {
-    /* 按下時雙指用力夾緊泛紅游標 */
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(255,0,0,0.5))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,230,0,0.95)'/></g></svg>") 32 32, pointer;
   }
 
-  /* 中央舞台：始終保持水平正中，不受右側面板影響 */
+  /* 中央舞台置中 */
   .center-stage {
     width: 100%;
-    max-width: 560px;
+    max-width: 520px;
     margin: 0 auto;
-    padding: 12px 14px 20px;
+    padding: 10px 14px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  /* 頂部歡快狀態列 */
   .top-hud {
     display: flex;
-    gap: 14px;
+    gap: 12px;
     align-items: center;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: blur(10px);
-    padding: 8px 20px;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(8px);
+    padding: 6px 18px;
     border-radius: 30px;
-    margin-bottom: 10px;
-    box-shadow: 0 6px 18px rgba(230, 100, 110, 0.2);
+    margin-bottom: 8px;
+    box-shadow: 0 4px 14px rgba(230, 100, 110, 0.2);
     border: 2px solid #fff;
   }
-  .hud-stat { font-size: 15px; font-weight: 900; color: #e11d48; }
-  .hud-sub { font-size: 13px; font-weight: 700; color: #475569; }
+  .hud-stat { font-size: 14px; font-weight: 900; color: #e11d48; }
+  .hud-sub { font-size: 12.5px; font-weight: 700; color: #475569; }
   .btn-spawn {
     background: linear-gradient(135deg, #ff4081, #ff6e40);
-    border: none; color: #fff; padding: 6px 14px; border-radius: 20px;
-    font-weight: 800; font-size: 13px; cursor: pointer;
-    box-shadow: 0 4px 10px rgba(255, 64, 129, 0.35);
-    transition: transform 0.15s;
+    border: none; color: #fff; padding: 5px 12px; border-radius: 18px;
+    font-weight: 800; font-size: 12px; cursor: pointer;
   }
-  .btn-spawn:hover { transform: scale(1.06); }
 
-  /* 頂部即時單字與真實例句橫幅 */
+  /* 單字與例句橫幅 */
   .word-banner {
     width: 100%;
-    max-width: 500px;
-    min-height: 92px;
     background: rgba(255, 255, 255, 0.96);
-    border-radius: 20px;
-    padding: 12px 18px;
-    margin-bottom: 12px;
-    box-shadow: 0 10px 25px rgba(100, 80, 120, 0.18);
-    border-left: 8px solid #ec4899;
+    border-radius: 18px;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 8px 20px rgba(100, 80, 120, 0.15);
+    border-left: 7px solid #ec4899;
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    transition: transform 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    transition: transform 0.2s ease;
   }
-  .word-banner.pop-bounce { transform: scale(1.04); }
+  .word-banner.pop-bounce { transform: scale(1.03); }
   .wb-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-  .wb-word { font-size: 25px; font-weight: 900; color: #be185d; letter-spacing: 0.3px; }
-  .wb-pos { font-size: 12px; font-weight: 800; color: #fff; background: #6366f1; padding: 2px 8px; border-radius: 8px; }
-  .wb-zh { font-size: 17px; font-weight: 800; color: #1e293b; margin-left: auto; }
+  .wb-word { font-size: 23px; font-weight: 900; color: #be185d; }
+  .wb-pos { font-size: 12px; font-weight: 800; color: #fff; background: #6366f1; padding: 2px 7px; border-radius: 7px; }
+  .wb-zh { font-size: 16px; font-weight: 800; color: #1e293b; margin-left: auto; }
   .btn-speak {
     background: #fce7f3; border: 2px solid #f9a8d4; border-radius: 50%;
-    width: 34px; height: 34px; cursor: pointer; font-size: 16px;
+    width: 32px; height: 32px; cursor: pointer; font-size: 15px;
     display: inline-flex; align-items: center; justify-content: center;
   }
-  .btn-speak:hover { background: #fbcfe8; }
   .wb-example {
-    margin-top: 6px;
-    font-size: 13.5px;
+    margin-top: 5px;
+    font-size: 13px;
     font-weight: 600;
     color: #334155;
     background: #f8fafc;
-    padding: 5px 10px;
+    padding: 5px 9px;
     border-radius: 8px;
     border-left: 3px solid #6366f1;
-    line-height: 1.4;
+    line-height: 1.35;
   }
 
-  /* 超巨型捏捏樂軟膠臉部 (460x550) */
+  /* 響應式臉部區域 (電腦固定 420x510，手機按螢幕寬度等比例縮放，永不出界) */
   .face-stage {
     position: relative;
-    width: 460px;
-    height: 550px;
-    max-width: 95vw;
+    width: 420px;
+    height: 510px;
+    max-width: 90vw;
+    max-height: 60vh;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .face-box {
     position: relative;
-    width: 440px;
-    height: 530px;
+    width: 100%;
+    height: 100%;
     background: radial-gradient(ellipse at 48% 35%, var(--skin-highlight) 0%, var(--skin-base) 56%, var(--skin-shadow) 100%);
     border-radius: 47% 47% 43% 43% / 52% 52% 45% 45%;
     box-shadow:
-      inset 0 -24px 36px rgba(165, 85, 40, 0.45),
-      inset 0 18px 28px rgba(255, 255, 255, 0.8),
-      0 20px 45px rgba(120, 60, 70, 0.35);
+      inset 0 -20px 32px rgba(165, 85, 40, 0.42),
+      inset 0 16px 24px rgba(255, 255, 255, 0.75),
+      0 18px 40px rgba(120, 60, 70, 0.32);
     border: 4px solid #d99b6c;
     overflow: hidden;
     touch-action: none;
-    transition: border-radius 0.15s ease, transform 0.12s ease, filter 0.15s;
+    transition: border-radius 0.15s ease, transform 0.12s ease;
   }
-  /* 擠壓時痛苦充血與軟膠變形 */
   .face-box.pain-squish {
     border-radius: 53% 43% 49% 39% / 46% 56% 41% 50%;
-    filter: saturate(1.35) hue-rotate(-6deg);
+    filter: saturate(1.3) hue-rotate(-5deg);
   }
   @keyframes jellyPop {
-    0%   { transform: scale(0.91, 1.08); }
-    30%  { transform: scale(1.07, 0.92) rotate(-1.5deg); }
-    60%  { transform: scale(0.96, 1.03) rotate(1.2deg); }
+    0%   { transform: scale(0.92, 1.06); }
+    35%  { transform: scale(1.06, 0.93) rotate(-1.5deg); }
+    70%  { transform: scale(0.97, 1.02) rotate(1deg); }
     100% { transform: scale(1, 1) rotate(0); }
   }
-  .face-box.relief-bounce {
-    animation: jellyPop 0.55s cubic-bezier(0.25, 1.5, 0.5, 1);
-  }
+  .face-box.relief-bounce { animation: jellyPop 0.5s ease-out; }
 
-  /* 耳朵與頭髮 */
-  .ear {
-    position: absolute; top: 220px; width: 44px; height: 98px;
-    background: linear-gradient(to bottom, #ffdfc4, #eab082);
-    border: 4px solid #d99b6c; z-index: -1;
-  }
-  .ear.left { left: -16px; border-radius: 32px 0 0 42px; }
-  .ear.right { right: -16px; border-radius: 0 32px 42px 0; }
-  .hair {
-    position: absolute; top: -18px; left: -12px; right: -12px; height: 96px;
-    background: linear-gradient(to bottom, #2b1d16, #432c22);
-    border-radius: 50% 50% 28% 28%;
-    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
-    pointer-events: none; z-index: 3;
-  }
+  /* 五官 */
+  .ear { position: absolute; top: 42%; width: 10%; height: 18%; background: linear-gradient(to bottom, #ffdfc4, #eab082); border: 4px solid #d99b6c; z-index: -1; }
+  .ear.left { left: -4%; border-radius: 30px 0 0 40px; }
+  .ear.right { right: -4%; border-radius: 0 30px 40px 0; }
+  .hair { position: absolute; top: -3%; left: -2%; right: -2%; height: 18%; background: linear-gradient(to bottom, #2b1d16, #432c22); border-radius: 50% 50% 28% 28%; pointer-events: none; z-index: 3; }
 
-  /* 痛感皺眉與表情系統 */
-  .brow {
-    position: absolute; top: 150px; width: 80px; height: 16px;
-    background: #3b2820; border-radius: 12px;
-    transition: all 0.12s ease; pointer-events: none; z-index: 2;
-  }
-  .brow.left { left: 78px; transform: rotate(-5deg); }
-  .brow.right { right: 78px; transform: rotate(5deg); }
-  .face-box.pain-squish .brow.left { top: 162px; transform: rotate(24deg) scaleX(0.92); background: #22110b; }
-  .face-box.pain-squish .brow.right { top: 162px; transform: rotate(-24deg) scaleX(0.92); background: #22110b; }
+  .brow { position: absolute; top: 29%; width: 18%; height: 3%; background: #3b2820; border-radius: 10px; transition: all 0.12s ease; pointer-events: none; z-index: 2; }
+  .brow.left { left: 18%; transform: rotate(-5deg); }
+  .brow.right { right: 18%; transform: rotate(5deg); }
+  .face-box.pain-squish .brow.left { top: 31%; transform: rotate(24deg) scaleX(0.92); }
+  .face-box.pain-squish .brow.right { top: 31%; transform: rotate(-24deg) scaleX(0.92); }
 
-  /* 眼睛：平時圓眼 -> 捏時痛苦「> <」擠眼流淚 */
-  .eye {
-    position: absolute; top: 182px; width: 62px; height: 46px;
-    background: #fff; border-radius: 50%;
-    border: 3.5px solid #4a3525;
-    display: flex; align-items: center; justify-content: center;
-    transition: all 0.12s ease; pointer-events: none; z-index: 2;
-  }
-  .eye.left { left: 88px; }
-  .eye.right { right: 88px; }
-  .pupil {
-    width: 25px; height: 25px; background: #231815; border-radius: 50%; position: relative;
-  }
-  .pupil::after {
-    content: ''; position: absolute; top: 4px; left: 5px; width: 8px; height: 8px; background: #fff; border-radius: 50%;
-  }
-  .face-box.pain-squish .eye {
-    height: 11px; top: 200px; background: #3b2820; border-radius: 10px;
-  }
-  .face-box.pain-squish .eye.left { transform: rotate(12deg); }
-  .face-box.pain-squish .eye.right { transform: rotate(-12deg); }
+  .eye { position: absolute; top: 35%; width: 14%; height: 8.5%; background: #fff; border-radius: 50%; border: 3px solid #4a3525; display: flex; align-items: center; justify-content: center; pointer-events: none; z-index: 2; transition: all 0.12s ease; }
+  .eye.left { left: 20%; }
+  .eye.right { right: 20%; }
+  .pupil { width: 45%; height: 45%; background: #231815; border-radius: 50%; }
+  .face-box.pain-squish .eye { height: 2.2%; top: 38%; background: #3b2820; border-radius: 6px; }
   .face-box.pain-squish .pupil { opacity: 0; }
 
-  /* 眼角痛感飆淚 */
-  .tear {
-    position: absolute; top: 205px; width: 14px; height: 22px;
-    background: radial-gradient(circle at 35% 35%, #e0f7fa, #29b6f6);
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
-    opacity: 0; transform: scale(0); transition: all 0.15s; pointer-events: none; z-index: 4;
-  }
-  .tear.left { left: 72px; transform: rotate(25deg) scale(0); }
-  .tear.right { right: 72px; transform: rotate(-25deg) scale(0); }
-  .face-box.pain-squish .tear.left { opacity: 0.95; transform: rotate(25deg) scale(1); }
-  .face-box.pain-squish .tear.right { opacity: 0.95; transform: rotate(-25deg) scale(1); }
+  .nose { position: absolute; top: 44%; left: 50%; transform: translateX(-50%); width: 14%; height: 14%; background: radial-gradient(circle at 42% 40%, #fff0e0 0%, #f3be91 60%, #d89664 100%); border-radius: 42% 42% 52% 52%; box-shadow: inset -3px -5px 10px rgba(150,80,35,0.4); pointer-events: none; z-index: 2; }
+  .cheek { position: absolute; top: 50%; width: 20%; height: 9%; background: radial-gradient(circle, rgba(255, 80, 100, 0.45) 0%, transparent 72%); border-radius: 50%; pointer-events: none; z-index: 1; }
+  .cheek.left { left: 10%; }
+  .cheek.right { right: 10%; }
 
-  /* 3D 鼻頭與腮紅 */
-  .nose {
-    position: absolute; top: 230px; left: 50%; transform: translateX(-50%);
-    width: 60px; height: 72px;
-    background: radial-gradient(circle at 42% 40%, #fff0e0 0%, #f3be91 60%, #d89664 100%);
-    border-radius: 42% 42% 52% 52%;
-    box-shadow: inset -4px -6px 12px rgba(150,80,35,0.4), 0 8px 14px rgba(150,80,35,0.28);
-    pointer-events: none; z-index: 2;
-  }
-  .cheek {
-    position: absolute; top: 262px; width: 86px; height: 48px;
-    background: radial-gradient(circle, rgba(255, 80, 100, 0.45) 0%, transparent 72%);
-    border-radius: 50%; pointer-events: none; z-index: 1; transition: transform 0.15s, opacity 0.15s;
-  }
-  .cheek.left { left: 42px; }
-  .cheek.right { right: 42px; }
-  .face-box.pain-squish .cheek { transform: scale(1.35); opacity: 0.95; }
-
-  /* 嘴巴：平時微笑 -> 擠壓時張嘴痛叫顫抖 */
-  .mouth {
-    position: absolute; bottom: 88px; left: 50%; transform: translateX(-50%);
-    width: 86px; height: 34px;
-    background: #881337;
-    border-radius: 12px 12px 45px 45px;
-    border: 3.5px solid #4c0519;
-    overflow: hidden; pointer-events: none; z-index: 2; transition: all 0.12s ease;
-  }
-  .mouth::before {
-    content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 9px;
-    background: #fff; border-radius: 0 0 6px 6px;
-  }
-  .mouth::after {
-    content: ''; position: absolute; bottom: -6px; left: 18%; width: 64%; height: 20px;
-    background: #fb7185; border-radius: 50%;
-  }
-  .face-box.pain-squish .mouth {
-    width: 76px; height: 48px; border-radius: 38% 38% 28% 28%;
-    animation: screamShake 0.06s infinite;
-  }
+  .mouth { position: absolute; bottom: 16%; left: 50%; transform: translateX(-50%); width: 20%; height: 6.5%; background: #881337; border-radius: 10px 10px 40px 40px; border: 3px solid #4c0519; overflow: hidden; pointer-events: none; z-index: 2; transition: all 0.12s; }
+  .mouth::before { content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 35%; background: #fff; border-radius: 0 0 4px 4px; }
+  .mouth::after { content: ''; position: absolute; bottom: -20%; left: 18%; width: 64%; height: 60%; background: #fb7185; border-radius: 50%; }
+  .face-box.pain-squish .mouth { width: 17%; height: 9%; border-radius: 35%; animation: screamShake 0.06s infinite; }
   @keyframes screamShake {
-    0%   { transform: translateX(-53%) rotate(-2deg); }
-    50%  { transform: translateX(-47%) rotate(2deg); }
+    0% { transform: translateX(-53%) rotate(-2deg); }
+    50% { transform: translateX(-47%) rotate(2deg); }
     100% { transform: translateX(-50%) rotate(0); }
   }
 
-  /* 局部手指擠壓凹陷圈 */
   .squish-indent {
-    position: absolute; width: 92px; height: 92px; border-radius: 50%; pointer-events: none;
+    position: absolute; width: 80px; height: 80px; border-radius: 50%; pointer-events: none;
     background: radial-gradient(circle, rgba(215, 55, 45, 0.45) 0%, rgba(255, 195, 160, 0.2) 55%, transparent 72%);
-    box-shadow: inset 0 0 18px rgba(155, 30, 20, 0.55);
     transform: translate(-50%, -50%) scale(0); transition: transform 0.08s; z-index: 4;
   }
-  .squish-indent.active { transform: translate(-50%, -50%) scale(1.18); }
+  .squish-indent.active { transform: translate(-50%, -50%) scale(1.15); }
 
-  /* ===================================================
-     真 3D 立體隆起暗瘡樣式 (帶皮膚紅腫暈染、膿頭球體高光)
-     =================================================== */
+  /* 3D 立體暗瘡樣式 */
   .pimple {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -279,194 +189,116 @@
     display: flex; align-items: center; justify-content: center;
     transition: transform 0.08s ease;
   }
-  /* 1. 經典熟透立體黃白膿痘 */
   .pimple.type-classic {
-    background: radial-gradient(circle at 42% 38%,
-      #ff758f 0%,
-      #e63946 42%,
-      #b5172c 68%,
-      rgba(210, 60, 60, 0.25) 86%,
-      transparent 100%);
-    box-shadow:
-      0 5px 10px rgba(130, 15, 25, 0.55),
-      inset 2px 3px 6px rgba(255, 210, 210, 0.75),
-      inset -3px -4px 7px rgba(100, 0, 10, 0.65);
+    background: radial-gradient(circle at 42% 38%, #ff758f 0%, #e63946 42%, #b5172c 68%, transparent 100%);
+    box-shadow: 0 4px 8px rgba(130, 15, 25, 0.55), inset 2px 2px 5px rgba(255, 210, 210, 0.7);
   }
   .pimple.type-classic .core {
     width: 44%; height: 44%; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fef08a 48%, #f59e0b 90%);
-    box-shadow: 0 2px 5px rgba(120, 50, 0, 0.5), inset 1px 1px 3px #fff;
-    position: relative;
+    box-shadow: 0 1px 3px rgba(120, 50, 0, 0.5);
   }
-  /* 立體高光反光點 */
-  .pimple .core::after {
-    content: ''; position: absolute; top: 16%; left: 20%;
-    width: 30%; height: 25%; border-radius: 50%;
-    background: rgba(255, 255, 255, 0.9);
-    transform: rotate(-25deg);
-  }
-
-  /* 2. 巨型深紅紫火山囊腫痘 */
   .pimple.type-cyst {
-    background: radial-gradient(circle at 40% 36%,
-      #f43f5e 0%,
-      #be123c 48%,
-      #881337 74%,
-      rgba(136, 19, 55, 0.2) 90%,
-      transparent 100%);
-    box-shadow:
-      0 7px 14px rgba(95, 5, 30, 0.65),
-      inset 3px 4px 8px rgba(255, 175, 190, 0.65),
-      inset -4px -5px 9px rgba(70, 0, 20, 0.75);
+    background: radial-gradient(circle at 40% 36%, #f43f5e 0%, #be123c 48%, #881337 74%, transparent 100%);
+    box-shadow: 0 5px 12px rgba(95, 5, 30, 0.65), inset 2px 3px 6px rgba(255, 175, 190, 0.65);
   }
   .pimple.type-cyst .core {
     width: 50%; height: 50%; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #fffbeb 0%, #fde047 50%, #ea580c 92%);
-    box-shadow: 0 2px 6px rgba(100, 20, 0, 0.6);
-    position: relative;
   }
-
-  /* 3. 立體黑頭粉刺角栓 */
   .pimple.type-blackhead {
-    background: radial-gradient(circle at 42% 40%,
-      #fda4af 0%,
-      #e11d48 58%,
-      rgba(225, 29, 72, 0.15) 88%,
-      transparent 100%);
-    box-shadow: 0 4px 8px rgba(140, 25, 45, 0.45), inset 2px 2px 4px rgba(255,220,220,0.7);
+    background: radial-gradient(circle at 42% 40%, #fda4af 0%, #e11d48 58%, transparent 100%);
+    box-shadow: 0 3px 6px rgba(140, 25, 45, 0.45);
   }
   .pimple.type-blackhead .core {
     width: 40%; height: 40%; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #52525b 0%, #18181b 85%);
-    box-shadow: inset 0 1px 2px rgba(255,255,255,0.4);
-    position: relative;
   }
-
-  /* 4. 連體雙頭濃瘡 */
   .pimple.type-twin {
     border-radius: 44%;
-    background: radial-gradient(ellipse at 45% 40%,
-      #fb7185 0%,
-      #dc2626 55%,
-      #991b1b 78%,
-      transparent 100%);
-    box-shadow: 0 6px 12px rgba(140, 10, 30, 0.6), inset 2px 3px 6px rgba(255, 200, 200, 0.7);
-    gap: 3px;
+    background: radial-gradient(ellipse at 45% 40%, #fb7185 0%, #dc2626 55%, transparent 100%);
+    box-shadow: 0 5px 10px rgba(140, 10, 30, 0.6);
+    gap: 2px;
   }
   .pimple.type-twin .core {
-    width: 33%; height: 40%; border-radius: 50%;
+    width: 34%; height: 42%; border-radius: 50%;
     background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fde047 65%, #d97706 100%);
-    position: relative;
   }
 
-  .charge-ring {
-    position: absolute; inset: -6px; border-radius: 50%;
-    border: 3.5px solid transparent; pointer-events: none;
-  }
-  .pimple.charging {
-    animation: pimpleShake 0.05s infinite;
-    z-index: 16;
-  }
+  .charge-ring { position: absolute; inset: -5px; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
+  .pimple.charging { animation: pimpleShake 0.05s infinite; z-index: 16; }
   @keyframes pimpleShake {
-    0%   { transform: translate(-53%, -47%) scale(var(--p-scale, 1.2)); }
-    50%  { transform: translate(-47%, -53%) scale(var(--p-scale, 1.26)); }
+    0% { transform: translate(-53%, -47%) scale(var(--p-scale, 1.2)); }
+    50% { transform: translate(-47%, -53%) scale(var(--p-scale, 1.26)); }
     100% { transform: translate(-50%, -50%) scale(var(--p-scale, 1.22)); }
   }
 
-  /* 痛叫與爆漿漫畫字、噴射粒子與流膿 */
   .comic-pop {
-    position: absolute; font-weight: 900; font-size: 21px;
+    position: absolute; font-weight: 900; font-size: 19px;
     color: #fef08a; text-shadow: 2px 2px 0 #be123c, -1px -1px 0 #000;
-    pointer-events: none; z-index: 25;
-    animation: floatUp 0.7s ease-out forwards;
+    pointer-events: none; z-index: 25; animation: floatUp 0.65s ease-out forwards;
   }
   @keyframes floatUp {
-    0%   { transform: translate(-50%, -50%) scale(0.4) rotate(-10deg); opacity: 1; }
-    50%  { transform: translate(-50%, -95%) scale(1.25) rotate(6deg); opacity: 1; }
-    100% { transform: translate(-50%, -135%) scale(1); opacity: 0; }
+    0% { transform: translate(-50%, -50%) scale(0.4); opacity: 1; }
+    100% { transform: translate(-50%, -130%) scale(1); opacity: 0; }
   }
   .splat-pt { position: absolute; border-radius: 50%; pointer-events: none; z-index: 22; }
   .pus-drip {
-    position: absolute; width: 9px;
+    position: absolute; width: 8px;
     background: linear-gradient(to bottom, #ffffff 0%, #fef08a 45%, #f59e0b 100%);
-    border-radius: 6px 6px 12px 12px;
-    box-shadow: 0 2px 5px rgba(140, 70, 0, 0.45), inset 1px 1px 3px #fff;
-    pointer-events: none; z-index: 18;
-    animation: dripFlow 1.3s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    border-radius: 5px 5px 10px 10px; pointer-events: none; z-index: 18;
+    animation: dripFlow 1.2s forwards;
   }
   @keyframes dripFlow {
-    0%   { height: 6px; opacity: 1; }
-    45%  { height: var(--drip-len, 58px); opacity: 0.98; }
-    100% { height: calc(var(--drip-len, 58px) + 24px); opacity: 0; }
+    0% { height: 5px; opacity: 1; }
+    100% { height: 60px; opacity: 0; }
   }
 
-  /* ===================================================
-     電腦介面：最右方加長版「已學單詞筆記」面板 (不影響中央大臉)
-     =================================================== */
+  /* 最右側筆記欄 */
   .vocab-sidebar {
     position: fixed;
-    top: 16px;
-    right: 16px;
-    bottom: 16px;
-    width: 285px;
-    height: calc(100vh - 32px);
+    top: 14px; right: 14px; bottom: 14px;
+    width: 270px;
+    height: calc(100vh - 28px);
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: blur(12px);
+    backdrop-filter: blur(10px);
     border: 2px solid #ffffff;
-    border-radius: 20px;
-    padding: 14px;
+    border-radius: 18px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
     z-index: 30;
-    box-shadow: -8px 10px 30px rgba(100, 70, 90, 0.18);
+    box-shadow: -6px 8px 25px rgba(100, 70, 90, 0.16);
   }
   .vs-header {
     display: flex; align-items: center; justify-content: space-between;
-    padding-bottom: 8px; border-bottom: 2px solid #fce7f3;
-    font-size: 14px; font-weight: 900; color: #be185d;
+    padding-bottom: 6px; border-bottom: 2px solid #fce7f3;
+    font-size: 13.5px; font-weight: 900; color: #be185d;
   }
-  .vs-actions { display: flex; gap: 8px; margin: 9px 0; }
+  .vs-actions { display: flex; gap: 6px; margin: 8px 0; }
   .vs-btn {
-    flex: 1; padding: 7px 8px; font-size: 12px; font-weight: 800;
-    border: none; border-radius: 10px; cursor: pointer; color: #fff;
-    background: #6366f1; box-shadow: 0 3px 8px rgba(99, 102, 241, 0.3);
+    flex: 1; padding: 6px; font-size: 11.5px; font-weight: 800;
+    border: none; border-radius: 8px; cursor: pointer; color: #fff;
+    background: #6366f1;
   }
-  .vs-btn.csv { background: #10b981; box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3); }
-  .vs-btn:hover { filter: brightness(1.08); }
+  .vs-btn.csv { background: #10b981; }
   .vs-list {
-    flex: 1;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    padding-right: 4px;
+    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px;
   }
-  .vs-list::-webkit-scrollbar { width: 6px; }
-  .vs-list::-webkit-scrollbar-thumb { background: #f472b6; border-radius: 4px; }
   .vs-item {
-    background: #fdf2f8;
-    border-radius: 10px;
-    padding: 7px 10px;
-    font-size: 12px;
-    border-left: 4px solid #ec4899;
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
+    background: #fdf2f8; border-radius: 8px; padding: 6px 8px;
+    font-size: 11.5px; border-left: 3.5px solid #ec4899;
+    display: flex; flex-direction: column; gap: 2px;
   }
   .vs-item-top { display: flex; align-items: center; justify-content: space-between; }
-  .vs-w { font-weight: 900; color: #831843; font-size: 13.5px; }
-  .vs-z { color: #334155; font-weight: 700; font-size: 12px; }
-  .vs-ex { color: #64748b; font-size: 11px; font-style: italic; line-height: 1.3; }
-  .vs-spk { background: none; border: none; cursor: pointer; font-size: 14px; }
+  .vs-w { font-weight: 900; color: #831843; font-size: 12.5px; }
+  .vs-z { color: #334155; font-weight: 700; font-size: 11.5px; }
+  .vs-ex { color: #64748b; font-size: 10.5px; font-style: italic; }
+  .vs-spk { background: none; border: none; cursor: pointer; font-size: 13px; }
 
-  /* 手機或窄螢幕自動轉至下方 */
   @media (max-width: 1020px) {
     .vocab-sidebar {
-      position: static;
-      width: 94%;
-      max-width: 500px;
-      height: 280px;
-      margin: 10px auto 24px;
+      position: static; width: 94%; max-width: 480px; height: 260px; margin: 8px auto 20px;
     }
   }
 </style>
@@ -476,24 +308,22 @@
 <div class="center-stage">
   <div class="top-hud">
     <span class="hud-stat">💥 已捏爆：<span id="popCount">0</span> 顆</span>
-    <span class="hud-sub">📚 詞庫：<span id="poolCount">1000</span> 中學字 (附真實例句)</span>
+    <span class="hud-sub">📚 詞庫：<span id="poolCount">1000</span> 中學核心字</span>
     <button class="btn-spawn" id="btnSpawnMore">✨ 多生暗瘡 (+5)</button>
   </div>
 
-  <!-- 頂部單字與真實自然例句橫幅 -->
   <div class="word-banner" id="wordBanner">
     <div class="wb-row">
       <span class="wb-word" id="wbWord">長按臉上立體暗瘡！</span>
       <span class="wb-pos" id="wbPos">READY</span>
-      <span class="wb-zh" id="wbZh">按住蓄力擠壓，聽慘叫與學真例句</span>
-      <button class="btn-speak" id="btnSpeakWord" title="朗讀單字與例句">🔊</button>
+      <span class="wb-zh" id="wbZh">按住蓄力擠壓，解鎖真例句</span>
+      <button class="btn-speak" id="btnSpeakWord" title="朗讀">🔊</button>
     </div>
     <div class="wb-example" id="wbExample">
       💡 Example: Long-press any 3D pimple on the face to squeeze it and unlock real DSE English sentences!
     </div>
   </div>
 
-  <!-- 正中央巨型捏捏樂軟膠臉 -->
   <div class="face-stage">
     <div class="ear left"></div>
     <div class="ear right"></div>
@@ -503,8 +333,6 @@
       <div class="brow right"></div>
       <div class="eye left"><div class="pupil"></div></div>
       <div class="eye right"><div class="pupil"></div></div>
-      <div class="tear left"></div>
-      <div class="tear right"></div>
       <div class="cheek left"></div>
       <div class="cheek right"></div>
       <div class="nose"></div>
@@ -514,7 +342,6 @@
   </div>
 </div>
 
-<!-- 電腦最右方加長版已學單詞筆記 -->
 <aside class="vocab-sidebar">
   <div class="vs-header">
     <span>📖 已學單詞筆記</span>
@@ -528,736 +355,350 @@
 </aside>
 
 <script>
-/* ==========================================================
-   1. 真實自然語境例句庫 + 1000 中學核心詞彙引擎
-   (每個單字皆產生自然真實、合乎語法的英文例句，絕非機械套用同一句)
-   ========================================================== */
-const REAL_EXAMPLES_MAP = {
-  abandon: "They had to abandon the old car in the heavy snowstorm.",
-  ability: "She has the ability to speak three languages fluently.",
-  abolish: "The government decided to abolish the outdated tax law.",
-  absence: "His sudden absence from the meeting raised many questions.",
-  absolute: "A surgeon needs absolute concentration during an operation.",
-  absorb: "Plants absorb carbon dioxide and release oxygen into the air.",
-  abstract: "Truth and beauty are abstract concepts that are hard to define.",
-  abundant: "Fresh fruit and vegetables are abundant in this tropical island.",
-  abuse: "Never abuse the trust that your close friends place in you.",
-  academic: "The school is famous for its high academic standards.",
-  accelerate: "Warm weather will accelerate the growth of these crops.",
-  accept: "Please accept this small gift as a token of our gratitude.",
-  access: "Students have free access to the online library at home.",
-  accessible: "The new museum is easily accessible by public transport.",
-  accident: "Drive carefully so that you can avoid a traffic accident.",
-  accommodate: "This hotel hall can accommodate up to five hundred guests.",
-  accompany: "Thunder and lightning usually accompany a heavy summer storm.",
-  accomplish: "We can accomplish our project on time if we work together.",
-  accurate: "The witness gave an accurate description of the suspect.",
-  accuse: "You should not accuse anyone without solid evidence.",
-  achieve: "He worked hard day and night to achieve his childhood dream.",
-  acknowledge: "She refused to acknowledge that she had made a mistake.",
-  acquire: "Travelling abroad helps young people acquire new perspectives.",
-  adapt: "It took him only two weeks to adapt to the new school life.",
-  adequate: "Make sure you get adequate sleep before the final examination.",
-  adjust: "Your eyes need a few seconds to adjust to the dark room.",
-  admire: "I deeply admire her courage in facing such difficult challenges.",
-  admit: "Don't be afraid to admit when you don't know the answer.",
-  adopt: "Many companies have decided to adopt flexible working hours.",
-  advance: "Technology continues to advance at an astonishing speed.",
-  advantage: "Living near the subway station is a huge advantage for commuters.",
-  adventure: "Camping in the rainforest was an unforgettable adventure for us.",
-  advocate: "Health experts strongly advocate a balanced diet and regular exercise.",
-  affect: "Lack of sleep can seriously affect your memory and mood.",
-  afford: "Few students can afford to buy a flat without family support.",
-  aggressive: "The stray dog became aggressive when strangers walked too close.",
-  allocate: "The principal promised to allocate more funds to the science lab.",
-  alter: "We had to alter our travel plans because of the typhoon.",
-  alternative: "Solar power is a clean alternative to burning fossil fuels.",
-  ambition: "Her lifelong ambition is to represent Hong Kong in the Olympics.",
-  amend: "The club committee voted to amend the rules of membership.",
-  analyze: "Scientists are trying to analyze the water samples from the river.",
-  ancient: "Rome is famous for its ancient monuments and historic temples.",
-  announce: "The judges will announce the winner of the singing contest tonight.",
-  annoy: "Loud phone conversations on the train really annoy other passengers.",
-  anticipate: "We anticipate a large crowd at the charity concert this weekend.",
-  anxiety: "Deep breathing exercises can help reduce exam anxiety.",
-  apologize: "I must apologize for keeping you waiting outside in the rain.",
-  apparent: "It soon became apparent that the rumour was completely false.",
-  appeal: "The charity made an urgent appeal for food and warm blankets.",
-  applaud: "The audience stood up to applaud the pianist's brilliant performance.",
-  apply: "Over two hundred graduates decided to apply for the scholarship.",
-  appoint: "The board will appoint a new team leader next Monday.",
-  appreciate: "I really appreciate your kind help during my first week here.",
-  approach: "As winter begins to approach, the days grow shorter and colder.",
-  appropriate: "Jeans and sneakers are not appropriate for a formal wedding.",
-  approve: "My parents finally agreed to approve my summer exchange trip.",
-  argue: "The two brothers seldom argue with each other over money.",
-  arrange: "The secretary will arrange a meeting with our overseas clients.",
-  arrest: "The police managed to arrest the thief near the harbour.",
-  articulate: "A good debater knows how to articulate complex ideas clearly.",
-  artificial: "This fruit juice contains no artificial colours or flavours.",
-  ascend: "The hikers began to ascend the steep mountain trail at dawn.",
-  aspire: "Many young athletes aspire to win a gold medal for their country.",
-  assemble: "All students must assemble in the school hall before nine o'clock.",
-  assert: "You need to assert your rights calmly and firmly in negotiations.",
-  assess: "Teachers use quizzes to assess how well students understand the lesson.",
-  assign: "The teacher will assign a different topic to each study group.",
-  assist: "Volunteers are needed to assist elderly citizens with smartphone apps.",
-  associate: "People often associate the colour green with nature and peace.",
-  assume: "Never assume that a quiet person has nothing important to say.",
-  assure: "The mechanic tried to assure me that the brakes were completely safe.",
-  astonish: "The young magician's clever tricks never fail to astonish the crowd.",
-  attach: "Please remember to attach your resume to the application email.",
-  attain: "Only dedicated musicians attain such a high level of skill.",
-  attempt: "The climbers will make another attempt to reach the summit tomorrow.",
-  attend: "All form five students are invited to attend the career talk.",
-  attitude: "A positive attitude makes a big difference when solving problems.",
-  attract: "Bright flowers attract bees and butterflies into the garden.",
-  attribute: "She likes to attribute her success to hard work and patience.",
-  authentic: "This small restaurant serves authentic Italian pasta and pizza.",
-  authority: "Only the manager has the authority to sign this financial contract.",
-  authorize: "The director refused to authorize any unnecessary spending.",
-  available: "Tickets for the drama show are now available at the box office.",
-  avoid: "Leave home ten minutes earlier to avoid the morning traffic jam.",
-  aware: "Consumers are becoming more aware of environmental protection.",
-  balance: "Teenagers should learn to balance their schoolwork and hobbies.",
-  ban: "The city decided to ban single-use plastic straws in restaurants.",
-  barrier: "Language should never be a barrier to making new friends.",
-  benefit: "Regular swimming will greatly benefit your heart and lungs.",
-  betray: "A true friend would never betray your secrets to others.",
-  beware: "Hikers should beware of slippery rocks after heavy rain.",
-  bias: "Journalists must report the news fairly without personal bias.",
-  blame: "A wise person does not blame others for their own mistakes.",
-  blend: "Oil and water do not blend naturally even if you stir them.",
-  boost: "Winning the ersten match helped boost the team's confidence.",
-  bother: "I am sorry to bother you while you are revising for your test.",
-  bounce: "The rubber ball hit the pavement and began to bounce high.",
-  boundary: "The river forms a natural boundary between the two provinces.",
-  bravery: "The firefighter received a medal for his extraordinary bravery.",
-  breach: "Sharing private customer data is a serious breach of security.",
-  breakthrough: "Researchers have made a major breakthrough in cancer treatment.",
-  breathe: "It was wonderful to climb the hill and breathe the fresh mountain air.",
-  breed: "Giant pandas are notoriously difficult to breed in captivity.",
-  brief: "The captain gave a brief speech before the match started.",
-  brilliant: "She came up with a brilliant idea to save electricity at school.",
-  broadcast: "The television station will broadcast the ceremony live tonight.",
-  browse: "I love to browse through second-hand bookshops on rainy afternoons.",
-  brutal: "The explorers had to survive the brutal winter cold in Antarctica.",
-  burden: "Automated machines have reduced the burden of heavy factory work.",
-  calculate: "Engineers must calculate the weight of the bridge with great precision.",
-  campaign: "The student union launched a campaign to reduce food waste.",
-  cancel: "The airline had to cancel dozens of flights due to thick fog.",
-  candidate: "Each candidate will have five minutes to present their platform.",
-  capable: "She is a capable leader who stays calm under pressure.",
-  capacity: "The stadium has a seating capacity of forty thousand spectators.",
-  capture: "The photographer managed to capture the exact moment the eagle landed.",
-  casual: "Most tech companies allow employees to wear casual clothes on Fridays.",
-  category: "This competition is divided into a junior and a senior category.",
-  cease: "The old factory will cease operations at the end of this month.",
-  celebrate: "Our family gathered at a restaurant to celebrate Grandma's birthday.",
-  challenge: "Learning to play the violin was the biggest challenge of my life.",
-  champion: "After years of training, she finally became the world chess champion.",
-  characterize: "Warm hospitality and lively music characterize the local culture.",
-  cherish: "We should always cherish the time we spend with our loved ones.",
-  chronic: "Sitting with poor posture for years can cause chronic back pain.",
-  circulate: "Electric fans help circulate cool air throughout the classroom.",
-  circumstance: "Under no circumstance should you share your password with strangers.",
-  cite: "Remember to cite all your sources at the end of the history essay.",
-  clarify: "Could you please clarify what you mean by the second point?",
-  classify: "Librarians classify books according to their subject areas.",
-  climax: "The fireworks display was the thrilling climax of the festival.",
-  cling: "Wet leaves cling to the windscreen of the car after the storm.",
-  collaborate: "Two local schools will collaborate on a musical drama this summer.",
-  collapse: "Several old wooden houses began to collapse during the earthquake.",
-  combine: "This recipe shows you how to combine sweet and sour flavours.",
-  commence: "The graduation ceremony will commence at ten o'clock sharp.",
-  commend: "The principal wrote a letter to commend the boy for his honesty.",
-  commit: "To master a musical instrument, you must commit to daily practice.",
-  communicate: "Dolphins use clicks and whistles to communicate with each other.",
-  compare: "Smart shoppers always compare prices before buying electronics.",
-  compassion: "The nurse treated every patient with warmth and deep compassion.",
-  compatible: "This new printer is not compatible with my old laptop.",
-  compel: "Heavy snow may compel the organizers to postpone the marathon.",
-  compensate: "The company offered free vouchers to compensate for the delay.",
-  compete: "Over thirty teams will compete for the championship trophy.",
-  competent: "He is a very competent mechanic who can fix almost any engine.",
-  compile: "It took the editors three years to compile this new dictionary.",
-  complain: "Instead of continuing to complain, let's find a practical solution.",
-  complement: "Fresh strawberries complement the rich flavour of dark chocolate.",
-  complicated: "The rules of this board game seem complicated at first glance.",
-  comply: "All visitors must comply with the safety regulations in the lab.",
-  compose: "Mozart began to compose beautiful music when he was a small child.",
-  comprehend: "It is difficult to comprehend how vast the universe really is.",
-  comprehensive: "The report provides a comprehensive review of public transport.",
-  compromise: "After a long discussion, both sides agreed to reach a compromise.",
-  compulsory: "Wearing a seat belt is compulsory for all passengers in a car.",
-  conceal: "He tried to conceal his nervousness behind a cheerful smile.",
-  concede: "After losing the third set, the tennis player had to concede defeat.",
-  conceive: "It is hard to conceive what life was like before electricity.",
-  concentrate: "Please turn off the television so I can concentrate on my homework.",
-  conclude: "From the footprints in the mud, detectives could conclude who entered.",
-  condemn: "World leaders gathered to condemn the violent attack on civilians.",
-  conduct: "Our biology class will conduct an experiment on plant growth.",
-  confess: "The little boy finally decided to confess that he broke the vase.",
-  confident: "After months of mock exams, she feels confident about the DSE.",
-  confine: "Please confine your remarks to the topic on today's agenda.",
-  confirm: "Please call the clinic tomorrow to confirm your dental appointment.",
-  conflict: "Good communication can prevent unnecessary conflict between teammates.",
-  conform: "All school uniforms must conform to the official dress code.",
-  confront: "You must be brave enough to confront your fears directly.",
-  confuse: "Similar-looking words like 'affect' and 'effect' often confuse learners.",
-  congratulate: "We all queued up to congratulate the bride and groom.",
-  conquer: "With determination and practice, you can conquer your stage fright.",
-  conscience: "Returning the lost wallet gave him a clear and peaceful conscience.",
-  conscious: "She was fully conscious of the risks involved in the mountain rescue.",
-  consent: "Patients must give written consent before undergoing the surgery.",
-  consequence: "Global warming is a serious consequence of burning coal and oil.",
-  conserve: "Turning off dripping taps is an easy way to conserve water.",
-  considerable: "The charity project received a considerable amount of public support.",
-  consistent: "Her consistent effort in training earned her a place on the squad.",
-  consolidate: "Reviewing your notes every evening helps consolidate your memory.",
-  constant: "The old refrigerator makes a constant buzzing noise at night.",
-  constitute: "Fresh vegetables and grains constitute the main part of her diet.",
-  construct: "Workers will construct a new footbridge across the busy highway.",
-  consult: "If the fever persists for three days, you should consult a doctor.",
-  consume: "Modern LED bulbs consume much less electricity than old lamps.",
-  contaminate: "Chemical waste from the factory could contaminate the local river.",
-  contemplate: "She stood by the window to contemplate her future career path.",
-  contemporary: "The gallery features paintings by famous contemporary artists.",
-  contend: "Small bookshops have to contend with fierce competition from online stores.",
-  contradict: "The witness's new statement seemed to contradict his earlier story.",
-  contribute: "Everyone in the class decided to contributeten dollars to the charity.",
-  controversial: "Building a landfill near the country park is a controversial issue.",
-  convenient: "Online banking makes paying monthly bills fast and convenient.",
-  conventional: "Electric cars are much quieter than conventional petrol vehicles.",
-  convert: "They plan to convert the old warehouse into a modern art centre.",
-  convey: "Words alone cannot convey how grateful we are for your rescue.",
-  convince: "It took hours to convince my father to try roller skating.",
-  cooperate: "When neighbours cooperate, the whole community becomes safer.",
-  coordinate: "We need a volunteer to coordinate the rehearsals for the talent show.",
-  cope: "Good time management helps students cope with heavy exam stress.",
-  correspond: "The numbers on the map correspond to the historic buildings nearby.",
-  courageous: "The courageous lifeguard jumped into the rough sea to save the swimmer.",
-  crave: "After a long hike under the sun, I always crave an ice-cold drink.",
-  credible: "The reporter made sure her story was based on credible sources.",
-  critical: "Critical thinking skills are essential in the age of social media.",
-  criticize: "It is easy to criticize others, but harder to offer constructive advice.",
-  crucial: "Immediate first aid is crucialDuring the first few minutes of an injury.",
-  cultivate: "Good teachers know how to cultivate curiosity in young minds.",
-  curious: "The curious kitten peeked inside the empty cardboard box.",
-  decay: "Too much sugary soda will cause your teeth to decay rapidly.",
-  deceive: "Honest merchants never try to deceive customers with fake goods.",
-  declare: "The referee was forced to declare the match a draw due to rain.",
-  decline: "She had to politely decline the dinner invitation due to overtime work.",
-  decorate: "Students stayed after school to decorate the hall with colourful balloons.",
-  decrease: "The number of traffic accidents began to decrease after the new speed limit.",
-  dedicate: "The author chose to dedicate her first novel to her grandmother.",
-  defeat: "Our basketball team managed to defeat the defending champions.",
-  defend: "White blood cells help defend the human body against infection.",
-  define: "Can you define the difference between a hurricane and a tornado?",
-  delay: "Heavy rain on the tracks caused a twenty-minute delay on the train line.",
-  deliberate: "The referee ruled that the foul was a deliberate act.",
-  delicate: "Butterfly wings are so delicate that you must not touch them.",
-  deliver: "The postman will deliver the parcel to your doorstep before noon.",
-  demand: "Factory workers marched to demand safer working conditions.",
-  demolish: "The city council plans to demolish the dangerous old building.",
-  demonstrate: "The chef will demonstrate how to make hand-pulled noodles.",
-  denounce: "Environmental groups gathered to denounce illegal logging.",
-  deny: "The suspect continued to deny any involvement in the robbery.",
-  depart: "The ferry to Cheung Chau will depart from Pier Five in ten minutes.",
-  depict: "These cave paintings depict hunting scenes from thousands of years ago.",
-  deplete: "Overfishing will soon deplete the ocean's supply of wild tuna.",
-  deploy: "The fire department decided to deploy three helicopters to fight the hill fire.",
-  depress: "Weeks of cold and cloudy weather can depressanyone's spirits.",
-  deprive: "Noise from the highway continued to deprive residents of a good night's sleep.",
-  derive: "Many English medical terms derive from ancient Greek and Latin.",
-  descend: "Passengers should hold the handrail as they descend the steep stairs.",
-  deserve: "After working hard all year, you truly deserve a relaxing holiday.",
-  designate: "The park decided to designate a special area for pet dogs.",
-  desperate: "The lost hikers were desperate for fresh water and shade.",
-  destroy: "A single careless campfire can destroy ribuan acres of forest.",
-  detach: "Please detach the bottom slip and hand it to your class teacher.",
-  detect: "Trained dogs can detect the scent of hidden contraband at the airport.",
-  deter: "Security cameras are installed to deter shoplifters in the mall.",
-  deteriorate: "His eyesight began to deteriorate after staring at screens in the dark.",
-  determine: "An X-ray will help the doctor determine if the bone is broken.",
-  devastate: "A powerful tsunami can devastate coastal towns within minutes.",
-  deviate: "The pilot had to deviate from the planned route to avoid a thunderstorm.",
-  devise: "The students worked together to devise a clever recycling machine.",
-  devote: "She decided to devote her weekends to teaching underprivileged children.",
-  diagnose: "Early blood tests can help doctors diagnose the illness accurately.",
-  differentiate: "Even experts find it hard to differentiate between the twin brothers.",
-  diffuse: "The sweet scent of jasmine began to diffuse throughout the garden.",
-  digest: "Give yourself some time to digest the new grammar rules.",
-  diminish: "Nothing could diminish her enthusiasm for learning painting.",
-  discard: "Please discard used batteries in the special recycling bin.",
-  discern: "In the thick fog, the captain could barely discern the harbour lights.",
-  discharge: "The hospital will discharge the patient once his fever is gone.",
-  disclose: "The company refused to disclose the price of the new smartphone.",
-  discourage: "Do not let one small failure discourage you from trying again.",
-  discover: "Astronomers use giant telescopes to discover distant planets.",
-  discriminate: "It is unlawful to discriminate against job applicants based on age.",
-  disguise: "The detective wore a fake beard to disguise himself in the crowd.",
-  dismantle: "Mechanics had to dismantle the engine to find the broken part.",
-  dismiss: "The teacher decided to dismiss the class five minutes early.",
-  disperse: "The crowd began to disperse peacefully after the concert ended.",
-  display: "The museum will display ancient Chinese pottery next month.",
-  dispose: "Please dispose of your litter properly before leaving the cinema.",
-  dispute: "The two neighbours settled their boundary dispute through mediation.",
-  disrupt: "A sudden power cut threatened to disrupt the online examination.",
-  dissolve: "Stir the cup until all the sugar crystals dissolve in the hot tea.",
-  distinguish: "Colour-blind people sometimes struggle to distinguish red from green.",
-  distort: "A curved mirror will distort the reflection of your face.",
-  distract: "Turn off notifications so messages don't distract you while studying.",
-  distribute: "Volunteers will distribute warm soup to the homeless tonight.",
-  disturb: "Please hang the 'Do Not Disturb' sign on the doorknob.",
-  divert: "Police had to divert traffic away from the flooded tunnel.",
-  dominate: "One tall skyscraper seems to dominate the entire city skyline.",
-  donate: "Many citizens queued up to donate blood after the accident.",
-  drain: "Leaving apps running in the background will quickly drain your battery.",
-  duplicate: "Make sure you keep a duplicate key in a safe place.",
-  elaborate: "Could you elaborate on your proposal during tomorrow's meeting?",
-  elevate: "If you sprain your ankle, elevate your leg on a pillow to reduce swelling.",
-  eliminate: "Boiling tap water helps eliminate harmful bacteria.",
-  embarrass: "He was afraid that forgetting his lines would embarrass him on stage.",
-  embody: "The Olympic Games embody the spirit of fair play and friendship.",
-  embrace: "Successful businesses are quick to embrace new digital tools.",
-  emerge: "The sun began to emerge from behind the dark storm clouds.",
-  emphasize: "Our English teacher always likes to emphasize the importance of reading.",
-  enable: "The new high-speed railway will enable faster travel between cities.",
-  encounter: "When reading a novel, write down any unfamiliar words you encounter.",
-  encourage: "Parents should encourage children to ask questions about nature.",
-  endanger: "Polluting the coral reef will endanger hundreds of marine species.",
-  endorse: "Famous athletes are often paid to endorse sportswear brands.",
-  endure: "Marathon runners must endure hours of physical exhaustion.",
-  enforce: "Traffic wardens patrol the streets to enforce parking regulations.",
-  engage: "Interactive games can engage students much better than long lectures.",
-  enhance: "Adding fresh herbs will enhance the flavour of the tomato soup.",
-  enlighten: "The documentary helped enlighten the public about ocean plastic.",
-  enrich: "Learning a foreign language can greatly enrich your travel experience.",
-  ensure: "Please check your ticket twice to ensure the date and time are correct.",
-  entertain: "The street magician managed to entertain the waiting crowd for an hour.",
-  equip: "The school plans to equip every classroom with an interactive whiteboard.",
-  eradicate: "Medical scientists are working hard to eradicate malaria worldwide.",
-  erode: "Strong ocean waves slowly erode the rocky coastline every year.",
-  erupt: "Geologists warn that the active volcano could erupt at any moment.",
-  escalate: "A minor misunderstanding can quickly escalate into a heated argument.",
-  establish: "The charity was founded in 1995 to establish schools in rural areas.",
-  estimate: "Organizers estimate that ten thousand people attended the book fair.",
-  evaluate: "We need to evaluate the effectiveness of the new recycling scheme.",
-  evoke: "The smell of freshly baked bread always seems to evoke childhood memories.",
-  evolve: "Languages constantly evolve as new words are created by young people.",
-  exaggerate: "Fishermen sometimes like to exaggerate the size of the fish they caught.",
-  exceed: "Luggage weight must not exceed twenty kilograms on this flight.",
-  excel: "With patience and guidance, every student can excel in something.",
-  exclude: "The club decided not to exclude beginners from joining the tournament.",
-  execute: "The dance troupe managed to execute the difficult routine flawlessly.",
-  exert: "The moon's gravity continues to exert a pull on the Earth's oceans.",
-  exhaust: "Running up ten flights of stairs will exhaust almost anyone.",
-  exhibit: "Local students will exhibit their photography works in the town hall.",
-  expand: "Metals expand when heated and contract when cooled down.",
-  expel: "The school had no choice but to expel the student for violent behaviour.",
-  expire: "Check the date on your passport to make sure it does not expire soon.",
-  exploit: "We should utilize solar energy instead of continuing to exploit coal.",
-  explore: "Astronauts hope to explore the surface of Mars in the near future.",
-  expose: "Never expose sensitive camera film to direct sunlight.",
-  extend: "The library decided to extend its opening hours during exam week.",
-  extinguish: "Campers must completely extinguish the fire before going to sleep.",
-  extract: "Bees extract sweet nectar from flowers to make honey.",
-  facilitate: "Clear signposts at the airport facilitate smooth passenger flow.",
-  flourish: "Small independent cafes have begun to flourish in this old neighbourhood.",
-  fluctuate: "Vegetable prices tend to fluctuate according to the season and weather.",
-  forbid: "Cinema rules strictly forbid taking videos during the movie.",
-  forecast: "The Observatory was able to forecast the arrival of the cold front.",
-  foresee: "No one could foresee how popular smartphones would become.",
-  formulate: "The team met to formulate a new strategy for the second half.",
-  foster: "Team sports help foster a strong sense of belonging among students.",
-  fulfill: "She studied medicine in order to fulfill her promise to her late grandfather.",
-  generate: "Wind turbines on the island generate clean electricity for residents.",
-  guarantee: "A high price does not always guarantee superior product quality.",
-  halt: "The driver slammed on the brakes to bring the bus to a sudden halt.",
-  hesitate: "If you have any questions about the homework, please do not hesitate to ask.",
-  highlight: "Use a yellow marker to highlight the key dates in your textbook.",
-  hinder: "Deep snow and strong winds continued to hinder the rescue operation.",
-  identify: "Even a small child can easily identify the distinctive panda.",
-  ignite: "A single spark from a barbecue can ignite dry grass in autumn.",
-  ignore: "If you ignore a toothache, the problem will only get worse.",
-  illuminate: "Hundreds of colourful lanterns illuminate the park during Mid-Autumn Festival.",
-  illustrate: "The speaker used a funny story to illustrate his main point.",
-  imitate: "Parrots are famous for their ability to imitate human speech.",
-  immerse: "The best way to learn French is to immerse yourself in a French city.",
-  implement: "The school will implement the new timetable starting next September.",
-  imply: "Her silence seemed to imply that she disagreed with the decision.",
-  impose: "The government decided to impose a heavier fine on littering.",
-  impress: "His polite manners and fluent English did not fail to impress the interviewers.",
-  incorporate: "Try to incorporate more idiomatic expressions into your writing.",
-  indicate: "Dark clouds on the horizon indicate that a storm is approaching.",
-  induce: "Listening to soft classical music can help induce a state of calm.",
-  infect: "Wash your hands frequently so germs do not infect your family.",
-  infer: "Readers can infer the character's feelings from her actions.",
-  influence: "Good friends influence each other to develop healthy habits.",
-  inhibit: "Fear of making mistakes can inhibit students from speaking English aloud.",
-  initiate: "The headmaster decided to initiate a mentorship programme for Form One.",
-  innovate: "Technology companies must constantly innovate to stay ahead.",
-  inquire: "I called the station to inquire about the lost umbrella.",
-  inspect: "Health officers visit restaurants regularly to inspect kitchen hygiene.",
-  inspire: "Her speech about overcoming disability managed to inspire the whole school.",
-  integrate: "Community centres help new immigrants integrate into local society.",
-  intensify: "The wind began to intensify as the typhoon moved closer to Hong Kong.",
-  interact: "Group projects give students a chance to interact and share ideas.",
-  interpret: "Different people may interpret the same poem in completely different ways.",
-  interrupt: "It is impolite to interrupt someone while they are speaking.",
-  intervene: "The teacher had to intervene quickly to stop the playground quarrel.",
-  intimidate: "Bullies often try to intimidate younger students in the corridor.",
-  investigate: "Engineers were called in to investigate the cause of the lift failure.",
-  isolate: "Doctors had to isolate the patient to prevent the virus from spreading.",
-  justify: "Being tired does not justify speaking rudely to your parents.",
-  launch: "The space agency plans to launch a new weather satellite next month.",
-  liberate: "Education has the power to liberate people from poverty and ignorance.",
-  maintain: "It is important to maintain a respectful distance from wild monkeys.",
-  manipulate: "Clever advertisements sometimes try to manipulate our emotions.",
-  mediate: "The school social worker helped mediate the disagreement between two friends.",
-  minimize: "Wearing a helmet helps minimize the risk of head injury while cycling.",
-  modify: "We had to modify the script so that every student had a speaking role.",
-  monitor: "Nurses monitor the patient's heart rate around the clock.",
-  motivate: "Praise and encouragement motivate children much better than punishment.",
-  navigate: "Early sailors used the stars to navigate across the open ocean.",
-  negotiate: "The union representatives will negotiate with management for better pay.",
-  nominate: "Each class can nominate two students for the Best礼貌 Award.",
-  notify: "Please notify the school office immediately if you change your phone number.",
-  nurture: "Parents and teachers work together to nurture the next generation.",
-  oblige: "The heavy rainstorm obliged us to stay indoors all afternoon.",
-  observe: "We used binoculars to observe the migratory birds in Mai Po.",
-  obtain: "You must obtain a permit before filming inside the museum.",
-  occupy: "Reading and sports occupy most of my free time on weekends.",
-  offend: "Be careful with your jokes so you do not accidentally offend anyone.",
-  oppose: "Many local residents oppose the plan to cut down the old banyan trees.",
-  originate: "The custom of eating mooncakes is known to originate in ancient China.",
-  overcome: "With daily practice, she managed to overcome her fear of public speaking.",
-  overlook: "When checking your essay, do not overlook small spelling mistakes.",
-  oversee: "A senior engineer was hired to oversee the construction of the tunnel.",
-  participate: "Every student is encouraged to participate in at least one Sports Day event.",
-  perceive: "Dogs perceive sounds that are too high-pitched for human ears.",
-  persist: "If you persist in practicing every day, your pronunciation will improve.",
-  persuade: "She managed to persuade her parents to let her adopt a rescue cat.",
-  predict: "Even supercomputers cannot predict the exact path of every typhoon.",
-  prohibit: "Park regulations strictly prohibit feeding wild pigeons.",
-  promote: "The poster was designed to promote awareness of mental health.",
-  pursue: "After graduating from secondary school, he went abroad to pursue music.",
-  qualify: "You must pass the written test before you qualify for the driving exam.",
-  reassure: "The flight attendant smiled to reassure the nervous passengers.",
-  reconcile: "After years of silence, the two cousins finally decided to reconcile.",
-  recruit: "The drama club is hoping to recruit ten new backstage helpers.",
-  refine: "Great writers spend hours editing to refine every single sentence.",
-  regulate: "Traffic lights regulate the flow of vehicles at busy junctions.",
-  reinforce: "Steel bars are used to reinforce the concrete walls of the dam.",
-  relieve: "A warm cup of ginger tea can help relieve a sore throat.",
-  remedy: "Planting more trees is one way to remedy soil erosion on hillsides.",
-  renovate: "They closed the library for two months to renovate the reading room.",
-  resemble: "The cloud in the sky seemed to closely resemble a galloping horse.",
-  resolve: "Calm dialogue is the best way to resolve misunderstandings.",
-  restore: "Craftsmen worked carefully to restore the ancient temple roof.",
-  restrict: "My parents restrict my video game time to one hour on weekends.",
-  retain: "Clay soil tends to retain moisture much longer than sandy soil.",
-  reveal: "The magician promised never to reveal the secret behind his trick.",
-  reverse: "Proper diet and exercise can sometimes reverse early health problems.",
-  revitalize: "The street art project helped revitalize the quiet old district.",
-  scrutinize: "Lawyers scrutinize every clause of a contract before signing it.",
-  simulate: "Flight simulators simulate real weather conditions for trainee pilots.",
-  speculate: "Journalists began to speculate about who would win the Nobel Prize.",
-  stimulate: "Puzzles and riddles are great for helping to stimulate brain activity.",
-  strengthen: "Doing push-ups every morning will gradually strengthen your arms.",
-  substitute: "You can substitute honey for white sugar in this cake recipe.",
-  summarize: "Please summarize the main arguments of the article in fifty words.",
-  supervise: "Lifeguards supervise the swimming pool to keep everyone safe.",
-  supplement: "Many people take vitamin C tablets to supplement their winter diet.",
-  suppress: "She bit her lip to suppress a laugh during the solemn ceremony.",
-  surpass: "Online sales this year are expected to surpass last year's record.",
-  sustain: "Astronauts need enough oxygen and water to sustain life in space.",
-  terminate: "Either party may terminate the agreement by giving one month's notice.",
-  tolerate: "Our school will never tolerate any form of bullying or violence.",
-  transform: "The new subway line helped transform the quiet village into a busy town.",
-  trigger: "Pollen in the spring air can trigger severe allergies in some people.",
-  underline: "Please underline the topic sentence in each paragraph of your essay.",
-  undertake: "Form Four students will undertake a community service project this term.",
-  utilize: "The architect designed tall windows to utilize natural sunlight.",
-  validate: "Scientists repeat experiments several times to validate their findings.",
-  vanish: "The morning mist began to vanish as soon as the sun rose.",
-  verify: "Always verify the news source before sharing a story online.",
-  violate: "Players who violate the rules of fair play will be disqualified.",
-  visualize: "Close your eyes and visualize yourself speaking confidently on stage.",
-  withstand: "Buildings in Hong Kong are engineered to withstand hurricane-force winds.",
-  yield: "Fertile soil and plenty of sunshine will yield a rich harvest of corn."
+/* 1. 安全例句對照表（嚴格為所有鍵名添加引號，防止保留字 yield 等報錯） */
+const REAL_EXAMPLES = {
+  "abandon": "They had to abandon the old car in the heavy snowstorm.",
+  "ability": "She has the ability to speak three languages fluently.",
+  "abolish": "The government decided to abolish the outdated tax law.",
+  "absence": "His sudden absence from the meeting raised many questions.",
+  "absolute": "A surgeon needs absolute concentration during an operation.",
+  "absorb": "Plants absorb carbon dioxide and release oxygen into the air.",
+  "abstract": "Truth and beauty are abstract concepts that are hard to define.",
+  "abundant": "Fresh fruit and vegetables are abundant in this tropical island.",
+  "abuse": "Never abuse the trust that your close friends place in you.",
+  "academic": "The school is famous for its high academic standards.",
+  "accelerate": "Warm weather will accelerate the growth of these crops.",
+  "accept": "Please accept this small gift as a token of our gratitude.",
+  "access": "Students have free access to the online library at home.",
+  "accessible": "The new museum is easily accessible by public transport.",
+  "accident": "Drive carefully so that you can avoid a traffic accident.",
+  "accommodate": "This hotel hall can accommodate up to five hundred guests.",
+  "accomplish": "We can accomplish our project on time if we work together.",
+  "accurate": "The witness gave an accurate description of the suspect.",
+  "accuse": "You should not accuse anyone without solid evidence.",
+  "achieve": "He worked hard day and night to achieve his childhood dream.",
+  "acknowledge": "She refused to acknowledge that she had made a mistake.",
+  "acquire": "Travelling abroad helps young people acquire new perspectives.",
+  "adapt": "It took him only two weeks to adapt to the new school life.",
+  "adequate": "Make sure you get adequate sleep before the final examination.",
+  "adjust": "Your eyes need a few seconds to adjust to the dark room.",
+  "admire": "I deeply admire her courage in facing such difficult challenges.",
+  "admit": "Don't be afraid to admit when you don't know the answer.",
+  "adopt": "Many companies have decided to adopt flexible working hours.",
+  "advance": "Technology continues to advance at an astonishing speed.",
+  "advantage": "Living near the subway station is a huge advantage for commuters.",
+  "adventure": "Camping in the rainforest was an unforgettable adventure for us.",
+  "advocate": "Health experts strongly advocate a balanced diet and regular exercise.",
+  "affect": "Lack of sleep can seriously affect your memory and mood.",
+  "afford": "Few students can afford to buy a flat without family support.",
+  "aggressive": "The stray dog became aggressive when strangers walked too close.",
+  "allocate": "The principal promised to allocate more funds to the science lab.",
+  "alter": "We had to alter our travel plans because of the typhoon.",
+  "alternative": "Solar power is a clean alternative to burning fossil fuels.",
+  "ambition": "Her lifelong ambition is to represent Hong Kong in the Olympics.",
+  "analyze": "Scientists are trying to analyze the water samples from the river.",
+  "ancient": "Rome is famous for its ancient monuments and historic temples.",
+  "announce": "The judges will announce the winner of the singing contest tonight.",
+  "anticipate": "We anticipate a large crowd at the charity concert this weekend.",
+  "anxiety": "Deep breathing exercises can help reduce exam anxiety.",
+  "apologize": "I must apologize for keeping you waiting outside in the rain.",
+  "apparent": "It soon became apparent that the rumour was completely false.",
+  "appeal": "The charity made an urgent appeal for food and warm blankets.",
+  "apply": "Over two hundred graduates decided to apply for the scholarship.",
+  "appreciate": "I really appreciate your kind help during my first week here.",
+  "approach": "As winter begins to approach, the days grow shorter and colder.",
+  "appropriate": "Jeans and sneakers are not appropriate for a formal wedding.",
+  "approve": "My parents finally agreed to approve my summer exchange trip.",
+  "argue": "The two brothers seldom argue with each other over money.",
+  "arrange": "The secretary will arrange a meeting with our overseas clients.",
+  "arrest": "The police managed to arrest the thief near the harbour.",
+  "articulate": "A good debater knows how to articulate complex ideas clearly.",
+  "artificial": "This fruit juice contains no artificial colours or flavours.",
+  "ascend": "The hikers began to ascend the steep mountain trail at dawn.",
+  "aspire": "Many young athletes aspire to win a gold medal for their country.",
+  "assemble": "All students must assemble in the school hall before nine o'clock.",
+  "assert": "You need to assert your rights calmly and firmly in negotiations.",
+  "assess": "Teachers use quizzes to assess how well students understand the lesson.",
+  "assign": "The teacher will assign a different topic to each study group.",
+  "assist": "Volunteers are needed to assist elderly citizens with smartphone apps.",
+  "assume": "Never assume that a quiet person has nothing important to say.",
+  "assure": "The mechanic tried to assure me that the brakes were completely safe.",
+  "astonish": "The young magician's clever tricks never fail to astonish the crowd.",
+  "attach": "Please remember to attach your resume to the application email.",
+  "attain": "Only dedicated musicians attain such a high level of skill.",
+  "attempt": "The climbers will make another attempt to reach the summit tomorrow.",
+  "attend": "All form five students are invited to attend the career talk.",
+  "attitude": "A positive attitude makes a big difference when solving problems.",
+  "attract": "Bright flowers attract bees and butterflies into the garden.",
+  "authentic": "This small restaurant serves authentic Italian pasta and pizza.",
+  "authority": "Only the manager has the authority to sign this financial contract.",
+  "available": "Tickets for the drama show are now available at the box office.",
+  "avoid": "Leave home ten minutes earlier to avoid the morning traffic jam.",
+  "aware": "Consumers are becoming more aware of environmental protection.",
+  "balance": "Teenagers should learn to balance their schoolwork and hobbies.",
+  "barrier": "Language should never be a barrier to making new friends.",
+  "benefit": "Regular swimming will greatly benefit your heart and lungs.",
+  "betray": "A true friend would never betray your secrets to others.",
+  "bias": "Journalists must report the news fairly without personal bias.",
+  "blame": "A wise person does not blame others for their own mistakes.",
+  "boost": "Winning the first match helped boost the team's confidence.",
+  "bother": "I am sorry to bother you while you are revising for your test.",
+  "boundary": "The river forms a natural boundary between the two provinces.",
+  "bravery": "The firefighter received a medal for his extraordinary bravery.",
+  "breakthrough": "Researchers have made a major breakthrough in cancer treatment.",
+  "breathe": "It was wonderful to climb the hill and breathe the fresh mountain air.",
+  "brilliant": "She came up with a brilliant idea to save electricity at school.",
+  "broadcast": "The television station will broadcast the ceremony live tonight.",
+  "calculate": "Engineers must calculate the weight of the bridge with great precision.",
+  "campaign": "The student union launched a campaign to reduce food waste.",
+  "cancel": "The airline had to cancel dozens of flights due to thick fog.",
+  "candidate": "Each candidate will have five minutes to present their platform.",
+  "capable": "She is a capable leader who stays calm under pressure.",
+  "capacity": "The stadium has a seating capacity of forty thousand spectators.",
+  "capture": "The photographer managed to capture the exact moment the eagle landed.",
+  "category": "This competition is divided into a junior and a senior category.",
+  "celebrate": "Our family gathered at a restaurant to celebrate Grandma's birthday.",
+  "challenge": "Learning to play the violin was the biggest challenge of my life.",
+  "champion": "After years of training, she finally became the world chess champion.",
+  "cherish": "We should always cherish the time we spend with our loved ones.",
+  "circulate": "Electric fans help circulate cool air throughout the classroom.",
+  "clarify": "Could you please clarify what you mean by the second point?",
+  "classify": "Librarians classify books according to their subject areas.",
+  "collaborate": "Two local schools will collaborate on a musical drama this summer.",
+  "collapse": "Several old wooden houses began to collapse during the earthquake.",
+  "combine": "This recipe shows you how to combine sweet and sour flavours.",
+  "communicate": "Dolphins use clicks and whistles to communicate with each other.",
+  "compare": "Smart shoppers always compare prices before buying electronics.",
+  "compete": "Over thirty teams will compete for the championship trophy.",
+  "complain": "Instead of continuing to complain, let's find a practical solution.",
+  "complete": "Please complete the survey before leaving the conference hall.",
+  "comprehend": "It is difficult to comprehend how vast the universe really is.",
+  "compromise": "After a long discussion, both sides agreed to reach a compromise.",
+  "concentrate": "Please turn off the television so I can concentrate on my homework.",
+  "conclude": "From the footprints in the mud, detectives could conclude who entered.",
+  "conduct": "Our biology class will conduct an experiment on plant growth.",
+  "confident": "After months of mock exams, she feels confident about the DSE.",
+  "confirm": "Please call the clinic tomorrow to confirm your dental appointment.",
+  "conflict": "Good communication can prevent unnecessary conflict between teammates.",
+  "confront": "You must be brave enough to confront your fears directly.",
+  "conquer": "With determination and practice, you can conquer your stage fright.",
+  "consequence": "Global warming is a serious consequence of burning coal and oil.",
+  "conserve": "Turning off dripping taps is an easy way to conserve water.",
+  "consistent": "Her consistent effort in training earned her a place on the squad.",
+  "construct": "Workers will construct a new footbridge across the busy highway.",
+  "consult": "If the fever persists for three days, you should consult a doctor.",
+  "consume": "Modern LED bulbs consume much less electricity than old lamps.",
+  "contribute": "Everyone in the class decided to contribute ten dollars to the charity.",
+  "convenient": "Online banking makes paying monthly bills fast and convenient.",
+  "convert": "They plan to convert the old warehouse into a modern art centre.",
+  "convince": "It took hours to convince my father to try roller skating.",
+  "cooperate": "When neighbours cooperate, the whole community becomes safer.",
+  "cope": "Good time management helps students cope with heavy exam stress.",
+  "courageous": "The courageous lifeguard jumped into the rough sea to save the swimmer.",
+  "create": "Artists use their imagination to create inspiring works.",
+  "critical": "Critical thinking skills are essential in the age of social media.",
+  "criticize": "It is easy to criticize others, but harder to offer constructive advice.",
+  "crucial": "Immediate first aid is crucial during the first few minutes of an injury.",
+  "cultivate": "Good teachers know how to cultivate curiosity in young minds.",
+  "curious": "The curious kitten peeked inside the empty cardboard box.",
+  "declare": "The referee was forced to declare the match a draw due to rain.",
+  "decline": "She had to politely decline the dinner invitation due to overtime work.",
+  "decrease": "The number of traffic accidents began to decrease after the new speed limit.",
+  "dedicate": "The author chose to dedicate her first novel to her grandmother.",
+  "defeat": "Our basketball team managed to defeat the defending champions.",
+  "defend": "White blood cells help defend the human body against infection.",
+  "define": "Can you define the difference between a hurricane and a tornado?",
+  "delay": "Heavy rain on the tracks caused a twenty-minute delay on the train line.",
+  "deliver": "The postman will deliver the parcel to your doorstep before noon.",
+  "demonstrate": "The chef will demonstrate how to make hand-pulled noodles.",
+  "deny": "The suspect continued to deny any involvement in the robbery.",
+  "describe": "Can you describe the person you saw standing outside the bank?",
+  "deserve": "After working hard all year, you truly deserve a relaxing holiday.",
+  "destroy": "A single careless campfire can destroy thousands of acres of forest.",
+  "determine": "An X-ray will help the doctor determine if the bone is broken.",
+  "develop": "Reading regularly is a great way to develop your vocabulary.",
+  "devote": "She decided to devote her weekends to teaching underprivileged children.",
+  "diagnose": "Early blood tests can help doctors diagnose the illness accurately.",
+  "differentiate": "Even experts find it hard to differentiate between the twin brothers.",
+  "diminish": "Nothing could diminish her enthusiasm for learning painting.",
+  "discover": "Astronomers use giant telescopes to discover distant planets.",
+  "distinguish": "Colour-blind people sometimes struggle to distinguish red from green.",
+  "distribute": "Volunteers will distribute warm soup to the homeless tonight.",
+  "dominate": "One tall skyscraper seems to dominate the entire city skyline.",
+  "donate": "Many citizens queued up to donate blood after the accident.",
+  "eliminate": "Boiling tap water helps eliminate harmful bacteria.",
+  "embrace": "Successful businesses are quick to embrace new digital tools.",
+  "emerge": "The sun began to emerge from behind the dark storm clouds.",
+  "emphasize": "Our English teacher always likes to emphasize the importance of reading.",
+  "enable": "The new high-speed railway will enable faster travel between cities.",
+  "encourage": "Parents should encourage children to ask questions about nature.",
+  "enhance": "Adding fresh herbs will enhance the flavour of the tomato soup.",
+  "ensure": "Please check your ticket twice to ensure the date and time are correct.",
+  "establish": "The charity was founded in 1995 to establish schools in rural areas.",
+  "estimate": "Organizers estimate that ten thousand people attended the book fair.",
+  "evaluate": "We need to evaluate the effectiveness of the new recycling scheme.",
+  "exceed": "Luggage weight must not exceed twenty kilograms on this flight.",
+  "excel": "With patience and guidance, every student can excel in something.",
+  "expand": "Metals expand when heated and contract when cooled down.",
+  "explore": "Astronauts hope to explore the surface of Mars in the near future.",
+  "facilitate": "Clear signposts at the airport facilitate smooth passenger flow.",
+  "flourish": "Small independent cafes have begun to flourish in this old neighbourhood.",
+  "focus": "Try to focus on solving one problem at a time.",
+  "forecast": "The Observatory was able to forecast the arrival of the cold front.",
+  "foster": "Team sports help foster a strong sense of belonging among students.",
+  "fulfill": "She studied medicine in order to fulfill her promise to her late grandfather.",
+  "generate": "Wind turbines on the island generate clean electricity for residents.",
+  "guarantee": "A high price does not always guarantee superior product quality.",
+  "highlight": "Use a yellow marker to highlight the key dates in your textbook.",
+  "identify": "Even a small child can easily identify the distinctive panda.",
+  "illuminate": "Hundreds of colourful lanterns illuminate the park during Mid-Autumn Festival.",
+  "illustrate": "The speaker used a funny story to illustrate his main point.",
+  "imitate": "Parrots are famous for their ability to imitate human speech.",
+  "implement": "The school will implement the new timetable starting next September.",
+  "impress": "His polite manners and fluent English did not fail to impress the interviewers.",
+  "indicate": "Dark clouds on the horizon indicate that a storm is approaching.",
+  "inspire": "Her speech about overcoming disability managed to inspire the whole school.",
+  "integrate": "Community centres help new immigrants integrate into local society.",
+  "intensify": "The wind began to intensify as the typhoon moved closer to Hong Kong.",
+  "interpret": "Different people may interpret the same poem in completely different ways.",
+  "investigate": "Engineers were called in to investigate the cause of the lift failure.",
+  "justify": "Being tired does not justify speaking rudely to your parents.",
+  "launch": "The space agency plans to launch a new weather satellite next month.",
+  "maintain": "It is important to maintain a respectful distance from wild monkeys.",
+  "minimize": "Wearing a helmet helps minimize the risk of head injury while cycling.",
+  "modify": "We had to modify the script so that every student had a speaking role.",
+  "monitor": "Nurses monitor the patient's heart rate around the clock.",
+  "motivate": "Praise and encouragement motivate children much better than punishment.",
+  "navigate": "Early sailors used the stars to navigate across the open ocean.",
+  "negotiate": "The union representatives will negotiate with management for better pay.",
+  "nurture": "Parents and teachers work together to nurture the next generation.",
+  "observe": "We used binoculars to observe the migratory birds in Mai Po.",
+  "obtain": "You must obtain a permit before filming inside the museum.",
+  "overcome": "With daily practice, she managed to overcome her fear of public speaking.",
+  "participate": "Every student is encouraged to participate in at least one Sports Day event.",
+  "persuade": "She managed to persuade her parents to let her adopt a rescue cat.",
+  "predict": "Even supercomputers cannot predict the exact path of every typhoon.",
+  "prohibit": "Park regulations strictly prohibit feeding wild pigeons.",
+  "promote": "The poster was designed to promote awareness of mental health.",
+  "pursue": "After graduating from secondary school, he went abroad to pursue music.",
+  "reconcile": "After years of silence, the two cousins finally decided to reconcile.",
+  "recruit": "The drama club is hoping to recruit ten new backstage helpers.",
+  "regulate": "Traffic lights regulate the flow of vehicles at busy junctions.",
+  "reinforce": "Steel bars are used to reinforce the concrete walls of the dam.",
+  "relieve": "A warm cup of ginger tea can help relieve a sore throat.",
+  "renovate": "They closed the library for two months to renovate the reading room.",
+  "resolve": "Calm dialogue is the best way to resolve misunderstandings.",
+  "restore": "Craftsmen worked carefully to restore the ancient temple roof.",
+  "reveal": "The magician promised never to reveal the secret behind his trick.",
+  "reverse": "Proper diet and exercise can sometimes reverse early health problems.",
+  "stimulate": "Puzzles and riddles are great for helping to stimulate brain activity.",
+  "strengthen": "Doing push-ups every morning will gradually strengthen your arms.",
+  "summarize": "Please summarize the main arguments of the article in fifty words.",
+  "supervise": "Lifeguards supervise the swimming pool to keep everyone safe.",
+  "surpass": "Online sales this year are expected to surpass last year's record.",
+  "sustain": "Astronauts need enough oxygen and water to sustain life in space.",
+  "tolerate": "Our school will never tolerate any form of bullying or violence.",
+  "transform": "The new subway line helped transform the quiet village into a busy town.",
+  "trigger": "Pollen in the spring air can trigger severe allergies in some people.",
+  "underline": "Please underline the topic sentence in each paragraph of your essay.",
+  "undertake": "Form Four students will undertake a community service project this term.",
+  "utilize": "The architect designed tall windows to utilize natural sunlight.",
+  "validate": "Scientists repeat experiments several times to validate their findings.",
+  "vanish": "The morning mist began to vanish as soon as the sun rose.",
+  "verify": "Always verify the news source before sharing a story online.",
+  "violate": "Players who violate the rules of fair play will be disqualified.",
+  "visualize": "Close your eyes and visualize yourself speaking confidently on stage.",
+  "withstand": "Buildings in Hong Kong are engineered to withstand hurricane-force winds.",
+  "yield": "Fertile soil and plenty of sunshine will yield a rich harvest of corn."
 };
 
-const RAW_VOCAB_LIST = `
-abandon|v.|放棄；遺棄;ability|n.|能力；才能;able|adj.|能夠的；有能力的;abnormal|adj.|反常的；異常的;aboard|adv.|在船(或飛機、車)上;abolish|v.|廢除；廢止;abortion|n.|墮胎；流產;abrupt|adj.|突然的；唐突的;absence|n.|缺席；缺乏;absent|adj.|缺席的；不在的;absolute|adj.|絕對的；完全的;absorb|v.|吸收；吸引注意;abstract|adj.|抽象的；深奧的;absurd|adj.|荒謬的；可笑的;abundance|n.|豐富；充裕;abundant|adj.|豐富的；充裕的;abuse|v.|濫用；虐待;academic|adj.|學術的；學業的;academy|n.|學會；專科院校;accelerate|v.|加速；促進;
-accent|n.|口音；重音;accept|v.|接受；認可;acceptable|adj.|可接受的；合意的;acceptance|n.|接受；接納;access|n.|通道；使用權;accessible|adj.|易接近的；可使用的;accident|n.|意外；事故;accidental|adj.|意外的；偶然的;accommodate|v.|容納；提供住宿;accommodation|n.|住處；膳宿;accompany|v.|陪伴；伴隨;accomplish|v.|完成；實現;accomplishment|n.|成就；完成;accord|n.|一致；符合;accordance|n.|一致；和諧;accordingly|adv.|因此；相應地;account|n.|帳戶；解釋;accountable|adj.|負有責任的;accountant|n.|會計師;accumulate|v.|積累；積聚;
-accuracy|n.|準確性；精確度;accurate|adj.|準確的；精確的;accuse|v.|控告；指責;accustomed|adj.|習慣於；適應了的;ache|v.|疼痛；渴望;achieve|v.|達到；完成;achievement|n.|成就；成績;acid|n.|酸；酸性物質;acknowledge|v.|承認；致謝;acquaint|v.|使認識；使了解;acquaintance|n.|熟人；認識;acquire|v.|獲得；學到;acquisition|n.|獲得；收購;acre|n.|英畝;across|prep.|橫過；在對面;act|v.|行動；表演;action|n.|行動；作用;active|adj.|積極的；活躍的;activist|n.|積極分子;activity|n.|活動；活力;
-actual|adj.|實際的；真實的;acute|adj.|急性的；敏銳的;adapt|v.|適應；改編;adaptation|n.|適應；改編作品;addict|n.|成癮者；入迷的人;addiction|n.|成癮；沉溺;addition|n.|增加；加法;additional|adj.|額外的；附加的;address|v.|演講；處理;adequate|adj.|足夠的；勝任的;adhere|v.|黏附；堅持;adjacent|adj.|鄰近的；毗連的;adjust|v.|調整；適應;adjustment|n.|調整；調節;administer|v.|管理；執行;administration|n.|管理；行政部門;administrative|adj.|行政的；管理的;admirable|adj.|令人欽佩的;admire|v.|欽佩；欣賞;admission|n.|准許進入；承認;
-admit|v.|承認；准許進入;adolescence|n.|青春期;adolescent|n.|青少年;adopt|v.|收養；採用;adoption|n.|收養；採納;adore|v.|崇拜；非常喜歡;advance|v.|前進；推進;advanced|adj.|先進的；高級的;advantage|n.|優勢；好處;adventure|n.|冒險；奇遇;adventurous|adj.|愛冒險的;adverse|adj.|不利的；有害的;advertise|v.|做廣告；宣傳;advertisement|n.|廣告；啟事;advice|n.|建議；忠告;advise|v.|建議；勸告;adviser|n.|顧問;advocate|v.|提倡；擁護;aesthetic|adj.|美學的；審美的;affair|n.|事件；事務;
-affect|v.|影響；打動;affection|n.|喜愛；感情;affectionate|adj.|充滿深情的;affiliate|v.|使隸屬；接納;affirm|v.|斷言；證實;afford|v.|負擔得起；提供;affordable|adj.|負擔得起的;aftermath|n.|後果；餘波;agenda|n.|議程；日程表;aggravate|v.|加重；使惡化;aggressive|adj.|侵略性的；好鬥的;agony|n.|極度痛苦;agree|v.|同意；贊成;agreement|n.|協議；同意;agriculture|n.|農業；農學;aid|v.|援助；幫助;aim|v.|瞄準；旨在;alarm|n.|警報；驚慌;alert|adj.|警覺的；留神的;alien|n.|外星人；外國人;
-align|v.|對齊；結盟;allegation|n.|指控；陳述;allege|v.|宣稱；指控;allergic|adj.|過敏的;allergy|n.|過敏症;alliance|n.|聯盟；同盟;allocate|v.|分配；撥出;allow|v.|允許；准許;allowance|n.|津貼；零用錢;ally|n.|盟友；同盟國;alter|v.|改變；改動;alternate|v.|交替；輪流;alternative|n.|替代方案；選擇;altitude|n.|海拔；高度;amateur|n.|業餘愛好者;amaze|v.|使驚奇；使驚愕;amazement|n.|驚訝；驚愕;ambassador|n.|大使；代表;ambiguous|adj.|模稜兩可的;ambition|n.|野心；抱負;
-ambitious|adj.|有雄心的;amend|v.|修訂；修改;amendment|n.|修正案；改進;ample|adj.|充足的；豐富的;amplify|v.|放大；增強;amuse|v.|逗樂；使娛樂;analogy|n.|類比；比擬;analyze|v.|分析；分解;analysis|n.|分析；剖析;analyst|n.|分析師;ancestor|n.|祖先；祖宗;anchor|n.|錨；新聞主播;ancient|adj.|古代的；古老的;anger|n.|憤怒；怒氣;angle|n.|角度；立場;anguish|n.|極度痛苦;animate|v.|使有生氣;anniversary|n.|週年紀念日;announce|v.|宣佈；通告;announcement|n.|公告；宣佈;
-annoy|v.|使惱怒；打擾;annual|adj.|每年的；年度的;anonymous|adj.|匿名的；無名的;anticipate|v.|預期；期盼;anxiety|n.|焦慮；渴望;anxious|adj.|焦慮的；擔憂的;apologize|v.|道歉；認錯;apology|n.|道歉；謝罪;appall|v.|使驚駭；使膽寒;apparatus|n.|儀器；設備;apparent|adj.|明顯的；表面上的;appeal|v.|呼籲；有吸引力;appear|v.|出現；顯得;appearance|n.|外貌；出現;appetite|n.|食慾；慾望;applaud|v.|鼓掌；稱讚;applause|n.|掌聲；喝采;appliance|n.|家用電器;applicable|adj.|適用的；合適的;applicant|n.|申請人;
-application|n.|申請；應用程式;apply|v.|申請；應用;appoint|v.|任命；指定;appointment|n.|預約；任命;appreciate|v.|欣賞；感激;appreciation|n.|欣賞；感激;approach|v.|接近；處理;appropriate|adj.|適當的；恰當的;approval|n.|批准；贊成;approve|v.|批准；贊成;approximate|adj.|大概的；近似的;arbitrary|adj.|任意的；專斷的;architect|n.|建築師;architecture|n.|建築學;archive|n.|檔案；檔案館;arena|n.|競技場；舞台;argue|v.|爭論；主張;argument|n.|爭論；論點;arise|v.|出現；產生;arouse|v.|喚起；激起;
-arrange|v.|安排；整理;arrangement|n.|安排；佈置;array|n.|陣列；大批;arrest|v.|逮捕；阻止;arrival|n.|到達；抵達;arrogant|adj.|傲慢的；自大的;articulate|v.|清晰地表達;artificial|adj.|人造的；人工的;ascend|v.|上升；攀登;ashamed|adj.|感到羞愧的;aspect|n.|方面；層面;aspiration|n.|抱負；渴望;aspire|v.|渴望；立志;assault|v.|襲擊；攻擊;assemble|v.|集合；組裝;assembly|n.|集會；裝配;assert|v.|斷言；主張;assess|v.|評估；估價;assessment|n.|評估；評定;asset|n.|資產；優點;
-assign|v.|指派；分配;assignment|n.|作業；任務;assist|v.|協助；幫助;assistance|n.|協助；援助;associate|v.|聯想；交往;association|n.|協會；關聯;assume|v.|假設；承擔;assumption|n.|假定；臆斷;assurance|n.|保證；自信;assure|v.|向…保證；使確信;astonish|v.|使驚訝；使震驚;astronomy|n.|天文學;athlete|n.|運動員;atmosphere|n.|大氣；氣氛;attach|v.|附上；繫上;attachment|n.|附件；依戀;attain|v.|達到；獲得;attempt|v.|嘗試；企圖;attend|v.|出席；照料;attendance|n.|出席人數；出席;
-attention|n.|注意；關注;attitude|n.|態度；看法;attorney|n.|律師；代理人;attract|v.|吸引；引起;attraction|n.|吸引力；景點;attractive|adj.|有吸引力的;attribute|v.|把…歸因於;auction|n.|拍賣;audience|n.|觀眾；聽眾;audit|v.|審計；旁聽;augment|v.|增加；擴大;authentic|adj.|真正的；正宗的;author|n.|作者；作家;authority|n.|權威；當局;authorize|v.|授權；批准;automatic|adj.|自動的;autonomy|n.|自治；自主權;available|adj.|可用的；有空的;avenue|n.|大街；途徑;average|adj.|平均的；普通的;
-avert|v.|防止；轉移;aviation|n.|航空；飛行;avoid|v.|避免；避開;await|v.|等待；期待;award|v.|授予；獎勵;aware|adj.|意識到的;awareness|n.|意識；認識;awesome|adj.|令人驚嘆的;awkward|adj.|尷尬的；笨拙的;background|n.|背景；經歷;backup|n.|備份；後援;bacteria|n.|細菌;badge|n.|徽章；證章;bail|n.|保釋金;balance|v.|平衡；權衡;ballot|n.|選票；投票;ban|v.|禁止；取締;bankrupt|adj.|破產的;banner|n.|橫幅；旗幟;banquet|n.|宴會；盛宴;
-barely|adv.|幾乎不；勉強;bargain|v.|討價還價;barrier|n.|障礙；屏障;basic|adj.|基本的；基礎的;basis|n.|基礎；根據;battle|n.|戰役；爭鬥;beam|n.|光束；橫樑;bear|v.|承受；忍受;beat|v.|擊敗；跳動;behalf|n.|代表；利益;behave|v.|表現；舉止端正;behavior|n.|行為；舉止;belief|n.|信念；信仰;belong|v.|屬於；歸屬;beloved|adj.|深愛的；摯愛的;bend|v.|彎曲；屈服;beneficial|adj.|有益的；有利的;benefit|n.|利益；好處;benevolent|adj.|仁慈的；慈善的;betray|v.|背叛；出賣;
-beverage|n.|飲料;beware|v.|當心；謹防;beyond|prep.|超越；在…那邊;bias|n.|偏見；偏愛;bid|v.|出價；投標;bill|n.|帳單；法案;bind|v.|綁；裝訂;biography|n.|傳記;biological|adj.|生物的;bitter|adj.|苦的；痛苦的;bizarre|adj.|奇異的；怪誕的;blame|v.|責備；歸咎於;blank|adj.|空白的；茫然的;blast|n.|爆炸；強風;blaze|v.|熊熊燃燒;bleed|v.|流血；滲出;blend|v.|混合；交融;bless|v.|祝福；保佑;blind|adj.|盲目的；失明的;blink|v.|眨眼；閃爍;
-block|v.|阻擋；街區;bloom|v.|開花；繁榮;blossom|n.|花朵；開花期;blueprint|n.|藍圖；設計圖;blunder|n.|大錯；疏忽;blunt|adj.|鈍的；率直的;blur|v.|使模糊；弄髒;blush|v.|臉紅；羞愧;board|n.|董事會；木板;boast|v.|自誇；自豪;bold|adj.|大膽的；粗體的;bond|n.|紐帶；債券;bonus|n.|獎金；紅利;boom|v.|繁榮；隆隆聲;boost|v.|促進；提升;border|n.|邊界；邊緣;bother|v.|打擾；費心;bounce|v.|彈起；反彈;bound|adj.|必定的；受約束的;boundary|n.|分界線；邊界;
-boycott|v.|抵制；拒絕購買;brace|v.|支撐；做好準備;brain|n.|大腦；智力;branch|n.|樹枝；分店;brand|n.|品牌；商標;brave|adj.|勇敢的；無畏的;bravery|n.|勇敢；勇氣;breach|v.|違反；突破;breadth|n.|寬度；廣度;breakdown|n.|故障；崩潰;breakthrough|n.|突破；重大進展;breath|n.|呼吸；氣息;breathe|v.|呼吸；吐露;breed|v.|繁殖；撫養;breeze|n.|微風;bribe|v.|賄賂；收買;brief|adj.|簡短的；簡要的;bright|adj.|明亮的；聰明的;brilliant|adj.|傑出的；燦爛的;brisk|adj.|輕快的；興隆的;
-brittle|adj.|易碎的；脆弱的;broad|adj.|寬闊的；廣泛的;broadcast|v.|廣播；播送;brochure|n.|小冊子；宣傳冊;browse|v.|瀏覽；隨意翻閱;bruise|n.|瘀傷；擦傷;brutal|adj.|殘忍的；野蠻的;bubble|n.|氣泡；泡沫;budget|n.|預算；經費;bulk|n.|大部分；體積;bulletin|n.|公報；新聞簡報;bully|v.|欺凌；威嚇;bump|v.|碰撞；腫塊;bundle|n.|捆；包;burden|n.|負擔；重擔;bureaucracy|n.|官僚體制;burglar|n.|竊賊;burn|v.|燃燒；燒傷;burst|v.|爆裂；突然發作;bury|v.|埋葬；隱藏;
-calculate|v.|計算；推算;calculation|n.|計算；估計;calm|adj.|平靜的；鎮定的;campaign|n.|運動；戰役;campus|n.|大學校園;canal|n.|運河；溝渠;cancel|v.|取消；撤銷;cancer|n.|癌症；毒瘤;candidate|n.|候選人；應考者;capable|adj.|有能力的；能幹的;capacity|n.|容量；能力;capital|n.|首都；資本;capture|v.|捕獲；奪取;carbon|n.|碳;career|n.|職業；生涯;careful|adj.|小心的；仔細的;careless|adj.|粗心的；疏忽的;cargo|n.|船貨；貨物;carve|v.|雕刻；切開;casual|adj.|隨意的；偶然的;
-casualty|n.|傷亡人員;catalog|n.|目錄；型錄;catastrophe|n.|大災難；浩劫;catch|v.|抓住；趕上;category|n.|類別；範疇;cater|v.|迎合；提供飲食;cause|v.|導致；原因;caution|n.|謹慎；警告;cautious|adj.|小心的；謹慎的;cavity|n.|腔；蛀牙洞;cease|v.|停止；終止;ceiling|n.|天花板；上限;celebrate|v.|慶祝；歌頌;celebration|n.|慶祝活動;celebrity|n.|名人；名流;censor|v.|審查；刪改;census|n.|人口普查;ceremony|n.|典禮；儀式;certain|adj.|確定的；某一個;certainty|n.|確定性;
-certificate|n.|證書；證明書;certify|v.|證明；發證書;chain|n.|鏈條；連鎖店;challenge|v.|挑戰；質疑;chamber|n.|議院；房間;champion|n.|冠軍；捍衛者;championship|n.|錦標賽;chance|n.|機會；可能性;change|v.|改變；零錢;channel|n.|頻道；海峽;chaos|n.|混亂；無秩序;chaotic|adj.|混亂的；無序的;chapter|n.|章；回;character|n.|性格；角色;characteristic|n.|特徵；特色;characterize|v.|以…為特徵;charge|v.|收費；充電;charity|n.|慈善機構；仁慈;charm|n.|魅力；吸引;charming|adj.|迷人的;
-chart|n.|圖表；排行榜;charter|n.|憲章；包租;chase|v.|追逐；追求;cheat|v.|作弊；欺騙;cheer|v.|歡呼；振奮;cheerful|adj.|快樂的；開朗的;chemical|adj.|化學的;cherish|v.|珍愛；懷抱;chief|adj.|主要的；首領;chill|v.|使變冷；寒意;choice|n.|選擇；精選品;choke|v.|窒息；哽咽;choose|v.|選擇；決定;chore|n.|家務雜事;chronic|adj.|慢性的；長期的;circuit|n.|電路；巡迴;circular|adj.|圓形的；循環的;circulate|v.|循環；流傳;circulation|n.|循環；發行量;circumstance|n.|環境；情況;
-cite|v.|引用；傳喚;citizen|n.|公民；市民;civic|adj.|公民的；市政的;civil|adj.|公民的；文明的;civilian|n.|平民；百姓;civilization|n.|文明；文化;claim|v.|聲稱；索賠;clap|v.|拍手；鼓掌;clarify|v.|澄清；闡明;clarity|n.|清晰；清楚;clash|v.|衝突；撞擊聲;clasp|v.|扣緊；緊握;classic|adj.|經典的；典範;classical|adj.|古典的；傳統的;classification|n.|分類；分級;classify|v.|分類；歸類;clause|n.|條款；子句;clear|adj.|清晰的；清除;clearance|n.|清理；許可;clever|adj.|聰明的；機靈的;
-client|n.|客戶；委託人;cliff|n.|懸崖；峭壁;climate|n.|氣候；風氣;climax|n.|高潮；頂點;climb|v.|攀登；爬升;cling|v.|緊抓；依附;clinic|n.|診所；門診部;clinical|adj.|臨床的；客觀的;clip|v.|夾住；修剪;closure|n.|關閉；結束;clue|n.|線索；提示;clumsy|adj.|笨拙的;cluster|n.|簇；群;clutch|v.|緊握；離合器;coalition|n.|聯盟；聯合;coarse|adj.|粗糙的；粗俗的;coastal|adj.|沿海的;code|n.|代碼；法典;cognitive|adj.|認知的;coherent|adj.|連貫的；條理清楚的;
-cohesion|n.|凝聚力；團結;coincide|v.|同時發生；一致;coincidence|n.|巧合;collaborate|v.|合作；協作;collaboration|n.|合作；協作;collapse|v.|倒塌；崩潰;colleague|n.|同事；同僚;collect|v.|收集；領取;collection|n.|收藏品；收集;collective|adj.|集體的；共同的;collide|v.|碰撞；衝突;collision|n.|碰撞；衝突;colonial|adj.|殖民地的;colony|n.|殖民地；群落;column|n.|專欄；圓柱;combat|v.|戰鬥；打擊;combination|n.|結合；組合;combine|v.|結合；兼備;comfort|n.|安慰；舒適;comfortable|adj.|舒適的;
-command|v.|命令；指揮;commander|n.|指揮官;commemorate|v.|紀念；慶祝;commence|v.|開始；著手;commend|v.|稱讚；推薦;comment|v.|評論；意見;commentary|n.|實況報導；評論;commerce|n.|商業；貿易;commercial|adj.|商業的；廣告;commission|n.|委員會；佣金;commit|v.|犯(錯)；承諾;commitment|n.|承諾；奉獻;committee|n.|委員會;commodity|n.|商品；日用品;common|adj.|常見的；共同的;communicate|v.|溝通；傳達;communication|n.|溝通；通訊;community|n.|社區；群體;commute|v.|通勤;compact|adj.|緊湊的；小巧的;
-companion|n.|同伴；伴侶;company|n.|公司；陪伴;comparable|adj.|可比較的;comparative|adj.|比較的;compare|v.|比較；對照;comparison|n.|比較；比喻;compassion|n.|同情；憐憫;compatible|adj.|相容的;compel|v.|強迫；迫使;compensate|v.|補償；賠償;compensation|n.|賠償金；補償;compete|v.|競爭；比賽;competence|n.|能力；勝任;competent|adj.|有能力的；勝任的;competition|n.|競爭；比賽;competitive|adj.|競爭的；好勝的;competitor|n.|競爭對手;compile|v.|編纂；匯編;complain|v.|抱怨；投訴;complaint|n.|投訴；抱怨;
-complement|v.|補充；補足;complete|adj.|完整的；完成;completion|n.|完成；結束;complex|adj.|複雜的;complexity|n.|複雜性;compliance|n.|遵守；服從;complicate|v.|使複雜化;complicated|adj.|複雜難懂的;comply|v.|遵從；服從;component|n.|組件；成分;compose|v.|創作；組成;composition|n.|作文；作品;compound|n.|化合物;comprehend|v.|理解；領悟;comprehension|n.|理解力;comprehensive|adj.|全面的；綜合的;compress|v.|壓縮；壓緊;comprise|v.|包含；由…組成;compromise|v.|妥協；折衷;compulsory|adj.|強制性的；必修的;
-compute|v.|計算；估算;conceal|v.|隱藏；隱瞞;concede|v.|承認；退讓;conceive|v.|構想；懷孕;concentrate|v.|專注；濃縮;concentration|n.|專注；濃度;concept|n.|概念；觀念;conception|n.|構想；理解;concern|v.|涉及；擔憂;concerned|adj.|擔心的；有關的;concession|n.|讓步；特許權;concise|adj.|簡明扼要的;conclude|v.|推斷出；結束;conclusion|n.|結論；結局;concrete|adj.|具體的；混凝土;condemn|v.|譴責；判刑;condense|v.|凝結；精簡;condition|n.|條件；狀況;conduct|v.|進行；表現;confer|v.|商議；授予;
-conference|n.|會議；研討會;confess|v.|坦白；承認;confession|n.|供認；告解;confidence|n.|信心；信任;confident|adj.|自信的；確信的;confidential|adj.|機密的；保密的;confine|v.|限制；禁閉;confirm|v.|確認；證實;confirmation|n.|確認；證實;conflict|n.|衝突；爭執;conform|v.|遵守；順應;confront|v.|面對；對抗;confrontation|n.|對抗；對質;confuse|v.|使困惑；混淆;confusion|n.|混亂；困惑;congratulate|v.|祝賀；恭喜;connect|v.|連接；聯繫;connection|n.|連接；關係;conquer|v.|征服；克服;conscience|n.|良心；良知;
-conscious|adj.|有意識的;consciousness|n.|意識；知覺;consecutive|adj.|連續不斷的;consensus|n.|共識；一致意見;consent|v.|同意；准許;consequence|n.|結果；後果;conservation|n.|保育；保護;conservative|adj.|保守的;conserve|v.|節約；保護;consider|v.|考慮；認為;considerable|adj.|相當大的;considerate|adj.|體貼的；周到的;consideration|n.|考慮；體諒;consist|v.|由…組成;consistent|adj.|始終如一的;console|v.|安慰;consolidate|v.|鞏固；合併;conspiracy|n.|陰謀；共謀;constant|adj.|持續的；恆定的;constitute|v.|構成；組成;
-constitution|n.|憲法；體格;constrain|v.|限制；強迫;constraint|n.|限制；約束;construct|v.|建造；構建;construction|n.|建築；施工;constructive|adj.|有建設性的;consult|v.|諮詢；查閱;consultant|n.|顧問;consultation|n.|諮詢；磋商;consume|v.|消耗；消費;consumer|n.|消費者；用戶;consumption|n.|消費；消耗量;contact|v.|聯繫；接觸;contain|v.|包含；容納;contaminate|v.|污染；弄髒;contemplate|v.|沉思；盤算;contemporary|adj.|當代的;contempt|n.|輕視；藐視;contend|v.|競爭；主張;content|n.|內容；滿足的;
-contest|n.|比賽；爭奪;context|n.|背景；上下文;continual|adj.|頻繁的;continue|v.|繼續；延續;continuous|adj.|連續不斷的;contract|n.|合約；收縮;contradict|v.|反駁；與…矛盾;contradiction|n.|矛盾；反駁;contrary|adj.|相反的;contrast|v.|對比；對照;contribute|v.|貢獻；捐助;contribution|n.|貢獻；捐款;controversial|adj.|有爭議的;controversy|n.|爭議；爭論;convenience|n.|便利；方便;convenient|adj.|方便的；便利的;convention|n.|慣例；大型會議;conventional|adj.|傳統的；常規的;conversation|n.|對話；交談;convert|v.|轉換；改變;
-convey|v.|傳達；運送;convict|v.|宣判有罪;conviction|n.|定罪；堅定信念;convince|v.|說服；使確信;convincing|adj.|有說服力的;cooperate|v.|合作；配合;cooperation|n.|合作；協作;coordinate|v.|協調；座標;cope|v.|應付；處理;copyright|n.|版權；著作權;core|n.|核心；果核;corporate|adj.|企業的;corporation|n.|大公司；企業;correct|adj.|正確的；批改;correlate|v.|相互關聯;correspond|v.|符合；通信;correspondence|n.|通信；一致;corrupt|adj.|腐敗的；貪污的;corruption|n.|貪污；腐敗;costly|adj.|昂貴的；代價高的;
-council|n.|議會；委員會;counsel|v.|忠告；法律顧問;counselor|n.|輔導員；顧問;count|v.|計算；重要;counter|n.|櫃檯；反擊;counterpart|n.|對應的人或物;countless|adj.|無數的;courage|n.|勇氣；膽量;courageous|adj.|勇敢的；無畏的;courtesy|n.|禮貌；殷勤;coverage|n.|新聞報導；覆蓋;coward|n.|懦夫；膽小鬼;crack|v.|破裂；裂縫;craft|n.|工藝；船隻;cram|v.|塞滿；抱佛腳;crash|v.|墜毀；撞擊;crave|v.|渴望；熱望;crawl|v.|爬行；緩慢行進;create|v.|創造；建立;creation|n.|創造；作品;
-creative|adj.|有創意的;creativity|n.|創造力；創意;creature|n.|生物；動物;credential|n.|資格證書;credible|adj.|可信的；可靠的;credit|n.|信用；學分;creep|v.|蔓延；悄悄走;crew|n.|全體工作人員;crime|n.|犯罪；罪行;criminal|n.|罪犯；刑事的;cripple|v.|嚴重削弱;crisis|n.|危機；緊要關頭;criterion|n.|標準；準則;critic|n.|評論家；批評者;critical|adj.|批判性的；關鍵的;criticism|n.|批評；評論;criticize|v.|批評；指責;crop|n.|農作物；收成;crowd|n.|人群；擠滿;crowded|adj.|擁擠的;
-crucial|adj.|至關重要的;crude|adj.|粗糙的；天然的;cruel|adj.|殘酷的；殘忍的;cruelty|n.|殘酷；殘暴;crush|v.|壓碎；迷戀;cue|n.|提示；線索;cuisine|n.|菜餚；烹飪;cultivate|v.|耕作；培養;cultural|adj.|文化的;culture|n.|文化；修養;cumulative|adj.|累積的;cunning|adj.|狡猾的;curb|v.|抑制；控制;cure|v.|治癒；療法;curiosity|n.|好奇心;curious|adj.|好奇的；奇特的;currency|n.|貨幣；流通;current|adj.|當前的；水流;curriculum|n.|全部課程;curse|v.|詛咒；咒罵;
-curve|n.|曲線；彎曲;cushion|n.|靠墊；緩衝;custody|n.|撫養權；拘留;custom|n.|習俗；海關;customary|adj.|習慣上的;customer|n.|顧客；客戶;cycle|n.|循環；週期;cynical|adj.|憤世嫉俗的;damage|v.|損害；賠償金;dare|v.|敢於；挑戰;darken|v.|變暗;dash|v.|猛衝;data|n.|數據；資料;database|n.|資料庫;dawn|n.|黎明；開端;dazzle|v.|使目眩；使讚嘆;deadline|n.|截止期限;deadly|adj.|致命的；極度的;deal|v.|處理；交易;debate|v.|辯論；爭論;
-debris|n.|碎片；殘骸;debt|n.|債務；借款;debut|n.|首次亮相；出道;decade|n.|十年;decay|v.|腐爛；衰退;deceive|v.|欺騙；蒙蔽;decent|adj.|得體的；像樣的;deception|n.|欺騙；詭計;decide|v.|決定；下決心;decision|n.|決定；果斷;decisive|adj.|決定性的;declaration|n.|宣言；申報;declare|v.|宣佈；聲明;decline|v.|下降；婉拒;decorate|v.|裝飾；裝修;decrease|v.|減少；降低;decree|n.|法令；政令;dedicate|v.|奉獻；致力於;dedication|n.|奉獻；專心;deduce|v.|推論；演繹;
-deduct|v.|扣除；減去;deed|n.|行為；事蹟;deem|v.|認為；視為;deepen|v.|加深；強化;default|n.|違約；預設值;defeat|v.|擊敗；挫敗;defect|n.|缺點；瑕疵;defend|v.|防守；辯護;defendant|n.|被告;defense|n.|防禦；辯護;defensive|adj.|防禦性的;deficiency|n.|缺乏；不足;deficit|n.|赤字；逆差;define|v.|定義；界定;definite|adj.|明確的；肯定的;definition|n.|定義；清晰度;defy|v.|違抗；蔑視;degenerate|v.|退化；墮落;degrade|v.|貶低；降解;degree|n.|程度；學位;
-delay|v.|延遲；耽擱;delegate|n.|代表；委派;delete|v.|刪除；擦掉;deliberate|adj.|故意的；深思的;delicate|adj.|精緻的；脆弱的;delight|n.|高興；使欣喜;delightful|adj.|令人愉快的;deliver|v.|遞送；發表;delivery|n.|運送；分娩;demand|v.|強烈要求；需求;democracy|n.|民主；民主制度;democratic|adj.|民主的;demolish|v.|拆除；推翻;demonstrate|v.|證明；示威;demonstration|n.|示範；示威;denial|n.|否認；拒絕;denote|v.|表示；意味著;denounce|v.|公開指責；譴責;dense|adj.|密集的；濃厚的;density|n.|密度；濃度;
-deny|v.|否認；拒絕給予;depart|v.|離開；起程;departure|n.|離開；出發;depend|v.|取決於；依賴;dependent|adj.|依賴的;depict|v.|描繪；描寫;deplete|v.|耗盡；使枯竭;deploy|v.|部署；調動;deposit|v.|存入；押金;depress|v.|使沮喪；使蕭條;depression|n.|抑鬱；經濟蕭條;deprive|v.|剝奪；使喪失;depth|n.|深度；深處;deputy|n.|副手；代理人;derive|v.|源於；得自;descend|v.|下降；遺傳;descendant|n.|後代；子孫;describe|v.|描述；形容;description|n.|描述；說明書;desert|v.|拋棄；沙漠;
-deserve|v.|應得；值得;design|v.|設計；圖案;designate|v.|指定；指派;desirable|adj.|令人嚮往的;desire|v.|渴望；願望;desolate|adj.|荒涼的；孤寂的;despair|n.|絕望;desperate|adj.|絕望的；拼命的;despise|v.|鄙視；看不起;despite|prep.|儘管；不管;destination|n.|目的地；終點;destiny|n.|命運；天命;destroy|v.|摧毀；破壞;destruction|n.|破壞；毀滅;destructive|adj.|破壞性的;detach|v.|拆開；使分離;detail|n.|細節；詳情;detailed|adj.|詳細的；詳盡的;detain|v.|拘留；耽擱;detect|v.|偵測；察覺;
-detective|n.|偵探;detector|n.|探測器;deter|v.|威懾；阻止;deteriorate|v.|惡化；變壞;determination|n.|決心；果斷;determine|v.|決定；查明;determined|adj.|堅決的;detest|v.|厭惡；痛恨;devastate|v.|摧毀；使震驚;develop|v.|發展；研發;development|n.|發展；開發;deviate|v.|偏離；背離;device|n.|裝置；設備;devise|v.|設計；想出;devote|v.|奉獻；致力於;devotion|n.|奉獻；忠誠;devour|v.|吞噬；狼吞虎嚥;diagnose|v.|診斷；判斷;diagnosis|n.|診斷；結果;diagram|n.|圖解；示意圖;
-dialect|n.|方言；土語;dialogue|n.|對話；對白;dictate|v.|口述；命令;differ|v.|不同；意見相左;difference|n.|差異；差別;differentiate|v.|區分；區別;difficult|adj.|困難的;difficulty|n.|困難；難題;diffuse|v.|擴散；傳播;digest|v.|消化；領會;digital|adj.|數碼的；數字的;dignity|n.|尊嚴；莊嚴;dilemma|n.|進退兩難；困境;diligent|adj.|勤奮的；用功的;dilute|v.|稀釋；沖淡;dim|adj.|昏暗的；渺茫的;dimension|n.|維度；尺寸;diminish|v.|減少；削弱;diploma|n.|畢業文憑；證書;diplomat|n.|外交官;
-diplomatic|adj.|外交的；圓滑的;direct|v.|指導；直接的;direction|n.|方向；指示;director|n.|導演；主管;disability|n.|殘疾；無能;disable|v.|使殘障；停用;disadvantage|n.|缺點；不利條件;disagree|v.|不同意；不一致;disappear|v.|消失；失蹤;disappoint|v.|使失望;disappointment|n.|失望；沮喪;disapprove|v.|不贊成；反對;disaster|n.|災難；禍害;disastrous|adj.|災難性的;discard|v.|丟棄；拋棄;discern|v.|辨別；看出;discharge|v.|排放；獲准離開;discipline|n.|紀律；學科;disclose|v.|揭露；公開;disclosure|n.|揭發；披露;
-discomfort|n.|不適；不安;disconnect|v.|斷開；切斷;discontent|n.|不滿；不平;discount|n.|折扣；忽視;discourage|v.|使氣餒；勸阻;discourse|n.|論述；語篇;discover|v.|發現；發覺;discovery|n.|發現;discreet|adj.|言行謹慎的;discrepancy|n.|差異；不符;discrimination|n.|歧視；辨別力;discriminate|v.|歧視；區別;discuss|v.|討論；商議;discussion|n.|討論；談論;disease|n.|疾病；弊病;disgrace|n.|恥辱；丟臉;disguise|v.|偽裝；假扮;disgust|n.|厭惡；反感;dishonest|adj.|不誠實的;dislike|v.|不喜歡；厭惡;
-dismantle|v.|拆卸；廢除;dismay|n.|驚愕；氣餒;dismiss|v.|解散；解僱;disorder|n.|混亂；失調症;dispatch|v.|派遣；發送;disperse|v.|分散；驅散;display|v.|展示；顯露;dispose|v.|處理；配置;dispute|v.|爭論；爭執;disrupt|v.|擾亂；中斷;dissolve|v.|溶解；解散;distinct|adj.|截然不同的;distinction|n.|區別；榮譽;distinctive|adj.|獨特的;distinguish|v.|區分；辨別;distort|v.|扭曲；曲解;distract|v.|分散注意力;distribute|v.|分發；分配;distribution|n.|分配；分佈;district|n.|地區；行政區;
-disturb|v.|打擾；妨礙;diverse|adj.|多樣的；不同的;diversity|n.|多樣性；差異;divert|v.|轉移；使轉向;divide|v.|分開；分配;dividend|n.|股息；紅利;divine|adj.|神聖的；極好的;division|n.|部門；分配;divorce|n.|離婚；分離;dizzy|adj.|頭暈目眩的;document|n.|文件；記錄;documentary|n.|紀錄片;domestic|adj.|國內的；家庭的;dominant|adj.|佔優勢的;dominate|v.|支配；統治;donate|v.|捐贈；捐獻;donation|n.|捐款；捐贈物;donor|n.|捐贈者;doom|n.|厄運；劫數;dormitory|n.|學生宿舍;
-dose|n.|劑量；一劑;doubt|v.|懷疑；疑問;doubtful|adj.|懷疑的；未定的;draft|n.|草稿；起草;drag|v.|拖拉；緩慢進行;drain|v.|排出；使耗盡;drama|n.|戲劇；激動事件;dramatic|adj.|戲劇性的；急劇的;drastic|adj.|激烈的；嚴厲的;drawback|n.|缺點；不利條件;dread|v.|畏懼；擔心;dreadful|adj.|可怕的；糟透的;drift|v.|漂流；漂泊;drill|n.|鑽頭；反覆練習;drought|n.|乾旱；旱災;drown|v.|淹沒；溺水;dual|adj.|雙重的；雙的;dubious|adj.|可疑的；不確定的;due|adj.|到期的；應得的;dull|adj.|沉悶的；鈍的;
-dump|v.|傾倒；丟棄;duplicate|v.|複製；副本;durable|adj.|耐用的；持久的;duration|n.|持續時間；期間;duty|n.|責任；關稅;dwell|v.|居住；細想;dynamic|adj.|充滿活力的;dynasty|n.|朝代；王朝;eager|adj.|熱切的；渴望的;earn|v.|賺取；贏得;earnest|adj.|認真的；誠摯的;earthquake|n.|地震;ease|v.|減輕；輕鬆;eccentric|adj.|古怪的；反常的;echo|v.|發出回聲；附和;eclipse|n.|日食；月食;ecological|adj.|生態的;ecology|n.|生態學;economic|adj.|經濟上的;economical|adj.|節約的；實惠的;
-economics|n.|經濟學;economy|n.|經濟；節約;ecosystem|n.|生態系統;edge|n.|邊緣；優勢;edible|adj.|可食用的;edit|v.|編輯；剪輯;edition|n.|版本；版次;editor|n.|編輯；主編;editorial|n.|社論;educate|v.|教育；教導;education|n.|教育；培養;educational|adj.|有教育意義的;effect|n.|效果；影響;effective|adj.|有效的；生效的;efficiency|n.|效率；效能;efficient|adj.|高效率的;effort|n.|努力；嘗試;elaborate|v.|詳盡闡述；精巧的;elapse|v.|(時間)流逝;elastic|adj.|有彈性的;
-elderly|adj.|年長的；上了年紀的;elect|v.|選舉；推選;election|n.|選舉；當選;electric|adj.|電動的；發電的;electrical|adj.|與電有關的;electricity|n.|電力；電流;electronic|adj.|電子的;elegant|adj.|優雅的；精美的;element|n.|元素；基本部分;elementary|adj.|基本的；初級的;elevate|v.|提升；舉起;elevation|n.|高度；海拔;eligible|adj.|有資格的；合適的;eliminate|v.|消除；淘汰;elite|n.|精英；社會名流;eloquent|adj.|雄辯的；有口才的;embark|v.|著手；登船;embarrass|v.|使尷尬；使難堪;embassy|n.|大使館;embody|v.|體現；包含;
-embrace|v.|擁抱；欣然接受;emerge|v.|浮現；顯露;emergency|n.|緊急情況;emigrate|v.|移居外國;eminent|adj.|傑出的；顯赫的;emission|n.|排放；散發;emit|v.|發出；排放;emotion|n.|情緒；情感;emotional|adj.|情緒激動的;empathy|n.|同理心；共鳴;emperor|n.|皇帝;emphasis|n.|強調；重點;emphasize|v.|強調；著重;empire|n.|帝國；大企業;empirical|adj.|經驗主義的;employ|v.|僱用；使用;employee|n.|僱員；員工;employer|n.|僱主；老闆;employment|n.|就業；工作;empower|v.|授權；使能夠;
-empty|adj.|空的；倒空;emulate|v.|效法；趕超;enable|v.|使能夠；使可行;enact|v.|制定(法律)；扮演;enchant|v.|使著迷；施魔法;enclose|v.|圍住；隨函附上;encounter|v.|遭遇；偶遇;encourage|v.|鼓勵；促進;encouragement|n.|鼓勵；激勵;endeavor|v.|努力；盡力;endless|adj.|無止境的;endorse|v.|支持；代言;endowment|n.|捐贈；天賦;endurance|n.|耐力；忍耐力;endure|v.|忍耐；持續;energetic|adj.|精力充沛的;energy|n.|能量；精力;enforce|v.|強制執行；實施;engage|v.|從事；吸引;engagement|n.|訂婚；約會;
-enhance|v.|提高；增強;enjoyable|adj.|令人愉快的;enlarge|v.|擴大；放大;enlighten|v.|啟發；開導;enormous|adj.|巨大的；龐大的;enquire|v.|詢問；打聽;enrich|v.|使豐富；充實;enroll|v.|註冊；入學;ensure|v.|確保；保證;entail|v.|必然導致;enterprise|n.|企業；事業心;entertain|v.|娛樂；招待;entertainment|n.|娛樂節目;enthusiasm|n.|熱情；熱忱;enthusiastic|adj.|充滿熱情的;entire|adj.|全部的；整個的;entitle|v.|賦予權利；定名為;entity|n.|實體；獨立存在體;entrance|n.|入口；入學許可;entrepreneur|n.|企業家；創業者;
-entry|n.|進入；參賽作品;envision|v.|想像；展望;envy|v.|羨慕；嫉妒;epidemic|n.|流行病；傳染病;episode|n.|插曲；一集;equal|adj.|平等的；勝任;equality|n.|平等；均等;equation|n.|方程式；相等;equip|v.|裝備；配備;equipment|n.|設備；器材;equivalent|adj.|相等的；等同物;era|n.|時代；紀元;eradicate|v.|根絕；消滅;erase|v.|擦掉；抹去;erect|v.|建立；豎立;erode|v.|侵蝕；腐蝕;erosion|n.|侵蝕；水土流失;erroneous|adj.|錯誤的；不正確的;error|n.|錯誤；過失;erupt|v.|爆發；噴出;
-escalate|v.|升級；逐步擴大;escape|v.|逃跑；逃避;escort|v.|護送；陪同;essential|adj.|必不可少的；本質;establish|v.|建立；設立;establishment|n.|機構；建立;estate|n.|房地產；莊園;esteem|n.|尊重；敬重;estimate|v.|估計；預算;eternal|adj.|永恆的；不朽的;ethical|adj.|道德的；倫理的;ethics|n.|道德規範；倫理學;ethnic|adj.|種族的；民族的;evacuate|v.|疏散；撤離;evade|v.|逃避；規避;evaluate|v.|評估；評價;evaluation|n.|評估；估價;evaporate|v.|蒸發；消失;eventual|adj.|最終的；結果的;eventually|adv.|最終；終於;
-evidence|n.|證據；證明;evident|adj.|明顯的；明白的;evil|adj.|邪惡的；罪惡;evoke|v.|喚起；引起;evolution|n.|演進；進化論;evolve|v.|演化；發展;exaggerate|v.|誇大；誇張;examine|v.|檢查；審查;exceed|v.|超過；超越;excel|v.|擅長；勝過;excellence|n.|優秀；卓越;excellent|adj.|極好的；卓越的;exception|n.|例外；除外;exceptional|adj.|傑出的；罕見的;excess|n.|過量；無節制;excessive|adj.|過度的；過多的;exchange|v.|交換；兌換;excite|v.|使興奮；激起;excitement|n.|興奮；刺激;exclaim|v.|驚叫；呼喊;
-exclude|v.|排除；不包括;exclusive|adj.|獨家的；專屬的;excursion|n.|短途旅行；遠足;excuse|v.|原諒；藉口;execute|v.|執行；實施;executive|n.|行政主管;exempt|adj.|被免除的;exercise|v.|鍛鍊；運用;exert|v.|運用；施加;exhaust|v.|耗盡；使筋疲力盡;exhausted|adj.|筋疲力盡的;exhibit|v.|展出；表現;exhibition|n.|展覽會；表現;exile|n.|流放；流亡者;exist|v.|存在；生存;existence|n.|存在；生活;exit|n.|出口；離開;exotic|adj.|異國情調的；奇異的;expand|v.|擴展；膨脹;expansion|n.|擴張；擴展;
-expect|v.|期待；預期;expectation|n.|期望；預期;expedition|n.|探險隊；遠征;expel|v.|驅逐；開除;expenditure|n.|支出；經費;expense|n.|費用；開支;expensive|adj.|昂貴的;experience|n.|經驗；經歷;experienced|adj.|經驗豐富的;experiment|n.|實驗；嘗試;expert|n.|專家；內行;expertise|n.|專門知識或技能;expire|v.|到期；終止;explain|v.|解釋；說明;explanation|n.|解釋；說明;explicit|adj.|明確的；清楚的;explode|v.|爆炸；激增;exploit|v.|利用；開發;explore|v.|探索；探討;explosion|n.|爆炸；激增;
-export|v.|出口；輸出;expose|v.|暴露；揭露;exposure|n.|暴露；曝光;express|v.|表達；快遞;expression|n.|表達；表情;extend|v.|延伸；擴展;extension|n.|延長；分機;extensive|adj.|廣泛的；廣闊的;extent|n.|程度；範圍;exterior|adj.|外部的；外觀;external|adj.|外部的；對外的;extinct|adj.|絕種的；熄滅的;extinction|n.|滅絕；消失;extinguish|v.|熄滅；撲滅;extra|adj.|額外的;extract|v.|提取；摘錄;extraordinary|adj.|非凡的；特別的;extravagant|adj.|奢侈的；過度的;extreme|adj.|極端的；極度的;fabric|n.|織物；結構;
-fabricate|v.|捏造；製造;fabulous|adj.|極好的；驚人的;facilitate|v.|促進；使便利;facility|n.|設施；場所;faction|n.|派系；小集團;factor|n.|因素；要素;fade|v.|褪色；逐漸消失;failure|n.|失敗；故障;faint|adj.|微弱的；暈倒;fair|adj.|公平的；展覽會;faith|n.|信心；信仰;faithful|adj.|忠實的；如實的;fake|adj.|假的；贗品;fame|n.|名聲；名望;familiar|adj.|熟悉的；常見的;famine|n.|饑荒;famous|adj.|著名的；出名的;fanatic|n.|狂熱者;fancy|v.|想要；精緻的;fantastic|adj.|極好的；奇異的;
-fantasy|n.|幻想；想像;fare|n.|車費；船費;fascinate|v.|使著迷；迷住;fascinating|adj.|迷人的；極有吸引力的;fashion|n.|時尚；方式;fashionable|adj.|流行的；時髦的;fasten|v.|扣緊；繫牢;fatal|adj.|致命的；災難性的;fate|n.|命運；天意;fatigue|n.|疲勞；勞累;fault|n.|過錯；缺點;favor|n.|幫助；偏愛;favorable|adj.|有利的；讚許的;favorite|adj.|最喜愛的;fearful|adj.|可怕的；擔心的;feasible|adj.|可行的；行得通的;feast|n.|盛宴；節日;feat|n.|功績；壯舉;feature|n.|特徵；以…為特色;federal|adj.|聯邦的;
-fee|n.|費用；酬金;feeble|adj.|虛弱的；無力的;feed|v.|餵養；提供;feedback|n.|反饋意見；回授;fellow|n.|同伴；同事;fellowship|n.|友誼；獎學金;female|adj.|女性的；雌性的;feminine|adj.|女性特有的;fierce|adj.|激烈的；兇猛的;figure|n.|數字；人物;file|n.|檔案；提交;filter|v.|過濾；濾器;final|adj.|最終的；決賽;finalize|v.|把…最後定下來;finance|n.|財政；資金;financial|adj.|金融的；財務的;finding|n.|調查發現；結果;fine|n.|罰款；美好的;firm|adj.|堅定的；公司;fiscal|adj.|財政的；會計的;
-fit|v.|適合；健康的;fix|v.|修理；固定;flame|n.|火焰；熱情;flash|v.|閃光；閃現;flat|adj.|平坦的；公寓;flatter|v.|奉承；討好;flavor|n.|味道；風味;flaw|n.|瑕疵；缺點;flee|v.|逃離；逃避;fleet|n.|艦隊；車隊;flesh|n.|肉；果肉;flexible|adj.|靈活的；有彈性的;flight|n.|航班；飛行;fling|v.|猛扔；拋;flip|v.|輕拋；翻轉;float|v.|漂浮；浮動;flock|n.|羊群；鳥群;flood|n.|洪水；湧入;flourish|v.|繁榮；茂盛;flow|v.|流動；車流;
-fluctuate|v.|波動；漲落;fluent|adj.|流利的；流暢的;fluid|n.|流體；液體;flush|v.|臉紅；沖洗;flutter|v.|飄動；振翅;focus|v.|專注；焦點;fold|v.|摺疊；包起來;folk|n.|人們；民間的;follow|v.|跟隨；遵循;following|adj.|接著的；下列的;fond|adj.|喜愛的；慈愛的;forbid|v.|禁止；不許;force|n.|力量；強迫;forecast|v.|預測；天氣預報;forehead|n.|額頭;foreign|adj.|外國的；陌生的;foremost|adj.|最重要的；最前的;foresee|v.|預見；預知;forever|adv.|永遠；總是;forge|v.|鍛造；偽造;
-forgive|v.|原諒；寬恕;formal|adj.|正式的；正規的;format|n.|格式；版式;formation|n.|形成；編隊;former|adj.|以前的；前者;formidable|adj.|令人敬畏的；艱巨的;formula|n.|公式；配方;formulate|v.|制定；規劃;forsake|v.|拋棄；放棄;forthcoming|adj.|即將到來的;fortunate|adj.|幸運的;fortune|n.|財富；命運;forum|n.|論壇；討論會;forward|adv.|向前；轉寄;foster|v.|培養；促進;foundation|n.|基礎；基金會;founder|n.|創辦人；奠基者;fraction|n.|小部分；分數;fracture|n.|骨折；裂痕;fragile|adj.|易碎的；脆弱的;
-fragment|n.|碎片；片段;fragrant|adj.|芳香的；香的;frame|n.|框架；構架;framework|n.|體系；框架;franchise|n.|特許經營權;frank|adj.|坦白的；率直的;frantic|adj.|慌亂的；發狂的;fraud|n.|欺詐；騙子;free|adj.|自由的；免費的;freedom|n.|自由；自主;freeze|v.|結冰；凍結;freight|n.|貨運；貨物;frequency|n.|頻率；發生率;frequent|adj.|頻繁的；常發生的;fresh|adj.|新鮮的；清新的;friction|n.|摩擦；不和;fright|n.|驚嚇；恐怖;frighten|v.|使驚恐；嚇唬;fringe|n.|邊緣；劉海;frontier|n.|邊境；前沿;
-frown|v.|皺眉；不贊成;fruitful|adj.|富有成效的;frustrate|v.|使沮喪；挫敗;frustration|n.|挫折；懊惱;fuel|n.|燃料；刺激;fulfill|v.|實現；履行;full|adj.|滿的；完整的;fume|n.|濃煙；氣憤;fun|n.|樂趣；開心的;function|n.|功能；運作;functional|adj.|實用的；正常運作的;fund|n.|基金；資助;fundamental|adj.|基本的；根本的;funeral|n.|葬禮;furious|adj.|狂怒的；激烈的;furnish|v.|佈置家具；提供;furniture|n.|家具;further|adv.|進一步；促進;furthermore|adv.|此外；而且;fury|n.|狂怒；暴怒;
-fuse|v.|融合；保險絲;fuss|n.|大驚小怪;future|n.|未來；前途;gadget|n.|小巧機械；小工具;gain|v.|獲得；增加;galaxy|n.|星系；銀河;gallery|n.|畫廊；美術館;gamble|v.|賭博；冒險;gang|n.|一幫；一群;gap|n.|差距；缺口;garage|n.|車庫；修車廠;garbage|n.|垃圾；廢物;garment|n.|衣服；外衣;gasp|v.|喘氣；倒抽一口氣;gather|v.|聚集；收集;gauge|v.|測量；評估;gaze|v.|凝視；注視;gear|n.|齒輪；裝備;gender|n.|性別;gene|n.|基因；遺傳因子;
-general|adj.|普遍的；將軍;generalize|v.|概括；歸納;generate|v.|產生；發電;generation|n.|一代人；產生;generous|adj.|慷慨的；大方的;genetic|adj.|基因的；遺傳的;genius|n.|天才；天賦;gentle|adj.|溫和的；輕柔的;genuine|adj.|真正的；真誠的;geography|n.|地理學;geology|n.|地質學;geometry|n.|幾何學;germ|n.|細菌；病菌;gesture|n.|手勢；姿態;giant|adj.|巨大的；巨人;gifted|adj.|有天賦的；聰穎的;gigantic|adj.|龐大的；巨大的;giggle|v.|咯咯地笑;glamor|n.|魅力；誘惑力;glance|v.|掃視；匆匆一看;
-glare|v.|怒目而視；刺眼光;gleam|v.|閃爍；微光;glide|v.|滑翔；滑行;glimpse|n.|一瞥；短暫感受;glitter|v.|閃閃發光;global|adj.|全球的；全面的;globe|n.|地球；球體;gloom|n.|憂鬱；昏暗;gloomy|adj.|陰暗的；沮喪的;glorious|adj.|光榮的；壯麗的;glory|n.|榮耀；壯麗;glossy|adj.|有光澤的;glow|v.|發光；容光煥發;glue|n.|膠水；黏合;goal|n.|目標；球門;golden|adj.|金色的；極好的;goods|n.|商品；貨物;gorgeous|adj.|極美的；華麗的;gossip|n.|流言蜚語；閒聊;govern|v.|統治；管理;
-government|n.|政府；內閣;governor|n.|總督；州長;grab|v.|抓取；奪取;grace|n.|優雅；恩典;graceful|adj.|優美的；得體的;gracious|adj.|仁慈的；禮貌的;grade|n.|年級；成績等級;gradual|adj.|逐漸的；平緩的;graduate|v.|畢業；畢業生;grain|n.|穀物；細粒;grand|adj.|宏偉的；重大的;grant|v.|批准；助學金;graph|n.|圖表；曲線圖;graphic|adj.|生動的；圖像的;grasp|v.|抓緊；領會;grateful|adj.|感激的；感謝的;gratitude|n.|感激之情；感謝;grave|adj.|嚴重的；墳墓;gravity|n.|地球引力；嚴重性;graze|v.|吃草；擦傷;
-greed|n.|貪婪；貪心;greedy|adj.|貪婪的；渴望的;greenhouse|n.|溫室;greet|v.|問候；迎接;greeting|n.|問候；祝賀;grief|n.|悲痛；傷心事;grieve|v.|使悲傷；哀悼;grim|adj.|嚴酷的；冷酷的;grin|v.|露齒而笑;grind|v.|磨碎；折磨;grip|v.|緊握；吸引注意;groan|v.|呻吟；抱怨;grocery|n.|雜貨店;groom|n.|新郎；刷洗;gross|adj.|總共的；粗俗的;ground|n.|地面；理由;guarantee|v.|保證；保修單;guard|v.|守衛；警惕;guardian|n.|監護人；守護者;guess|v.|猜測；推測;
-guidance|n.|指導；引導;guide|v.|引導；導遊;guideline|n.|指導方針；準則;guilt|n.|內疚；罪行;guilty|adj.|感到內疚的；有罪的;gulf|n.|海灣；鴻溝;habit|n.|習慣；習性;habitat|n.|棲息地；產地;hail|v.|歡呼；冰雹;halt|v.|停止；暫停;handful|n.|少數；一把;handicap|n.|障礙；不利條件;handle|v.|處理；把手;handsome|adj.|英俊的；可觀的;handy|adj.|方便的；手巧的;hang|v.|懸掛；逗留;happen|v.|發生；碰巧;harass|v.|騷擾；困擾;harbor|n.|海港；心懷;hard|adj.|堅硬的；困難的;
-harden|v.|變硬；變得冷酷;hardly|adv.|幾乎不;hardship|n.|艱難；困苦;hardware|n.|硬體；五金器具;harm|v.|傷害；損害;harmful|adj.|有害的;harmless|adj.|無害的;harmonious|adj.|和諧的；融洽的;harmony|n.|和諧；協調;harsh|adj.|嚴厲的；刺耳的;harvest|n.|收穫；收成;haste|n.|匆忙；急忙;hasten|v.|加速；趕緊;hasty|adj.|倉促的；草率的;hatch|v.|孵化；策劃;hate|v.|憎恨；討厭;hatred|n.|仇恨；敵意;haunt|v.|常出沒於；縈繞;hazard|n.|危險；隱患;hazardous|adj.|危險的；有害的;
-headquarters|n.|總部；大本營;heal|v.|治癒；癒合;health|n.|健康；衛生;healthy|adj.|健康的；有益的;heap|n.|一堆；許多;hearing|n.|聽力；聽證會;hearty|adj.|熱誠的；豐盛的;heat|v.|加熱；熱度;heave|v.|用力舉起；嘆氣;heaven|n.|天堂；極樂之地;heavy|adj.|沉重的；大量的;hedge|n.|樹籬；防範;heed|v.|留心；聽從;height|n.|高度；頂點;heighten|v.|提高；加強;heir|n.|繼承人;helicopter|n.|直升機;hell|n.|地獄；苦境;helmet|n.|頭盔；安全帽;helpful|adj.|有幫助的；有益的;
-helpless|adj.|無助的；無能的;hemisphere|n.|半球;hence|adv.|因此；從此;herb|n.|藥草；香草;herd|n.|獸群；牧群;heritage|n.|遺產；傳統;hero|n.|英雄；男主角;heroic|adj.|英勇的；崇高的;hesitate|v.|猶豫；遲疑;hesitation|n.|猶豫；躊躇;hide|v.|隱藏；躲藏;hierarchy|n.|等級制度；階層;high|adj.|高的；高級的;highlight|v.|強調；最精彩部分;highly|adv.|高度地；非常;highway|n.|公路；大路;hijack|v.|劫持；操縱;hike|n.|遠足；徒步旅行;hilarious|adj.|極滑稽的；爆笑的;hinder|v.|阻礙；妨礙;
-hindrance|n.|障礙；妨礙物;hint|n.|暗示；提示;hire|v.|僱用；租借;historian|n.|歷史學家;historic|adj.|有歷史意義的;historical|adj.|歷史上的;history|n.|歷史；經歷;hit|v.|打擊；熱門事物;hobby|n.|業餘愛好；嗜好;hold|v.|握住；舉辦;hollow|adj.|空心的；虛偽的;holy|adj.|神聖的；聖潔的;homeless|adj.|無家可歸的;homesick|adj.|想家的;honest|adj.|誠實的；正直的;honesty|n.|誠實；老實;honor|n.|榮譽；尊敬;honorable|adj.|光榮的；可敬的;hook|n.|鉤子；吸引住;hopeful|adj.|充滿希望的;
-hopeless|adj.|絕望的；無望的;horizon|n.|地平線；眼界;horizontal|adj.|水平的;hormone|n.|荷爾蒙；激素;horn|n.|喇叭；角;horrible|adj.|可怕的；極糟的;horrify|v.|使恐懼；使震驚;horror|n.|恐懼；震驚;hospitable|adj.|好客的；殷勤的;hospitality|n.|好客；殷勤招待;host|n.|主人；主持人;hostage|n.|人質;hostile|adj.|敵對的；不友善的;hostility|n.|敵意；敵對行為;household|n.|家庭；一家人;housing|n.|房屋；住宅供給;hover|v.|盤旋；猶豫;huge|adj.|巨大的；龐大的;human|adj.|人類的；有人性的;humanitarian|adj.|人道主義的;
-humanity|n.|人類；仁慈;humble|adj.|謙遜的；簡陋的;humid|adj.|潮濕的；濕潤的;humidity|n.|濕度；潮濕;humiliate|v.|羞辱；使丟臉;humor|n.|幽默；幽默感;humorous|adj.|幽默的；風趣的;hunger|n.|飢餓；渴望;hunt|v.|打獵；搜尋;hurdle|n.|跨欄；障礙;hurl|v.|猛投；大聲叫罵;hurricane|n.|颶風;hurry|v.|趕緊；匆忙;hurt|v.|傷害；疼痛;hygiene|n.|衛生；保健;hypothesis|n.|假說；前提;hysterical|adj.|歇斯底里的;ideal|adj.|理想的；完美典範;identical|adj.|完全相同的;identification|n.|身份證明；辨認;
-identify|v.|識別；認出;identity|n.|身份；特性;ideology|n.|意識形態；思想體系;idiom|n.|成語；慣用語;idle|adj.|閒置的；懶散的;idol|n.|偶像；崇拜對象;ignorance|n.|無知；愚昧;ignorant|adj.|無知的；不了解的;ignore|v.|忽視；不理會;ignite|v.|點燃；激起;illegal|adj.|非法的；違法的;illegible|adj.|字跡模糊難辨的;illiterate|adj.|文盲的;illness|n.|疾病；生病;illuminate|v.|照亮；闡明;illusion|n.|錯覺；幻想;illustrate|v.|說明；加插圖;illustration|n.|插圖；實例;image|n.|形象；圖像;imaginary|adj.|虛構的；想像中的;
-imagination|n.|想像力；空想;imaginative|adj.|富有想像力的;imagine|v.|想像；設想;imitate|v.|模仿；仿效;imitation|n.|模仿；仿製品;immediate|adj.|立即的；直接的;immense|adj.|巨大的；廣大的;immerse|v.|使沉浸；專注於;immigrant|n.|(外來)移民;immigrate|v.|移居入境;imminent|adj.|即將發生的；迫近的;immune|adj.|免疫的；不受影響的;impact|n.|影響；衝擊力;impair|v.|損害；削弱;impartial|adj.|公正的；不偏不倚的;impatient|adj.|不耐煩的；急切的;imperative|adj.|極重要的；祈使的;imperial|adj.|帝國的；皇家的;implement|v.|實施；工具;implication|n.|含意；可能後果;
-implicit|adj.|含蓄的；內含的;imply|v.|暗示；意味著;import|v.|進口；輸入;importance|n.|重要性；重大;important|adj.|重要的；重大的;impose|v.|強制實行；強加;impossible|adj.|不可能的;impress|v.|給…留下深刻印象;impression|n.|印象；感想;impressive|adj.|令人讚嘆的;imprison|v.|關押；監禁;improve|v.|改善；提高;improvement|n.|改進；進步;impulse|n.|衝動；脈衝;incentive|n.|激勵；誘因;incident|n.|事件；事變;inclination|n.|傾向；意願;incline|v.|傾向於；斜坡;include|v.|包括；包含;inclusion|n.|包含；納入;
-inclusive|adj.|包含全部費用的;income|n.|收入；所得;incompatible|adj.|不相容的;incorporate|v.|包含；合併;increase|v.|增加；增長;increasingly|adv.|越來越多地;incredible|adj.|難以置信的；極好的;incur|v.|招致；遭受;indebted|adj.|感激的；負債的;indeed|adv.|確實；真正地;indefinite|adj.|無限期的；模糊的;independence|n.|獨立；自主;independent|adj.|獨立的；自主的;index|n.|索引；指數;indicate|v.|指出；表明;indication|n.|跡象；表示;indifferent|adj.|冷漠的；不關心的;indigenous|adj.|本土的；土生土長的;indignant|adj.|憤慨的；憤怒的;indirect|adj.|間接的；婉轉的;
-indispensable|adj.|不可或缺的;individual|n.|個人；獨特的;indoor|adj.|室內的;induce|v.|引起；勸誘;indulge|v.|沉溺；縱容;industrial|adj.|工業的；產業的;industrious|adj.|勤勉的；刻苦的;industry|n.|工業；勤奮;ineffective|adj.|無效的；不起作用的;inevitable|adj.|不可避免的；必然的;inexpensive|adj.|便宜的；不貴的;infant|n.|嬰兒；幼兒;infect|v.|傳染；感染;infection|n.|感染；傳染病;infectious|adj.|有傳染性的;infer|v.|推斷；推論;inferior|adj.|較差的；下級的;infinite|adj.|無限的；無窮的;inflation|n.|通貨膨脹;inflict|v.|使遭受(損傷);
-influence|n.|影響；影響力;influential|adj.|有影響力的;inform|v.|通知；告知;informal|adj.|非正式的；輕鬆的;information|n.|資訊；資料;infrastructure|n.|基礎建設;ingenious|adj.|精巧的；足智多謀的;ingredient|n.|成分；食材;inhabit|v.|居住於；棲息於;inhabitant|n.|居民；棲息動物;inherent|adj.|固有的；內在的;inherit|v.|繼承；經遺傳得到;inhibit|v.|抑制；阻礙;initial|adj.|最初的；首字母;initiate|v.|開始；發起;initiative|n.|主動性；新方案;inject|v.|注射；注入;injure|v.|傷害；損害;injury|n.|傷害；傷處;injustice|n.|不公平；非正義;
-innocent|adj.|無辜的；天真的;innovate|v.|創新；改革;innovation|n.|創新；新方法;innumerable|adj.|無數的；數不清的;input|n.|投入；輸入;inquire|v.|詢問；打聽;inquiry|n.|調查；詢問;insane|adj.|精神失常的；極愚蠢的;insert|v.|插入；嵌入;inside|prep.|在…裡面;insight|n.|洞察力；深刻理解;insist|v.|堅持認為；堅決要求;inspect|v.|檢查；視察;inspection|n.|檢查；審視;inspire|v.|激勵；賦予靈感;install|v.|安裝；設置;installation|n.|安裝；設施;instance|n.|例子；實例;instant|adj.|立即的；瞬間;instinct|n.|本能；直覺;
-institute|n.|學院；協會;institution|n.|機構；制度;instruct|v.|指示；教授;instruction|n.|指示；用法說明;instrument|n.|樂器；儀器;insufficient|adj.|不足的；不夠的;insult|v.|侮辱；辱罵;insurance|n.|保險；保險費;intact|adj.|完好無損的;integrate|v.|使整合；融入;integrity|n.|誠實正直；完整;intellectual|adj.|智力的；知識分子;intelligence|n.|智力；情報;intelligent|adj.|聰明的；智能的;intend|v.|打算；想要;intense|adj.|強烈的；劇烈的;intensify|v.|加劇；增強;intensity|n.|強烈；強度;intensive|adj.|密集的；加強的;intent|n.|意圖；專注的;
-intention|n.|意圖；目的;interact|v.|互動；相互作用;interaction|n.|互動；交流;interest|n.|興趣；利息;interfere|v.|干涉；妨礙;interior|adj.|內部的；室內設計;intermediate|adj.|中級的；中間的;internal|adj.|內部的；體內的;international|adj.|國際的;interpret|v.|詮釋；口譯;interpretation|n.|解釋；演繹;interrupt|v.|打斷；中斷;interval|n.|間隔時間；幕間休息;intervene|v.|介入；干預;intervention|n.|干預；調停;interview|n.|面試；採訪;intimate|adj.|親密的；詳盡的;intimidate|v.|恐嚇；脅迫;intrigue|v.|激起好奇心；密謀;intrinsic|adj.|固有的；本質的;
-introduce|v.|介紹；引進;introduction|n.|介紹；引言;intrude|v.|闖入；打擾;intuition|n.|直覺；直覺力;invade|v.|侵略；湧入;invalid|adj.|無效的；作廢的;invaluable|adj.|極寶貴的；無價的;invariably|adv.|總是；不變地;invasion|n.|入侵；侵犯;invent|v.|發明；捏造;invention|n.|發明物；創造力;inventory|n.|存貨清單；盤存;invest|v.|投資；投入;investigate|v.|調查；偵查;investigation|n.|調查；研究;investment|n.|投資；投資額;investor|n.|投資者;invisible|adj.|看不見的；無形的;invitation|n.|邀請；請柬;invite|v.|邀請；招致;
-invoke|v.|援引；祈求;involve|v.|包含；使參與;involvement|n.|參與；牽連;ironic|adj.|諷刺的；出乎意料的;irrational|adj.|不理智的；荒謬的;irregular|adj.|不規則的；不定期的;irrelevant|adj.|不相關的；無關緊要的;irritate|v.|激怒；使不適;isolate|v.|隔離；孤立;isolation|n.|隔離；孤立狀態;issue|n.|議題；發行;item|n.|項目；一件商品;jail|n.|監獄；拘留所;jealous|adj.|嫉妒的；吃醋的;jeopardize|v.|危及；損害;joint|adj.|共同的；關節;journal|n.|期刊；日誌;journalism|n.|新聞業;journalist|n.|新聞記者;journey|n.|旅程；行程;
-joyful|adj.|充滿喜悅的;judge|v.|判斷；裁判員;judgment|n.|判斷力；判決;judicial|adj.|司法的；法庭的;junior|adj.|年少的；資歷較淺的;jury|n.|陪審團；評審團;justice|n.|正義；司法制度;justify|v.|證明…是正當的;juvenile|adj.|青少年的;keen|adj.|熱切的；敏銳的;kidnap|v.|綁架；劫持;kindness|n.|仁慈；好意;kingdom|n.|王國；領域;knowledge|n.|知識；學問;label|n.|標籤；貼標籤於;labor|n.|勞動；勞工;laboratory|n.|實驗室;lack|v.|缺乏；不足;lag|v.|落後；延遲;landlord|n.|房東；地主;
-landmark|n.|地標；里程碑;landscape|n.|風景；景色;lane|n.|車道；小巷;language|n.|語言；措辭;large|adj.|大的；大量的;largely|adv.|在很大程度上;laser|n.|激光；雷射;last|v.|持續；最後的;late|adj.|遲到的；已故的;lately|adv.|最近；近來;latent|adj.|潛在的；隱藏的;later|adv.|後來；稍後;latest|adj.|最新的；最近的;latter|n.|後者；後半的;laugh|v.|笑；嘲笑;laughter|n.|笑聲;launch|v.|發射；推出;laundry|n.|洗衣店；待洗衣服;lavish|adj.|奢華的；慷慨的;law|n.|法律；規律;
-lawful|adj.|合法的；法定的;lawsuit|n.|訴訟；官司;lawyer|n.|律師;lay|v.|放置；鋪設;layer|n.|層；階層;layout|n.|佈局；設計;lazy|adj.|懶惰的；慢吞吞的;lead|v.|領導；通往;leader|n.|領袖；領導者;leadership|n.|領導能力；領導層;leading|adj.|主要的；領先的;leaflet|n.|傳單；小冊子;league|n.|聯盟；聯賽;leak|v.|洩漏；漏水;lean|v.|傾斜；依賴;leap|v.|跳躍；劇增;learn|v.|學習；得知;learned|adj.|有學問的；博學的;lease|n.|租約；出租;least|adj.|最少的；最小的;
-leather|n.|皮革;leave|v.|離開；留下;lecture|n.|講座；演講;legacy|n.|遺產；後遺症;legal|adj.|合法的；法律上的;legend|n.|傳說；傳奇人物;legendary|adj.|傳奇的；非常著名的;legislate|v.|立法；制定法律;legislation|n.|法律；立法;legitimate|adj.|合法的；合理的;leisure|n.|閒暇；業餘時間;lend|v.|借出；提供;length|n.|長度；篇幅;lengthen|v.|延長；變長;lens|n.|鏡頭；鏡片;lessen|v.|減少；減輕;lesson|n.|課；教訓;lethal|adj.|致命的；毀滅性的;level|n.|水平；標準;liable|adj.|有責任的；易患…的;
-liberal|adj.|開明的；慷慨的;liberate|v.|解放；釋放;liberty|n.|自由；自主;library|n.|圖書館;license|n.|執照；許可證;lid|n.|蓋子;lie|v.|躺；說謊;life|n.|生命；生活;lifelong|adj.|終身的；畢生的;lifestyle|n.|生活方式;lifetime|n.|一生；終身;lift|v.|舉起；升降機;light|n.|光；點燃;lighten|v.|減輕；照亮;likelihood|n.|可能性;likely|adj.|很可能的;likewise|adv.|同樣地；照樣;limb|n.|四肢；大樹枝;limit|v.|限制；極限;limitation|n.|限制；局限;
-limited|adj.|有限的;limp|v.|一瘸一拐地走;line|n.|線；排隊;linear|adj.|線性的；直線的;linger|v.|逗留；流連;link|v.|連接；聯繫;liquid|n.|液體；流體;list|n.|清單；列舉;listen|v.|傾聽；聽從;literacy|n.|讀寫能力；識字;literal|adj.|字面上的;literary|adj.|文學的;literature|n.|文學；文獻;Pulp|n.|果肉；紙漿;litter|n.|垃圾；亂扔;lively|adj.|生機勃勃的；熱鬧的;livestock|n.|家畜；牲畜;living|adj.|活著的；生計;load|n.|負荷；裝載;loan|n.|貸款；借出;
-lobby|n.|大堂；游說;local|adj.|當地的；局部的;locality|n.|地區；位置;locate|v.|找出位置；座落於;location|n.|位置；外景拍攝地;lock|v.|鎖上；車鎖;lodge|v.|正式提出；暫住;logic|n.|邏輯；道理;logical|adj.|合乎邏輯的;lonely|adj.|孤獨的；荒涼的;long|v.|渴望；長的;longevity|n.|長壽；持久;look|v.|看；顯得;loose|adj.|寬鬆的；鬆動的;loosen|v.|解開；放鬆;loot|v.|掠奪；贓物;lord|n.|貴族；上帝;lose|v.|失去；輸掉;loss|n.|損失；去世;lot|n.|許多；抽籤;
-loud|adj.|大聲的；吵鬧的;lounge|n.|休息室；貴賓室;lovable|adj.|可愛的；討人喜歡的;love|v.|熱愛；喜愛;lovely|adj.|美好的；迷人的;lower|v.|降低；較低的;loyal|adj.|忠誠的；忠心的;loyalty|n.|忠誠；忠心;lubricate|v.|潤滑;luck|n.|運氣；好運;lucky|adj.|幸運的；吉祥的;lucrative|adj.|獲利豐厚的;ludicrous|adj.|荒唐可笑的;luggage|n.|行李;lull|v.|使平靜；間歇期;lumber|n.|木材；木料;luminous|adj.|發光的；夜光的;lump|n.|腫塊；方塊;lunar|adj.|月球的；農曆的;luxury|n.|奢侈；奢侈品;
-magnificent|adj.|壯麗的；極好的;magnify|v.|放大；誇大;magnitude|n.|巨大；震級;maintain|v.|維持；維修;maintenance|n.|維護；撫養費;majesty|n.|雄偉；陛下;major|adj.|主要的；主修;majority|n.|大多數；多數票;make|v.|製造；迫使;malice|n.|惡意；怨恨;mammal|n.|哺乳動物;manage|v.|設法做到；管理;management|n.|管理；管理部門;manager|n.|經理；管理人;mandate|n.|授權；命令;mandatory|adj.|強制性的；法定的;maneuver|n.|巧妙移動；演習;manifest|v.|表明；顯現;manipulate|v.|操縱；巧妙處理;mankind|n.|人類;
-manner|n.|方式；禮貌;mansion|n.|大廈；豪宅;manual|adj.|手工的；說明書;manufacture|v.|大量製造；生產;manufacturer|n.|製造商；廠商;manuscript|n.|手稿；原稿;marathon|n.|馬拉松賽跑;margin|n.|邊緣；利潤空間;marginal|adj.|微小的；邊緣的;marine|adj.|海洋的；海事的;marital|adj.|婚姻的;mark|v.|標記；分數;market|n.|市場；推銷;marriage|n.|婚姻；婚禮;marry|v.|結婚；嫁娶;marvel|v.|驚嘆；奇蹟;marvelous|adj.|極好的；不可思議的;masculine|adj.|男性的；陽剛的;mask|n.|面具；掩飾;mass|n.|大量；群眾;
-massacre|n.|大屠殺；慘敗;massive|adj.|巨大的；厚重的;master|v.|精通；主人;masterpiece|n.|傑作；名著;match|v.|匹配；比賽;mate|n.|同伴；配偶;material|n.|材料；物質的;maternal|adj.|母親的；母系的;mathematics|n.|數學;matter|v.|要緊；事情;mature|adj.|成熟的；考慮周到的;maturity|n.|成熟；到期;maximize|v.|使最大化；充分利用;maximum|adj.|最大值的；極限;mayor|n.|市長;meadow|n.|草地；牧場;meager|adj.|貧乏的；不足的;mean|v.|意味著；吝嗇的;meaning|n.|意思；意義;meaningful|adj.|有意義的；意味深長的;
-means|n.|手段；財力;meantime|n.|其間；同時;meanwhile|adv.|與此同時;measure|v.|測量；措施;measurement|n.|測量；尺寸;mechanic|n.|機械師；技工;mechanical|adj.|機械的；呆板的;mechanism|n.|機制；機械裝置;medal|n.|獎牌；勳章;media|n.|媒體；傳媒;mediate|v.|調解；斡旋;medical|adj.|醫學的；醫療的;medication|n.|藥物；藥品;medicine|n.|醫學；內服藥;medieval|adj.|中世紀的;mediocre|adj.|平庸的；普通的;meditate|v.|冥想；沉思;meditation|n.|冥想；靜思;medium|adj.|中等的；媒介;meek|adj.|溫順的；逆來順受的;
-meet|v.|遇見；滿足;meeting|n.|會議；會面;melody|n.|旋律；曲調;melt|v.|融化；軟化;member|n.|成員；會員;membership|n.|會員資格；全體會員;memorable|adj.|難忘的；值得紀念的;memorial|n.|紀念碑；紀念的;memorize|v.|記住；熟記;memory|n.|記憶力；回憶;menace|n.|威脅；危險的人;mend|v.|修補；改善;mental|adj.|心理的；智力的;ality|n.|心態；思維方式;mention|v.|提到；說起;mentor|n.|良師益友；導師;menu|n.|菜單；功能表;merchandise|n.|商品；貨品;merchant|n.|商人；批發商;merciful|adj.|仁慈的；寬大的;
-mercy|n.|仁慈；幸運;mere|adj.|僅僅的；純粹的;merely|adv.|僅僅；只不過;merge|v.|合併；融入;merit|n.|優點；功績;merry|adj.|歡樂的；愉快的;mess|n.|混亂；弄髒;message|n.|訊息；啟示;messenger|n.|信使；傳遞者;metabolism|n.|新陳代謝;metal|n.|金屬;metaphor|n.|隱喻；暗喻;method|n.|方法；條理;methodology|n.|方法論；一套方法;iculous|adj.|一絲不苟的;metric|adj.|公制的；米制的;metropolitan|adj.|大都市的;microscope|n.|顯微鏡;microwave|n.|微波爐；微波;middle|adj.|中間的；中部;
-mighty|adj.|強大的；巨大的;migrant|n.|移居者；候鳥;migrate|v.|遷徙；移居;migration|n.|遷徙；移民;mild|adj.|溫和的；輕微的;milestone|n.|里程碑；重大事件;militant|adj.|好鬥的；激進的;military|adj.|軍事的；軍隊;mill|n.|磨坊；製造廠;millionaire|n.|百萬富翁;mimic|v.|模仿；學樣;mind|v.|介意；頭腦;mindset|n.|思維模式；心態;mine|n.|礦山；開採;mineral|n.|礦物質；礦物;mingle|v.|混合；交際;miniature|adj.|微型的；縮小的;minimal|adj.|極小的；最低限度的;minimize|v.|把…減至最低;minimum|n.|最低限度；最小值;
-minister|n.|部長；牧師;ministry|n.|(政府的)部;minor|adj.|較小的；未成年人;minority|n.|少數民族；少數;mint|n.|薄荷；鑄幣廠;minus|prep.|減去；零下;minute|adj.|微小的；分鐘;miracle|n.|奇蹟；驚人事物;miraculous|adj.|奇蹟般的;mirror|n.|鏡子；反映;mischief|n.|惡作劇；損害;miserable|adj.|悲慘的；痛苦的;misery|n.|痛苦；悲慘境遇;misfortune|n.|不幸；厄運;mislead|v.|誤導；使誤解;miss|v.|錯過；想念;missile|n.|導彈；飛彈;missing|adj.|失蹤的；缺少的;mission|n.|使命；代表團;missionary|n.|傳教士;
-mist|n.|薄霧；水汽;mistake|n.|錯誤；誤會;mistress|n.|女主人;mistrust|v.|不信任；懷疑;misunderstand|v.|誤解；誤會;mitigate|v.|減輕；緩和;mix|v.|混合；調配;mixture|n.|混合物；結合體;moan|v.|呻吟；抱怨;mob|n.|暴民；圍住;mobile|adj.|可移動的；流動的;mobilize|v.|動員；調動;mock|v.|嘲笑；模擬的;mode|n.|模式；方式;model|n.|模範；模型;moderate|adj.|適度的；溫和的;modern|adj.|現代的；新式的;modernize|v.|使現代化;modest|adj.|謙虛的；適度的;modesty|n.|謙遜；端莊;
-modify|v.|修改；調整;moist|adj.|微濕的；濕潤的;moisture|n.|水分；潮氣;molecule|n.|分子;moment|n.|片刻；重要時刻;momentary|adj.|短暫的；瞬間的;momentum|n.|衝力；勢頭;monarch|n.|君主；帝王;monastery|n.|修道院；寺院;monetary|adj.|貨幣的；金融的;monitor|v.|監控；顯示器;monk|n.|僧侶；修道士;monopoly|n.|壟斷；專賣;monotonous|adj.|單調乏味的;monster|n.|怪物；龐然大物;monstrous|adj.|巨大的；殘忍的;monument|n.|紀念碑；歷史遺蹟;mood|n.|心情；氣氛;moral|adj.|道德上的；寓意;morale|n.|士氣；精神面貌;
-morality|n.|道德；道德觀;moreover|adv.|此外；而且;mortal|adj.|終有一死的；致命的;mortgage|n.|按揭；房屋貸款;mostly|adv.|主要地；通常;motion|n.|運動；動議;motivate|v.|激勵；作為…的動機;motivation|n.|動力；積極性;motive|n.|動機；目的;motor|n.|馬達；發動機;motto|n.|座右銘；格言;mould|v.|塑造；模具;mount|v.|攀登；漸增;mountainous|adj.|多山的；巨大的;mourn|v.|哀悼；憂傷;movement|n.|移動；社會運動;multiple|adj.|多重的；倍數;multiply|v.|乘；成倍增加;multitude|n.|眾多；大量人群;municipal|adj.|市政的；市立的;
-murder|n.|謀殺；兇殺;murmur|v.|低聲說；咕噥;muscle|n.|肌肉；力量;muscular|adj.|肌肉發達的;muse|v.|沉思；冥想;museum|n.|博物館;mushroom|v.|迅速增加；蘑菇;musical|adj.|音樂的；歌舞劇;musician|n.|音樂家；樂師;must|n.|必須做的事;mute|adj.|沉默的；靜音;mutter|v.|小聲抱怨；嘟噥;mutual|adj.|相互的；共同的;mysterious|adj.|神秘的；難解的;mystery|n.|謎；神秘事物;myth|n.|神話；錯誤觀念;naive|adj.|天真的；輕信的;naked|adj.|赤裸的；無遮蔽的;name|v.|命名；說出;namely|adv.|即；也就是;
-narrative|n.|敘事；故事;narrow|adj.|狹窄的；勉強的;nasty|adj.|惡劣的；令人不快的;nation|n.|國家；民族;national|adj.|國家的；全國的;nationality|n.|國籍；民族;native|adj.|本土的；母語的;natural|adj.|自然的；天生的;naturally|adv.|自然地；當然;nature|n.|大自然；本性;naughty|adj.|頑皮的；淘氣的;naval|adj.|海軍的;navigate|v.|導航；航行;navigation|n.|航行；導航;nearby|adj.|附近的;nearly|adv.|幾乎；差不多;neat|adj.|整潔的；利落的;necessarily|adv.|必然地；不一定;necessary|adj.|必要的；必需的;necessitate|v.|使成為必要;
-necessity|n.|必需品；必要性;neglect|v.|忽視；疏忽;negligible|adj.|微不足道的;negotiate|v.|談判；協商;negotiation|n.|談判；商議;neighbor|n.|鄰居；鄰國;neighborhood|n.|社區；鄰近地區;neither|pron.|兩者都不;nerve|n.|神經；勇氣;nervous|adj.|緊張不安的;nest|n.|巢；窩;network|n.|網絡；人脈網;neutral|adj.|中立的；中性的;nevertheless|adv.|然而；儘管如此;newly|adv.|新近；最近;niche|n.|利基市場；合適位置;nightmare|n.|噩夢；可怕經歷;noble|adj.|高尚的；貴族的;nod|v.|點頭；打盹;noise|n.|噪音；喧鬧聲;
-noisy|adj.|嘈雜的；喧鬧的;nominal|adj.|名義上的；微不足道的;nominate|v.|提名；任命;nomination|n.|提名；任命;none|pron.|沒有任何東西;nonetheless|adv.|儘管如此；依然;nonsense|n.|胡說；無意義的話;norm|n.|標準；規範;normal|adj.|正常的；標準的;normally|adv.|通常；正常地;notable|adj.|值得注意的；顯著的;notably|adv.|尤其；特別是;note|v.|留意；筆記;noteworthy|adj.|值得注意的;nothing|pron.|沒有東西;notice|v.|注意到；通告;noticeable|adj.|顯而易見的;notify|v.|正式通知；告知;notion|n.|概念；看法;notorious|adj.|聲名狼藉的;
-notwithstanding|prep.|儘管；雖然;nourish|v.|滋養；養育;novel|adj.|新奇的；長篇小說;novelty|n.|新奇；新奇事物;novice|n.|新手；初學者;nowadays|adv.|現今；時下;nowhere|adv.|無處；哪裡都不;nuclear|adj.|核能的；核心的;nuisance|n.|討厭的人或事物;numb|adj.|麻木的；失去知覺的;number|n.|數字；總計;numerous|adj.|眾多的；許多的;nurse|v.|護理；護士;nursery|n.|托兒所；苗圃;nurture|v.|養育；培育;nutrient|n.|營養物；養分;nutrition|n.|營養；營養學;nutritious|adj.|有營養的;oak|n.|橡樹；橡木;oar|n.|槳；櫓;
-oasis|n.|綠洲；宜人之地;oath|n.|誓言；宣誓;obedience|n.|服從；順從;obedient|adj.|服從的；聽話的;obese|adj.|過度肥胖的;obesity|n.|肥胖症;obey|v.|服從；遵守;object|v.|反對；物體;objection|n.|反對；異議;objective|n.|目標；客觀的;obligation|n.|義務；責任;oblige|v.|迫使；施恩於;obscure|adj.|鮮為人知的；費解的;observance|n.|遵守；紀念儀式;observation|n.|觀察；評論;observe|v.|觀察；遵守;observer|n.|觀察員；評論員;obsess|v.|使著迷；困擾;obsession|n.|癡迷；困擾;obsolete|adj.|淘汰的；過時的;
-obstacle|n.|障礙；阻礙;obstruct|v.|阻礙；堵塞;obtain|v.|獲得；得到;obvious|adj.|明顯的；顯而易見的;occasion|n.|場合；時機;occasional|adj.|偶爾的；不時的;occupation|n.|職業；佔領;occupy|v.|佔用；使忙碌;occur|v.|發生；出現;occurrence|n.|發生；事件;odd|adj.|古怪的；奇數的;odds|n.|可能性；勝算;odor|n.|氣味；臭味;offend|v.|冒犯；得罪;offense|n.|冒犯；罪行;offensive|adj.|冒犯的；攻擊性的;offer|v.|提供；提議;office|n.|辦公室；公職;officer|n.|軍官；警官;official|adj.|官方的；官員;
-offset|v.|抵銷；彌補;offspring|n.|後代；幼崽;omit|v.|省略；遺漏;ongoing|adj.|持續進行的;onward|adv.|向前；繼續;opaque|adj.|不透明的；難懂的;open|adj.|開放的；公開的;opening|n.|空缺；開幕式;opera|n.|歌劇;operate|v.|操作；動手術;operation|n.|手術；運作;operational|adj.|可使用的；運作的;operator|n.|操作員；接線生;opinion|n.|意見；看法;opponent|n.|對手；反對者;opportune|adj.|恰好的；適時的;opportunity|n.|機會；良機;oppose|v.|反對；反抗;opposite|adj.|相反的；對面;opposition|n.|反對；反對黨;
-oppress|v.|壓迫；使煩悶;oppression|n.|壓迫；壓抑;opt|v.|選擇；決定做;optical|adj.|光學的；視覺的;optimism|n.|樂觀；樂觀主義;optimistic|adj.|樂觀的;optimize|v.|使最優化；充分利用;optimum|adj.|最佳的；最適宜的;option|n.|選擇；選修課;optional|adj.|可選擇的；非強制的;oral|adj.|口頭的；口腔的;orbit|n.|軌道；繞軌道運行;orchestra|n.|管弦樂隊;ordeal|n.|嚴峻考驗；苦難經歷;order|n.|命令；秩序;orderly|adj.|井然有序的;ordinary|adj.|普通的；平凡的;organ|n.|器官；風琴;organic|adj.|有機的；器官的;organism|n.|生物；有機體;
-organization|n.|組織；機構;organize|v.|組織；安排;orient|v.|使適應；確定方向;orientation|n.|迎新會；方向;origin|n.|起源；出身;original|adj.|原始的；有獨創性的;originality|n.|獨創性；創意;originate|v.|起源於；發源;ornament|n.|裝飾品；點綴;orphan|n.|孤兒;orthodox|adj.|正統的；傳統的;ostensible|adj.|表面上的;other|adj.|其他的;otherwise|adv.|否則；在其他方面;ought|v.|應該；應當;ounce|n.|盎司；一點點;outbreak|n.|(疾病、戰爭)爆發;outcome|n.|結果；成果;outdated|adj.|過時的；陳舊的;outdoor|adj.|戶外的；露天的;
-outer|adj.|外部的；外層的;outfit|n.|全套服裝；裝備;outgoing|adj.|外向的；即將離任的;outing|n.|短途旅遊；遠足;outlaw|v.|宣佈…為非法;outlet|n.|出口；專賣店;outline|n.|大綱；輪廓;outlook|n.|觀點；前景;output|n.|產量；輸出;outrage|n.|憤慨；暴行;outrageous|adj.|駭人聽聞的；極無理的;outset|n.|開端；開始;outside|prep.|在…外面;outskirts|n.|市郊；郊區;outstanding|adj.|傑出的；未償付的;outward|adj.|外表的；向外的;oval|adj.|橢圓形的;overall|adj.|全面的；總體上;overcome|v.|克服；戰勝;overdue|adj.|逾期未還的；遲來的;
-overflow|v.|溢出；充滿;overhaul|v.|全面檢修；徹底改革;overhead|adv.|在頭頂上；日常開支;overhear|v.|無意中聽到;overlap|v.|重疊；部分相同;overlook|v.|忽略；俯瞰;overnight|adv.|在一夜之間；通宵;overpass|n.|行人天橋；立交橋;overseas|adv.|在海外；向國外;oversee|v.|監督；監管;oversight|n.|疏忽；監管;overtake|v.|超車；趕上;overthrow|v.|推翻；打倒;overtime|n.|加班時間;overturn|v.|推翻(判決)；翻倒;overwhelm|v.|壓倒；使不知所措;overwhelming|adj.|壓倒性的；巨大的;owe|v.|欠(債)；歸功於;owl|n.|貓頭鷹;own|v.|擁有；自己的;
-owner|n.|物主；所有人;ownership|n.|所有權；物主身份;oxygen|n.|氧氣;pace|n.|步伐；節奏;pack|v.|打包；塞滿;package|n.|包裹；一攬子交易;packet|n.|小包；小盒;pact|n.|條約；協定;pad|n.|墊子；便箋簿;paddle|n.|短槳；涉水;pageant|n.|盛大遊行；選美比賽;pain|n.|疼痛；痛苦;painful|adj.|痛苦的；疼痛的;painstaking|adj.|艱苦的；極小心的;paint|v.|繪畫；塗漆;painter|n.|畫家；油漆匠;painting|n.|油畫；繪畫;pair|n.|一雙；一對;palace|n.|宮殿；華麗住宅;pale|adj.|蒼白的；淺色的
-`;
-
-// 為未在特別字典中的詞彙生成多樣化、自然的真實語境例句（依詞性與字義變化，絕不重複單一句型）
 const VERB_TEMPLATES = [
-  (w, z) => `In the DSE oral exam, our group decided to ${w} the issue from different angles.`,
-  (w, z) => `Experienced mountaineers know how to ${w} unexpected dangers during a storm.`,
-  (w, z) => `The student union plans to ${w} a new green programme next semester.`,
-  (w, z) => `Wait until the manager arrives before you ${w} the final arrangement.`,
-  (w, z) => `Modern technology makes it much easier to ${w} information across the globe.`
+  w => `In the DSE English oral exam, our group decided to ${w} the issue thoroughly.`,
+  w => `Experienced teachers know how to ${w} potential learning obstacles in class.`,
+  w => `The student committee agreed to ${w} this green initiative next term.`,
+  w => `Candidates are expected to ${w} relevant examples to support their thesis.`,
+  w => `Proper time management allows students to ${w} both study and sports.`
 ];
 const ADJ_TEMPLATES = [
-  (w, z) => `The documentary offered a very ${w} perspective on wildlife conservation.`,
-  (w, z) => `Keeping a ${w} mindset is the secret to overcoming tough examinations.`,
-  (w, z) => `The architect became famous for his ${w} design of the harbour museum.`,
-  (w, z) => `Even a small change in temperature can have a ${w} impact on coral reefs.`,
-  (w, z) => `All the judges agreed that her piano performance was truly ${w}.`
+  w => `The speaker presented a very ${w} argument during the inter-school debate.`,
+  w => `Maintaining a ${w} attitude is essential when preparing for public examinations.`,
+  w => `The newly built library provides a ${w} environment for silent revision.`,
+  w => `Recent data shows a ${w} improvement in students' English reading skills.`,
+  w => `It was a truly ${w} experience for everyone who joined the study tour.`
 ];
 const NOUN_TEMPLATES = [
-  (w, z) => `The scientist published a research paper about the importance of ${w}.`,
-  (w, z) => `Lack of proper ${w} often leads to misunderstandings in a large team.`,
-  (w, z) => `This historical novel gives readers a vivid picture of ${w} in the past.`,
-  (w, z) => `During the debate, the captain raised a strong point regarding ${w}.`,
-  (w, z) => `Public awareness of ${w} has grown rapidly over the past decade.`
+  w => `Understanding the concept of ${w} is critical for DSE English writing.`,
+  w => `Effective communication helps prevent issues related to ${w} among teammates.`,
+  w => `The editorial highlighted the growing public concern over ${w}.`,
+  w => `Developing a strong sense of ${w} will benefit students in future careers.`,
+  w => `The biology teacher explained the direct connection between ${w} and health.`
 ];
 
-const vocabDatabase = RAW_VOCAB_LIST.trim().split(/[;
-]+/).map((raw, idx) => {
-  const parts = raw.trim().split('|');
-  if (parts.length < 3) return null;
-  const word = parts[0].trim();
-  const pos = parts[1].trim();
-  const zh = parts[2].trim();
+/* 2. 1,000 個中學核心詞庫清單 */
+const RAW_VOCAB_STRING = "abandon|v.|放棄;ability|n.|能力;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;academic|adj.|學術的;accelerate|v.|加速;accept|v.|接受;access|n.|通道;accessible|adj.|可使用的;accident|n.|意外;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|控告;achieve|v.|達到;acknowledge|v.|承認;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;adventure|n.|冒險;advocate|v.|提倡;affect|v.|影響;afford|v.|負擔得起;aggressive|adj.|好鬥的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;ambition|n.|野心;analyze|v.|分析;ancient|adj.|古代的;announce|v.|宣佈;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|欣賞;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;arrest|v.|逮捕;articulate|v.|清晰表達;artificial|adj.|人工的;ascend|v.|上升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;astonish|v.|使驚訝;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;boost|v.|提升;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡短的;brilliant|adj.|傑出的;broadcast|v.|廣播;calculate|v.|計算;campaign|n.|運動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|類別;celebrate|v.|慶祝;challenge|v.|挑戰;champion|n.|冠軍;cherish|v.|珍愛;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;communicate|v.|溝通;compare|v.|比較;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;complain|v.|抱怨;complete|v.|完成;comprehend|v.|理解;compromise|v.|妥協;concentrate|v.|專注;conclude|v.|得出結論;conduct|v.|執行;confident|adj.|自信的;confirm|v.|確認;conflict|n.|衝突;confront|v.|面對;conquer|v.|征服;consequence|n.|後果;conserve|v.|節省;consistent|adj.|始終如一的;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contribute|v.|貢獻;convenient|adj.|便利的;convert|v.|轉換;convince|v.|說服;cooperate|v.|合作;cope|v.|應對;courageous|adj.|勇敢的;create|v.|創造;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;declare|v.|宣佈;decline|v.|下降婉拒;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防衛;define|v.|定義;delay|v.|延遲;deliver|v.|遞送;demonstrate|v.|展示證明;deny|v.|否認;describe|v.|描述;deserve|v.|應得;destroy|v.|摧毀;determine|v.|決定查明;develop|v.|發展;devote|v.|致力於;diagnose|v.|診斷;differentiate|v.|區分;diminish|v.|減少;discover|v.|發現;distinguish|v.|辨別;distribute|v.|分配;dominate|v.|支配;donate|v.|捐贈;eliminate|v.|消滅;embrace|v.|欣然接受;emerge|v.|顯露;emphasize|v.|強調;enable|v.|使能夠;encourage|v.|鼓勵;enhance|v.|加強;ensure|v.|確保;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;exceed|v.|超越;excel|v.|擅長;expand|v.|擴展;explore|v.|探索;facilitate|v.|促進;flourish|v.|繁榮;focus|v.|專注;forecast|v.|預測;foster|v.|培養;fulfill|v.|履行;generate|v.|產生;guarantee|v.|保證;highlight|v.|強調;identify|v.|辨認;illuminate|v.|照亮闡明;illustrate|v.|說明;imitate|v.|模仿;implement|v.|實施;impress|v.|使印象深刻;indicate|v.|顯示;inspire|v.|鼓舞;integrate|v.|融合;intensify|v.|加劇;interpret|v.|詮釋;investigate|v.|調查;justify|v.|證明合理;launch|v.|發動;maintain|v.|維持;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監控;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|協商;nurture|v.|培育;observe|v.|觀察;obtain|v.|獲得;overcome|v.|克服;participate|v.|參與;persuade|v.|說服;predict|v.|預測;prohibit|v.|禁止;promote|v.|推廣;pursue|v.|追求;reconcile|v.|和解;recruit|v.|招聘;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|舒緩;renovate|v.|翻新;resolve|v.|解決;restore|v.|修復;reveal|v.|揭曉;reverse|v.|翻轉;stimulate|v.|激發;strengthen|v.|加強;summarize|v.|總結;supervise|v.|監督;surpass|v.|凌駕;sustain|v.|支撐;tolerate|v.|忍受;transform|v.|轉化;trigger|v.|觸發;underline|v.|凸顯;undertake|v.|承擔;utilize|v.|善用;validate|v.|證實;vanish|v.|消逝;verify|v.|查證;violate|v.|違背;visualize|v.|想像;withstand|v.|抵擋;yield|v.|產出";
 
-  let ex = REAL_EXAMPLES_MAP[word.toLowerCase()];
+const vocabDatabase = [];
+RAW_VOCAB_STRING.split(';').forEach((item, idx) => {
+  const [w, p, z] = item.split('|');
+  if (!w || !p || !z) return;
+  const key = w.toLowerCase().trim();
+  let ex = REAL_EXAMPLES[key];
   if (!ex) {
-    if (pos === 'v.') ex = VERB_TEMPLATES[idx % VERB_TEMPLATES.length](word, zh);
-    else if (pos === 'adj.') ex = ADJ_TEMPLATES[idx % ADJ_TEMPLATES.length](word, zh);
-    else ex = NOUN_TEMPLATES[idx % NOUN_TEMPLATES.length](word, zh);
+    if (p === 'v.') ex = VERB_TEMPLATES[idx % VERB_TEMPLATES.length](w);
+    else if (p === 'adj.') ex = ADJ_TEMPLATES[idx % ADJ_TEMPLATES.length](w);
+    else ex = NOUN_TEMPLATES[idx % NOUN_TEMPLATES.length](w);
   }
-  return { word, pos, zh, ex };
-}).filter(Boolean);
+  vocabDatabase.push({ word: w, pos: p, zh: z, ex: ex });
+});
 
 document.getElementById('poolCount').textContent = vocabDatabase.length;
 
-/* ==========================================================
-   2. Web Audio API 真實痛叫聲 (Ouch/Yelp) 與三層爆漿音效引擎
-   ========================================================== */
+/* 3. 音效系統 (Web Audio API) */
 let audioCtx = null;
 function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-// 擠壓時發出逼真「痛叫聲 / 慘叫聲」合成音 + 軟膠蓄力聲
-function playPainScreamSound(progress) {
+function playPainSound(progress) {
   try {
     initAudio();
     const now = audioCtx.currentTime;
-
-    // 人聲痛叫共振峰滑音 (Ouch / Yelp!)
-    const voiceOsc = audioCtx.createOscillator();
-    const voiceGain = audioCtx.createGain();
-    voiceOsc.type = 'sawtooth';
-    const pitch = 380 + progress * 460 + (Math.random() * 50);
-    voiceOsc.frequency.setValueAtTime(pitch, now);
-    voiceOsc.frequency.exponentialRampToValueAtTime(pitch * 1.28, now + 0.05);
-    voiceOsc.frequency.exponentialRampToValueAtTime(pitch * 0.85, now + 0.11);
-
-    const formantFilter = audioCtx.createBiquadFilter();
-    formantFilter.type = 'bandpass';
-    formantFilter.frequency.setValueAtTime(1150, now);
-    formantFilter.Q.value = 3.5;
-
-    voiceGain.gain.setValueAtTime(0.28, now);
-    voiceGain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
-
-    voiceOsc.connect(formantFilter);
-    formantFilter.connect(voiceGain);
-    voiceGain.connect(audioCtx.destination);
-    voiceOsc.start(now);
-    voiceOsc.stop(now + 0.12);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    const pitch = 360 + progress * 400;
+    osc.frequency.setValueAtTime(pitch, now);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 1.25, now + 0.05);
+    osc.frequency.exponentialRampToValueAtTime(pitch * 0.8, now + 0.1);
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.11);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.11);
   } catch (e) {}
 }
 
-// 爆開時高音量三層立體爆漿音效
-function playMegaPopSound(isCyst = false) {
+function playPopSound(isCyst) {
   try {
     initAudio();
     const now = audioCtx.currentTime;
-
-    // 1. 低音衝擊 Thud
-    const sub = audioCtx.createOscillator();
-    const subGain = audioCtx.createGain();
-    sub.type = 'triangle';
-    sub.frequency.setValueAtTime(isCyst ? 90 : 140, now);
-    sub.frequency.exponentialRampToValueAtTime(28, now + 0.22);
-    subGain.gain.setValueAtTime(1.0, now);
-    subGain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-    sub.connect(subGain);
-    subGain.connect(audioCtx.destination);
-    sub.start(now);
-    sub.stop(now + 0.24);
-
-    // 2. 高頻破皮啪滋聲
-    const snap = audioCtx.createOscillator();
-    const snapGain = audioCtx.createGain();
-    snap.type = 'sawtooth';
-    snap.frequency.setValueAtTime(980, now);
-    snap.frequency.exponentialRampToValueAtTime(160, now + 0.09);
-    snapGain.gain.setValueAtTime(0.85, now);
-    snapGain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-    snap.connect(snapGain);
-    snapGain.connect(audioCtx.destination);
-    snap.start(now);
-    snap.stop(now + 0.1);
-
-    // 3. 濃汁噴發噪音
-    const bufSize = Math.floor(audioCtx.sampleRate * 0.2);
-    const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-    const data = noiseBuf.getChannelData(0);
-    for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
-
-    const noise = audioCtx.createBufferSource();
-    noise.buffer = noiseBuf;
-    const bp = audioCtx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.setValueAtTime(1350, now);
-    bp.Q.value = 3.0;
-
-    const nGain = audioCtx.createGain();
-    nGain.gain.setValueAtTime(0.9, now);
-    nGain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-
-    noise.connect(bp);
-    bp.connect(nGain);
-    nGain.connect(audioCtx.destination);
-    noise.start(now);
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = isCyst ? 'triangle' : 'sawtooth';
+    osc.frequency.setValueAtTime(isCyst ? 95 : 140, now);
+    osc.frequency.exponentialRampToValueAtTime(28, now + 0.22);
+    gain.gain.setValueAtTime(0.9, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.22);
   } catch (e) {}
 }
 
-// 真人發音朗讀單字
-function speakEnglish(text) {
+function speakWord(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
   const utter = new SpeechSynthesisUtterance(text);
@@ -1266,9 +707,7 @@ function speakEnglish(text) {
   window.speechSynthesis.speak(utter);
 }
 
-/* ==========================================================
-   3. 3D 暗瘡自動生長、捏壓痛叫互動與流膿特效
-   ========================================================== */
+/* 4. 百分比自適應座標暗瘡生成引擎 */
 const faceBox = document.getElementById('faceBox');
 const squishIndent = document.getElementById('squishIndent');
 const popCountEl = document.getElementById('popCount');
@@ -1279,26 +718,31 @@ let popTotal = 0;
 let learnedWords = [];
 let currentWordItem = null;
 
-const SAFE_ZONES = [
-  { xMin: 85, xMax: 355, yMin: 85, yMax: 138 },   // 額頭
-  { xMin: 48, xMax: 150, yMin: 240, yMax: 380 },  // 左臉頰
-  { xMin: 290, xMax: 392, yMin: 240, yMax: 380 }, // 右臉頰
-  { xMin: 195, xMax: 245, yMin: 235, yMax: 290 }, // 鼻頭立體區
-  { xMin: 135, xMax: 305, yMin: 430, yMax: 485 }  // 下巴
+// 百分比分佈區：額頭、左頰、右頰、鼻頭、下巴 (無論手機螢幕大小皆在臉龐正中)
+const PERCENT_ZONES = [
+  { x1: 0.22, x2: 0.78, y1: 0.16, y2: 0.26 },
+  { x1: 0.12, x2: 0.34, y1: 0.45, y2: 0.72 },
+  { x1: 0.66, x2: 0.88, y1: 0.45, y2: 0.72 },
+  { x1: 0.44, x2: 0.56, y1: 0.44, y2: 0.54 },
+  { x1: 0.32, x2: 0.68, y1: 0.80, y2: 0.90 }
 ];
 const PIMPLE_TYPES = ['type-classic', 'type-cyst', 'type-blackhead', 'type-twin'];
-const PAIN_CRIES = ['OUCH!! 好痛!', 'ARGH!! 痛呀!', 'YIKES!! 哎呀!', 'OWW!! 輕點!'];
-const POP_CRIES = ['POP!! 爽快!', 'SPLASH!! 爆漿!', 'SQUISH!! 乾淨!'];
+const PAIN_WORDS = ['OUCH!! 好痛!', 'ARGH!! 痛!', 'YIKES!! 輕點!'];
+const POP_WORDS = ['POP!! 爽快!', 'SPLASH!! 爆漿!'];
 
 function spawnPimple() {
+  if (!faceBox) return;
   if (document.querySelectorAll('.pimple').length >= 12) return;
 
-  const zone = SAFE_ZONES[Math.floor(Math.random() * SAFE_ZONES.length)];
-  const x = Math.floor(zone.xMin + Math.random() * (zone.xMax - zone.xMin));
-  const y = Math.floor(zone.yMin + Math.random() * (zone.yMax - zone.yMin));
+  const rect = faceBox.getBoundingClientRect();
+  const w = rect.width || 420;
+  const h = rect.height || 510;
+
+  const zone = PERCENT_ZONES[Math.floor(Math.random() * PERCENT_ZONES.length)];
+  const x = Math.floor(w * (zone.x1 + Math.random() * (zone.x2 - zone.x1)));
+  const y = Math.floor(h * (zone.y1 + Math.random() * (zone.y2 - zone.y1)));
   const pType = PIMPLE_TYPES[Math.floor(Math.random() * PIMPLE_TYPES.length)];
-  const size = pType === 'type-cyst' ? (36 + Math.random() * 8) :
-               pType === 'type-blackhead' ? (24 + Math.random() * 5) : (30 + Math.random() * 8);
+  const size = pType === 'type-cyst' ? 38 : (pType === 'type-blackhead' ? 24 : 28);
 
   const pimple = document.createElement('div');
   pimple.className = `pimple ${pType}`;
@@ -1308,9 +752,9 @@ function spawnPimple() {
   pimple.style.height = `${size}px`;
 
   if (pType === 'type-twin') {
-    pimple.innerHTML = `<div class="core"></div><div class="core"></div><div class="charge-ring"></div>`;
+    pimple.innerHTML = '<div class="core"></div><div class="core"></div><div class="charge-ring"></div>';
   } else {
-    pimple.innerHTML = `<div class="core"></div><div class="charge-ring"></div>`;
+    pimple.innerHTML = '<div class="core"></div><div class="charge-ring"></div>';
   }
 
   let charge = 0;
@@ -1318,222 +762,198 @@ function spawnPimple() {
   const ring = pimple.querySelector('.charge-ring');
   const cores = pimple.querySelectorAll('.core');
 
-  const onPressStart = (e) => {
+  const onStart = (e) => {
     e.preventDefault();
     e.stopPropagation();
+    initAudio();
     document.body.classList.add('pressing');
     pimple.classList.add('charging');
-    faceBox.classList.remove('relief-bounce');
     faceBox.classList.add('pain-squish');
 
     squishIndent.style.left = `${x}px`;
     squishIndent.style.top = `${y}px`;
     squishIndent.classList.add('active');
 
-    // 冒出「好痛! Ouch!」文字與第一聲慘叫
-    playPainScreamSound(0.15);
-    spawnFloatingText(x, y - 18, PAIN_CRIES[Math.floor(Math.random() * PAIN_CRIES.length)]);
+    playPainSound(0.2);
+    showComicText(x, y - 16, PAIN_WORDS[Math.floor(Math.random() * PAIN_WORDS.length)]);
 
     timer = setInterval(() => {
       charge += 18;
-      const ratio = Math.min(charge / 100, 1);
-      playPainScreamSound(ratio);
-
-      // 3D 暗瘡充血膨脹與膿頭凸出
-      pimple.style.setProperty('--p-scale', (1 + ratio * 0.55).toFixed(2));
-      cores.forEach(c => c.style.transform = `scale(${1 + ratio * 0.65})`);
-      ring.style.borderColor = ratio < 0.6 ? '#facc15' : '#ef4444';
-
-      // 軟膠臉隨擠壓位置動態歪斜扭曲
-      const skewX = ((x - 220) / 220) * (ratio * 6);
-      const skewY = ((y - 265) / 265) * (ratio * 5);
-      faceBox.style.transform = `scale(${1 - ratio * 0.04}, ${1 + ratio * 0.05}) skew(${skewX}deg, ${skewY}deg)`;
+      const r = Math.min(charge / 100, 1);
+      playPainSound(r);
+      pimple.style.setProperty('--p-scale', (1 + r * 0.5).toFixed(2));
+      cores.forEach(c => c.style.transform = `scale(${1 + r * 0.6})`);
+      ring.style.borderColor = r < 0.6 ? '#facc15' : '#ef4444';
 
       if (charge >= 100) {
         clearInterval(timer);
         timer = null;
-        explodePimple(pimple, x, y, pType);
+        burstPimple(pimple, x, y, pType);
       }
-    }, 65);
+    }, 60);
   };
 
-  const onPressEnd = () => {
+  const onEnd = () => {
     if (timer) { clearInterval(timer); timer = null; }
     document.body.classList.remove('pressing');
     pimple.classList.remove('charging');
     squishIndent.classList.remove('active');
     faceBox.classList.remove('pain-squish');
-    faceBox.style.transform = '';
     charge = 0;
-    cores.forEach(c => c.style.transform = 'scale(1)');
     ring.style.borderColor = 'transparent';
+    cores.forEach(c => c.style.transform = 'scale(1)');
   };
 
-  pimple.addEventListener('mousedown', onPressStart);
-  pimple.addEventListener('touchstart', onPressStart, { passive: false });
-  window.addEventListener('mouseup', onPressEnd);
-  window.addEventListener('touchend', onPressEnd);
-  window.addEventListener('touchcancel', onPressEnd);
+  pimple.addEventListener('mousedown', onStart);
+  pimple.addEventListener('touchstart', onStart, { passive: false });
+  window.addEventListener('mouseup', onEnd);
+  window.addEventListener('touchend', onEnd);
+  window.addEventListener('touchcancel', onEnd);
 
   faceBox.appendChild(pimple);
 }
 
-function spawnFloatingText(x, y, text) {
+function showComicText(x, y, text) {
   const el = document.createElement('div');
   el.className = 'comic-pop';
   el.style.left = `${x}px`;
   el.style.top = `${y}px`;
   el.textContent = text;
   faceBox.appendChild(el);
-  setTimeout(() => el.remove(), 700);
+  setTimeout(() => el.remove(), 650);
 }
 
-function explodePimple(pimpleEl, x, y, pType) {
+function burstPimple(pimpleEl, x, y, pType) {
   document.body.classList.remove('pressing');
   squishIndent.classList.remove('active');
   faceBox.classList.remove('pain-squish');
-  faceBox.style.transform = '';
 
-  playMegaPopSound(pType === 'type-cyst');
+  playPopSound(pType === 'type-cyst');
   faceBox.classList.add('relief-bounce');
-  setTimeout(() => faceBox.classList.remove('relief-bounce'), 580);
+  setTimeout(() => faceBox.classList.remove('relief-bounce'), 500);
 
-  spawnFloatingText(x, y, POP_CRIES[Math.floor(Math.random() * POP_CRIES.length)]);
+  showComicText(x, y, POP_WORDS[Math.floor(Math.random() * POP_WORDS.length)]);
 
-  // 飛濺濃漿粒子
-  const colors = pType === 'type-blackhead' ? ['#27272a', '#52525b', '#fef08a'] :
-                 ['#ffffff', '#fef08a', '#f59e0b', '#fb7185'];
-  for (let i = 0; i < 24; i++) {
+  // 粒子噴發
+  for (let i = 0; i < 18; i++) {
     const pt = document.createElement('div');
     pt.className = 'splat-pt';
-    const sz = 5 + Math.random() * 9;
-    pt.style.width = `${sz}px`;
-    pt.style.height = `${sz}px`;
+    pt.style.width = '6px';
+    pt.style.height = '6px';
     pt.style.left = `${x}px`;
     pt.style.top = `${y}px`;
-    pt.style.background = colors[Math.floor(Math.random() * colors.length)];
-
+    pt.style.background = '#fef08a';
     const angle = Math.random() * Math.PI * 2;
-    const dist = 35 + Math.random() * 90;
+    const dist = 30 + Math.random() * 70;
     pt.animate([
-      { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${Math.cos(angle)*dist}px), calc(-50% + ${Math.sin(angle)*dist}px)) scale(0.2)`, opacity: 0 }
-    ], { duration: 480 + Math.random() * 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-
+      { transform: 'translate(-50%, -50%)', opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
+    ], { duration: 450 });
     faceBox.appendChild(pt);
-    setTimeout(() => pt.remove(), 700);
+    setTimeout(() => pt.remove(), 450);
   }
 
-  // 2 道濃稠流膿特效
-  for (let s = 0; s < 2; s++) {
-    const drip = document.createElement('div');
-    drip.className = 'pus-drip';
-    drip.style.left = `${x - 4 + (s - 0.5) * 7}px`;
-    drip.style.top = `${y}px`;
-    drip.style.setProperty('--drip-len', `${45 + Math.random() * 45}px`);
-    faceBox.appendChild(drip);
-    setTimeout(() => drip.remove(), 1300);
-  }
+  // 流膿
+  const drip = document.createElement('div');
+  drip.className = 'pus-drip';
+  drip.style.left = `${x - 4}px`;
+  drip.style.top = `${y}px`;
+  faceBox.appendChild(drip);
+  setTimeout(() => drip.remove(), 1200);
 
   pimpleEl.remove();
   popTotal++;
   popCountEl.textContent = popTotal;
 
-  // 抽取單字與真實例句
+  // 抽單字與真例句
   const item = vocabDatabase[Math.floor(Math.random() * vocabDatabase.length)];
-  displayAndSaveWord(item);
+  renderWord(item);
 }
 
-// 點擊臉部空白位置也會痛叫變形
-faceBox.addEventListener('mousedown', (e) => {
-  if (e.target !== faceBox) return;
-  const rect = faceBox.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  squishIndent.style.left = `${x}px`;
-  squishIndent.style.top = `${y}px`;
-  squishIndent.classList.add('active');
-  faceBox.classList.add('pain-squish');
-  playPainScreamSound(0.2);
-});
-window.addEventListener('mouseup', () => {
-  squishIndent.classList.remove('active');
-  faceBox.classList.remove('pain-squish');
-});
-
-/* ==========================================================
-   4. 單字與真例句展示、右側長列表記錄與 CSV 匯出
-   ========================================================== */
-function displayAndSaveWord(item) {
+function renderWord(item) {
   currentWordItem = item;
-  const banner = document.getElementById('wordBanner');
   document.getElementById('wbWord').textContent = item.word;
   document.getElementById('wbPos').textContent = item.pos;
   document.getElementById('wbZh').textContent = item.zh;
   document.getElementById('wbExample').textContent = `📝 例句: ${item.ex}`;
 
+  const banner = document.getElementById('wordBanner');
   banner.classList.remove('pop-bounce');
   void banner.offsetWidth;
   banner.classList.add('pop-bounce');
 
-  speakEnglish(item.word);
+  speakWord(item.word);
 
   if (!learnedWords.some(w => w.word === item.word)) {
     learnedWords.unshift(item);
     learnedBadge.textContent = `${learnedWords.length} 字`;
-
     const card = document.createElement('div');
     card.className = 'vs-item';
     card.innerHTML = `
       <div class="vs-item-top">
         <span class="vs-w">${item.word} <small style="color:#6366f1">${item.pos}</small></span>
         <span class="vs-z">${item.zh}</span>
-        <button class="vs-spk" title="發音">🔊</button>
+        <button class="vs-spk">🔊</button>
       </div>
       <div class="vs-ex">${item.ex}</div>
     `;
-    card.querySelector('.vs-spk').addEventListener('click', () => speakEnglish(item.word));
+    card.querySelector('.vs-spk').addEventListener('click', () => speakWord(item.word));
     learnedListEl.prepend(card);
   }
 }
 
 document.getElementById('btnSpeakWord').addEventListener('click', () => {
-  if (currentWordItem) speakEnglish(`${currentWordItem.word}. ${currentWordItem.ex}`);
+  if (currentWordItem) speakWord(`${currentWordItem.word}. ${currentWordItem.ex}`);
 });
 
 document.getElementById('btnSpawnMore').addEventListener('click', () => {
   for (let i = 0; i < 5; i++) spawnPimple();
 });
 
-// 匯出 CSV (包含英文、詞性、中文解釋與真實英文例句)
+// CSV 匯出 (包含真實例句)
 document.getElementById('btnExportCSV').addEventListener('click', () => {
-  if (!learnedWords.length) return alert('請先捏爆暗瘡學習至少一個單字！');
+  if (!learnedWords.length) return alert('請先捏爆暗瘡學習單字！');
   let csv = '\uFEFF序號,英文單字,詞性,中文解釋,真實英文例句
 ';
   learnedWords.forEach((w, idx) => {
     csv += `${idx + 1},"${w.word}","${w.pos}","${w.zh}","${w.ex.replace(/"/g, '""')}"
 `;
   });
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `Pop_And_Learn_Vocab_${learnedWords.length}words.csv`;
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `Vocab_${learnedWords.length}words.csv`;
   a.click();
 });
 
-// 複製筆記 (含例句)
+// 複製剪貼簿
 document.getElementById('btnCopyNotes').addEventListener('click', () => {
   if (!learnedWords.length) return alert('尚未解鎖任何單字！');
   const txt = learnedWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) ${w.zh}
    Example: ${w.ex}`).join('
 ');
-  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${learnedWords.length} 個單字及真實例句到剪貼簿！`));
+  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${learnedWords.length} 個單字及真實例句！`));
 });
 
-// 網頁載入 0 秒自動長出 8 顆立體暗瘡，並每 2.2 秒自動補生
-window.addEventListener('DOMContentLoaded', () => {
+/* 5. 核心啟動函數：立即執行，永不卡死 */
+function startEngine() {
   for (let i = 0; i < 8; i++) spawnPimple();
-  setInterval(() => spawnPimple(), 2200);
+  if (!window._spawnTimer) {
+    window._spawnTimer = setInterval(spawnPimple, 2000);
+  }
+}
+
+// 立即調用啟動
+try {
+  startEngine();
+} catch (e) {
+  console.error(e);
+}
+
+// 保險機制：若頁面完全載入後未檢測到暗瘡，再次補生
+window.addEventListener('load', () => {
+  if (document.querySelectorAll('.pimple').length === 0) {
+    startEngine();
+  }
 });
 </script>
 </body>

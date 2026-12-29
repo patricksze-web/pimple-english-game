@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (1000詞彙版)</title>
+<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (超大臉·立體痛叫版)</title>
 <style>
   :root {
-    --skin-base: #ffdfc4;
-    --skin-shadow: #f0be95;
-    --skin-blush: #ff9a8b;
+    --skin-base: #ffd4b2;
+    --skin-shadow: #e59d6e;
+    --skin-blush: #ff6b81;
   }
   * { 
     box-sizing: border-box; 
@@ -19,134 +19,230 @@
   body {
     margin: 0; padding: 0;
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
-    background: radial-gradient(circle at center, #2b3240 0%, #151922 100%);
-    color: #fff;
+    /* 明亮開心活潑的糖果暖心漸變底色 */
+    background: radial-gradient(circle at 50% 20%, #fff0f3 0%, #ffd6e0 45%, #ffc2d1 100%);
+    color: #2c3e50;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
     align-items: center;
     overflow-x: hidden;
     touch-action: manipulation;
-    /* 自訂電腦雙指捏擠游標 */
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 3px rgba(0,0,0,0.5))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,60,60,0.8)'/></g></svg>") 32 32, pointer;
+    /* 電腦雙指捏擠游標 */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(0,0,0,0.3))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,60,60,0.8)'/></g></svg>") 32 32, pointer;
   }
   body.pressing, body:active {
-    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(255,0,0,0.6))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,255,0,0.9)'/></g></svg>") 32 32, pointer;
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 5px rgba(255,0,0,0.5))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,235,59,0.95)'/></g></svg>") 32 32, pointer;
   }
 
-  /* 頂部導覽列 */
+  /* 頂部輕巧資訊列 */
   .top-bar {
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 10px 16px;
-    background: rgba(255,255,255,0.08);
-    backdrop-filter: blur(8px);
-    border-radius: 0 0 16px 16px;
+    padding: 8px 16px;
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 20px 20px;
+    box-shadow: 0 4px 15px rgba(255, 105, 135, 0.15);
     font-size: 14px;
-    font-weight: bold;
+    font-weight: 800;
     z-index: 20;
   }
-  .hud-stat { color: #ffeb3b; }
+  .hud-stat { color: #d81b60; }
   .btn-add {
-    background: #ff1744; color: #fff; border: none;
-    padding: 6px 12px; border-radius: 12px; font-weight: bold; font-size: 12px;
+    background: linear-gradient(135deg, #ff4081, #ff1744);
+    color: #fff; border: none;
+    padding: 6px 14px; border-radius: 16px; font-weight: bold; font-size: 12px;
     cursor: pointer;
-    box-shadow: 0 3px 8px rgba(255,23,68,0.4);
+    box-shadow: 0 3px 10px rgba(255, 23, 68, 0.35);
+    transition: transform 0.12s;
   }
+  .btn-add:hover { transform: scale(1.05); }
 
   /* 單字卡片橫幅 */
   .word-card {
-    width: 92%;
-    max-width: 440px;
+    width: 94%;
+    max-width: 480px;
     background: #ffffff;
     color: #1e293b;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 10px 16px;
-    margin: 8px auto;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-    border-left: 6px solid #ff4081;
+    margin: 8px auto 4px;
+    box-shadow: 0 8px 22px rgba(233, 30, 99, 0.15);
+    border-left: 7px solid #ff4081;
     display: flex;
     align-items: center;
     justify-content: space-between;
     z-index: 10;
   }
   .wc-left { display: flex; flex-direction: column; }
-  .wc-title { font-size: 22px; font-weight: 900; color: #d81b60; display: flex; align-items: baseline; gap: 6px; }
-  .wc-pos { font-size: 12px; background: #5c6bc0; color: #fff; padding: 2px 6px; border-radius: 6px; }
-  .wc-zh { font-size: 15px; font-weight: 700; color: #334155; margin-top: 2px; }
-  .wc-ex { font-size: 12px; color: #64748b; font-style: italic; margin-top: 3px; }
+  .wc-title { font-size: 22px; font-weight: 900; color: #d81b60; display: flex; align-items: baseline; gap: 8px; }
+  .wc-pos { font-size: 12px; background: #3f51b5; color: #fff; padding: 2px 7px; border-radius: 8px; }
+  .wc-zh { font-size: 15px; font-weight: 700; color: #1e293b; margin-top: 2px; }
+  .wc-ex { font-size: 12px; color: #64748b; font-style: italic; margin-top: 2px; }
   .btn-speak {
-    background: #e8eaf6; border: none; border-radius: 50%;
-    width: 38px; height: 38px; font-size: 18px; cursor: pointer;
+    background: #fce4ec; border: none; border-radius: 50%;
+    width: 42px; height: 42px; font-size: 20px; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(216, 27, 96, 0.2);
+    transition: transform 0.1s;
   }
+  .btn-speak:hover { transform: scale(1.1); }
 
-  /* 捏捏樂大臉結構 (手機 / 電腦完美置中自適應) */
+  /* 超大臉部畫布 (極限尺寸 420px × 520px) */
   .face-area {
     position: relative;
-    width: 350px;
-    height: 450px;
-    margin: 6px auto;
+    width: 100%;
+    max-width: 440px;
+    height: 520px;
+    margin: 2px auto;
     display: flex;
     align-items: center;
     justify-content: center;
   }
   .face {
     position: relative;
-    width: 340px;
-    height: 440px;
-    background: radial-gradient(ellipse at 50% 38%, #ffe7d1 0%, var(--skin-base) 60%, var(--skin-shadow) 100%);
+    width: 410px;
+    max-width: 94vw;
+    height: 510px;
+    background: radial-gradient(ellipse at 50% 36%, #fff2e2 0%, var(--skin-base) 55%, var(--skin-shadow) 100%);
     border-radius: 48% 48% 44% 44% / 52% 52% 46% 46%;
-    border: 4px solid #e0a97c;
-    box-shadow: inset 0 -15px 25px rgba(175, 100, 55, 0.4), 0 15px 35px rgba(0,0,0,0.5);
+    border: 5px solid #d48c58;
+    box-shadow: 
+      inset 0 -22px 35px rgba(160, 85, 40, 0.35),
+      inset 0 15px 25px rgba(255, 255, 255, 0.6),
+      0 20px 45px rgba(216, 27, 96, 0.22);
     overflow: hidden;
     touch-action: none;
-    transition: transform 0.1s, border-radius 0.15s;
-  }
-  .face.squish {
-    border-radius: 52% 44% 48% 40% / 47% 55% 42% 49%;
+    transition: transform 0.08s ease, border-radius 0.12s ease;
   }
 
-  /* 五官造型 */
+  /* 痛苦表情變形 */
+  .face.pain {
+    border-radius: 53% 43% 49% 39% / 46% 56% 41% 51%;
+    filter: saturate(1.3) contrast(1.05);
+  }
+
+  /* 五官裝飾造型 */
+  .ear {
+    position: absolute; top: 200px; width: 38px; height: 85px;
+    background: linear-gradient(to bottom, #ffd4b2, #e59d6e);
+    border: 3px solid #c27c49; z-index: -1;
+  }
+  .ear.l { left: -16px; border-radius: 25px 0 0 35px; }
+  .ear.r { right: -16px; border-radius: 0 25px 35px 0; }
+
+  .hair {
+    position: absolute; top: -20px; left: -10px; right: -10px; height: 95px;
+    background: #3a2b25;
+    border-radius: 50% 50% 20% 20%;
+    z-index: 3; pointer-events: none;
+  }
+
+  /* 眉毛：受壓時劇烈皺眉 (> < 痛苦夾角) */
+  .brow {
+    position: absolute; top: 150px; width: 75px; height: 14px;
+    background: #423028; border-radius: 10px; z-index: 2; pointer-events: none;
+    transition: all 0.1s ease;
+  }
+  .brow.l { left: 75px; transform: rotate(-3deg); }
+  .brow.r { right: 75px; transform: rotate(3deg); }
+  .face.pain .brow.l { top: 158px; transform: rotate(20deg) scaleX(0.9); }
+  .face.pain .brow.r { top: 158px; transform: rotate(-20deg) scaleX(0.9); }
+
+  /* 眼睛：受壓時瞇成痛苦線條 */
   .eye {
-    position: absolute; top: 145px; width: 44px; height: 32px;
-    background: #fff; border-radius: 50%; border: 3px solid #4a3525;
+    position: absolute; top: 180px; width: 55px; height: 38px;
+    background: #fff; border-radius: 50%; border: 3.5px solid #4a3525;
     display: flex; align-items: center; justify-content: center;
-    pointer-events: none;
+    pointer-events: none; z-index: 2;
+    transition: all 0.08s ease;
   }
-  .eye.l { left: 70px; }
-  .eye.r { right: 70px; }
-  .pupil { width: 18px; height: 18px; background: #231815; border-radius: 50%; }
+  .eye.l { left: 80px; }
+  .eye.r { right: 80px; }
+  .pupil { width: 20px; height: 20px; background: #1a120b; border-radius: 50%; position: relative; }
+  .pupil::after { content: ''; position: absolute; top: 3px; left: 4px; width: 6px; height: 6px; background: #fff; border-radius: 50%; }
+  
+  .face.pain .eye {
+    height: 8px; top: 195px; background: #4a3525; border-radius: 8px;
+  }
+  .face.pain .pupil { opacity: 0; }
+
+  /* 鼻子 */
   .nose {
-    position: absolute; top: 185px; left: 50%; transform: translateX(-50%);
-    width: 42px; height: 50px; background: #ebae81; border-radius: 40% 40% 50% 50%;
-    pointer-events: none;
+    position: absolute; top: 230px; left: 50%; transform: translateX(-50%);
+    width: 52px; height: 62px;
+    background: radial-gradient(circle at 45% 45%, #ffebd7, #e29c6c);
+    border-radius: 40% 40% 52% 52%;
+    box-shadow: inset -3px -4px 8px rgba(160, 90, 45, 0.35);
+    pointer-events: none; z-index: 2;
   }
+
+  /* 嘴巴：平時微笑，捏時咬牙痛苦顫抖 */
   .mouth {
-    position: absolute; bottom: 75px; left: 50%; transform: translateX(-50%);
-    width: 60px; height: 24px; background: #9e2a2b; border-radius: 8px 8px 30px 30px;
-    pointer-events: none;
+    position: absolute; bottom: 85px; left: 50%; transform: translateX(-50%);
+    width: 78px; height: 28px; background: #a42828;
+    border-radius: 8px 8px 40px 40px; border: 3px solid #6b1414;
+    overflow: hidden; pointer-events: none; z-index: 2;
+    transition: all 0.1s ease;
   }
+  .mouth::before {
+    content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 7px;
+    background: #fff; border-radius: 0 0 4px 4px;
+  }
+  .face.pain .mouth {
+    width: 65px; height: 16px; border-radius: 10px;
+    animation: teethGrit 0.06s infinite;
+  }
+  @keyframes teethGrit {
+    0% { transform: translateX(-52%) rotate(-1deg); }
+    50% { transform: translateX(-48%) rotate(1deg); }
+    100% { transform: translateX(-50%) rotate(0deg); }
+  }
+
+  /* 腮紅：痛苦時充血大紅 */
   .cheek {
-    position: absolute; top: 205px; width: 60px; height: 30px;
-    background: radial-gradient(circle, rgba(255,105,115,0.4) 0%, transparent 70%); border-radius: 50%;
+    position: absolute; top: 255px; width: 75px; height: 38px;
+    background: radial-gradient(circle, rgba(255, 105, 115, 0.45) 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none; z-index: 1;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .cheek.l { left: 40px; }
+  .cheek.r { right: 40px; }
+  .face.pain .cheek { transform: scale(1.3); opacity: 0.9; }
+
+  /* 痛叫冒出文字 (Ouch! / Ahhh!) */
+  .pain-scream-tag {
+    position: absolute;
+    font-weight: 900;
+    font-size: 26px;
+    color: #ff1744;
+    text-shadow: 2px 2px 0 #fff, -2px -2px 0 #fff, 0 0 10px rgba(255, 23, 68, 0.6);
     pointer-events: none;
+    z-index: 40;
+    animation: screamFly 0.6s cubic-bezier(0.18, 0.89, 0.32, 1.28) forwards;
   }
-  .cheek.l { left: 30px; }
-  .cheek.r { right: 30px; }
+  @keyframes screamFly {
+    0%   { transform: translate(-50%, -50%) scale(0.5) rotate(-15deg); opacity: 1; }
+    50%  { transform: translate(-50%, -100%) scale(1.3) rotate(10deg); opacity: 1; }
+    100% { transform: translate(-50%, -140%) scale(1.1) rotate(0deg); opacity: 0; }
+  }
 
-  /* 手指按壓凹陷層 */
+  /* 壓痕波紋 */
   .squish-indent {
-    position: absolute; width: 70px; height: 70px; border-radius: 50%; pointer-events: none;
-    background: radial-gradient(circle, rgba(210,70,50,0.42) 0%, transparent 72%);
-    transform: translate(-50%, -50%) scale(0); transition: transform 0.08s; z-index: 4;
+    position: absolute; width: 85px; height: 85px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(220, 50, 50, 0.45) 0%, rgba(255, 200, 160, 0.25) 55%, transparent 72%);
+    box-shadow: inset 0 0 15px rgba(180, 40, 40, 0.5);
+    transform: translate(-50%, -50%) scale(0); transition: transform 0.06s; z-index: 4;
   }
-  .squish-indent.active { transform: translate(-50%, -50%) scale(1.15); }
+  .squish-indent.active { transform: translate(-50%, -50%) scale(1.2); }
 
-  /* 暗瘡本體與樣式 */
+  /* ==========================================================
+     真·3D立體凸起暗瘡造型 (3D Bulging Realistic Acne)
+     ========================================================== */
   .pimple {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -155,102 +251,148 @@
     cursor: pointer;
     touch-action: none;
     display: flex; align-items: center; justify-content: center;
+    transition: transform 0.08s ease;
   }
+
+  /* 3D 經典濃熟發炎紅腫膿皰 */
   .pimple.classic {
-    background: radial-gradient(circle, #ff5252 40%, #d50000 80%);
-    box-shadow: 0 3px 6px rgba(180,0,0,0.5);
+    background: radial-gradient(circle at 38% 35%, #ff7b7b 0%, #ff2a2a 35%, #b30000 70%, #680000 100%);
+    box-shadow: 
+      0 6px 14px rgba(120, 10, 10, 0.55),
+      0 2px 4px rgba(0, 0, 0, 0.3),
+      inset 0 3px 6px rgba(255, 255, 255, 0.55),
+      inset 0 -4px 6px rgba(90, 0, 0, 0.6);
   }
-  .pimple.classic .core { width: 42%; height: 42%; background: #fff3b0; border-radius: 50%; }
-  
+  .pimple.classic .core {
+    width: 44%; height: 44%;
+    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff7be 50%, #e1b12c 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(255, 255, 200, 0.9), inset 0 1px 2px #fff;
+  }
+
+  /* 3D 巨大暗紅囊腫火山痘 */
   .pimple.cyst {
-    background: radial-gradient(circle, #e0284f 40%, #880e4f 80%);
-    box-shadow: 0 4px 8px rgba(120,0,50,0.6);
+    background: radial-gradient(circle at 35% 32%, #ff4d6d 0%, #c9184a 40%, #800f2f 75%, #3e0413 100%);
+    box-shadow: 
+      0 8px 18px rgba(90, 0, 25, 0.65),
+      0 2px 5px rgba(0, 0, 0, 0.35),
+      inset 0 4px 8px rgba(255, 210, 220, 0.6),
+      inset 0 -5px 8px rgba(60, 0, 15, 0.8);
   }
-  .pimple.cyst .core { width: 48%; height: 48%; background: #ff9800; border-radius: 50%; }
+  .pimple.cyst .core {
+    width: 50%; height: 50%;
+    background: radial-gradient(circle at 35% 35%, #fff 0%, #ffa726 55%, #e65100 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(255, 167, 38, 0.85);
+  }
 
+  /* 3D 凸出頑固深層黑頭角栓 */
   .pimple.blackhead {
-    background: radial-gradient(circle, #f28482 40%, #c0392b 85%);
+    background: radial-gradient(circle at 40% 35%, #f28482 0%, #e25b58 45%, #b23a37 80%, #721c1a 100%);
+    box-shadow: 
+      0 5px 12px rgba(100, 20, 20, 0.45),
+      inset 0 2px 4px rgba(255, 220, 220, 0.4),
+      inset 0 -3px 5px rgba(60, 10, 10, 0.6);
   }
-  .pimple.blackhead .core { width: 38%; height: 38%; background: #22223b; border-radius: 50%; }
+  .pimple.blackhead .core {
+    width: 36%; height: 36%;
+    background: radial-gradient(circle at 35% 30%, #5c5c70 0%, #2b2b3a 60%, #111118 100%);
+    border-radius: 50%;
+    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.4), 0 1px 3px rgba(0, 0, 0, 0.6);
+  }
 
+  /* 擠壓蓄力充血顫抖 */
   .pimple.charging {
-    animation: pimpleTremble 0.05s infinite;
+    animation: pimple3DTremble 0.05s infinite;
+    z-index: 20;
   }
-  @keyframes pimpleTremble {
-    0% { transform: translate(-52%, -48%) scale(1.22); }
-    50% { transform: translate(-48%, -52%) scale(1.28); }
-    100% { transform: translate(-50%, -50%) scale(1.22); }
+  @keyframes pimple3DTremble {
+    0%   { transform: translate(-52%, -48%) scale(var(--p-scale, 1.2)); }
+    50%  { transform: translate(-48%, -52%) scale(var(--p-scale, 1.26)); }
+    100% { transform: translate(-50%, -50%) scale(var(--p-scale, 1.22)); }
   }
 
-  /* 粒子與流膿 */
+  /* 飛濺高能粒子與濃稠拉絲流膿 */
   .particle {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: 25;
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: 30;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.25);
   }
   .pus {
-    position: absolute; width: 8px; background: linear-gradient(to bottom, #fff, #f4a261);
-    border-radius: 4px; pointer-events: none; z-index: 20;
-    animation: flowDown 1.2s forwards;
+    position: absolute; width: 10px;
+    background: linear-gradient(to bottom, #ffffff 0%, #fff176 45%, #f4a261 100%);
+    border-radius: 6px 6px 12px 12px;
+    box-shadow: 0 3px 8px rgba(130, 70, 0, 0.35), inset 1px 1px 3px #fff;
+    pointer-events: none; z-index: 25;
+    animation: flowDown 1.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
   }
   @keyframes flowDown {
-    0% { height: 4px; opacity: 1; }
-    100% { height: 60px; opacity: 0; }
+    0%   { height: 6px; opacity: 1; transform: scaleX(1.3); }
+    50%  { height: 65px; opacity: 0.95; transform: scaleX(0.95); }
+    100% { height: 95px; opacity: 0; }
   }
 
-  /* 下方/側邊詞彙筆記面板 */
+  /* 底部已學筆記面板 */
   .history-box {
-    width: 92%;
-    max-width: 440px;
-    background: rgba(18, 23, 33, 0.88);
-    backdrop-filter: blur(10px);
-    border-radius: 12px;
-    padding: 10px;
-    margin: 8px auto 20px;
+    width: 94%;
+    max-width: 480px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 12px 14px;
+    margin: 6px auto 25px;
     max-height: 200px;
     overflow-y: auto;
-    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 8px 24px rgba(233, 30, 99, 0.12);
+    border: 1px solid rgba(255, 105, 135, 0.2);
   }
   .hb-head {
     display: flex; justify-content: space-between; align-items: center; font-size: 13px;
-    font-weight: bold; color: #ff80ab; margin-bottom: 6px;
+    font-weight: 800; color: #d81b60; margin-bottom: 8px;
   }
-  .hb-actions { display: flex; gap: 6px; }
+  .hb-actions { display: flex; gap: 8px; }
   .hb-btn {
-    padding: 4px 8px; font-size: 11px; font-weight: bold; border: none; border-radius: 6px;
-    cursor: pointer; color: #fff; background: #3949ab;
+    padding: 5px 10px; font-size: 11px; font-weight: 800; border: none; border-radius: 10px;
+    cursor: pointer; color: #fff; background: #3f51b5; transition: opacity 0.12s;
   }
   .hb-btn.csv { background: #00897b; }
+  .hb-btn:hover { opacity: 0.9; }
   .hb-item {
-    background: rgba(255,255,255,0.06); padding: 6px 10px; border-radius: 6px;
-    margin-bottom: 4px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
-    border-left: 3px solid #ff4081;
+    background: #fdf2f4; padding: 6px 10px; border-radius: 8px;
+    margin-bottom: 5px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+    border-left: 4px solid #ff4081;
   }
-  .hb-spk { background: none; border: none; color: #80d8ff; cursor: pointer; font-size: 13px; }
+  .hb-spk { background: none; border: none; color: #3f51b5; cursor: pointer; font-size: 14px; }
 </style>
 </head>
 <body>
 
+<!-- 頂部資訊條 -->
 <div class="top-bar">
-  <span class="hud-stat">💥 已捏爆：<span id="popCount">0</span> 顆</span>
-  <span class="hud-stat" style="font-size:12px; color:#cfd8dc;">📚 詞庫：1000 核心字</span>
-  <button class="btn-add" id="btnAddPimple">+ 多生 3 顆</button>
+  <span class="hud-stat">💥 已消滅：<span id="popCount">0</span> 顆</span>
+  <span class="hud-stat" style="font-size:12px; color:#546e7a;">📚 詞庫：1000 中學核心字</span>
+  <button class="btn-add" id="btnAddPimple">✨ 瘋狂生痘 (+3)</button>
 </div>
 
-<!-- 當前生字橫幅 -->
+<!-- 當前生字學習卡片 -->
 <div class="word-card" id="wordCard">
   <div class="wc-left">
     <div class="wc-title">
       <span id="txtWord">長按臉上暗瘡！</span>
       <span class="wc-pos" id="txtPos">READY</span>
     </div>
-    <div class="wc-zh" id="txtZh">長按蓄力 1 秒捏爆學英語</div>
-    <div class="wc-ex" id="txtEx">暗瘡每 2 秒自動生長，亦可手動添加！</div>
+    <div class="wc-zh" id="txtZh">捏住蓄力聽痛叫，爆開即學英語</div>
+    <div class="wc-ex" id="txtEx">每捏一下都有逼真痛叫與扭曲表情！</div>
   </div>
   <button class="btn-speak" id="btnVoice" title="真人發音">🔊</button>
 </div>
 
-<!-- 中央軟膠臉 -->
+<!-- 超大立體軟膠臉畫布 -->
 <div class="face-area">
+  <div class="ear l"></div>
+  <div class="ear r"></div>
   <div class="face" id="faceEl">
+    <div class="hair"></div>
+    <div class="brow l"></div>
+    <div class="brow r"></div>
     <div class="eye l"><div class="pupil"></div></div>
     <div class="eye r"><div class="pupil"></div></div>
     <div class="cheek l"></div>
@@ -261,13 +403,13 @@
   </div>
 </div>
 
-<!-- 已解鎖詞彙筆記與匯出 -->
+<!-- 已解鎖筆記與匯出 -->
 <div class="history-box">
   <div class="hb-head">
-    <span>📖 已學詞彙筆記 (<span id="recCount">0</span>)</span>
+    <span>📖 已學單詞筆記 (<span id="recCount">0</span>)</span>
     <div class="hb-actions">
-      <button class="hb-btn csv" id="btnExportCSV">📥 匯出 CSV</button>
-      <button class="hb-btn" id="btnCopyAll">📋 複製</button>
+      <button class="hb-btn csv" id="btnExportCSV">📥 匯出 Excel (CSV)</button>
+      <button class="hb-btn" id="btnCopyAll">📋 複製筆記</button>
     </div>
   </div>
   <div id="recList"></div>
@@ -275,7 +417,7 @@
 
 <script>
 /* ==========================================================
-   1. 1,000 個中學程度核心英語詞彙庫 (無換行破壞語法)
+   1. 1,000 個中學程度核心英語詞彙庫 (防斷行語法保護)
    ========================================================== */
 const RAW_VOCAB_STRING = "abandon|v.|放棄;ability|n.|能力;able|adj.|能夠的;abnormal|adj.|異常的;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;academic|adj.|學術的;accelerate|v.|加速;accept|v.|接受;access|n.|使用權;accident|n.|意外;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|指責;achieve|v.|達到;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;advocate|v.|提倡;affect|v.|影響;afford|v.|負擔得起;aggressive|adj.|侵略性的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;amaze|v.|使驚奇;ambition|n.|野心;amend|v.|修訂;analyze|v.|分析;ancient|adj.|古老的;announce|v.|宣佈;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|感激;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;articulate|v.|清晰表達;artificial|adj.|人造的;ascend|v.|攀升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;authorize|v.|授權;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;blend|v.|混合;boost|v.|促進;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breach|v.|違反;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡要的;brilliant|adj.|傑出的;broadcast|v.|廣播;brutal|adj.|殘忍的;calculate|v.|計算;campaign|n.|活動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|範疇;cease|v.|停止;celebrate|v.|慶祝;challenge|v.|挑戰;cherish|v.|珍愛;chronic|adj.|慢性的;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;climax|n.|高潮;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;commence|v.|開始;commend|v.|稱讚;commit|v.|承諾;communicate|v.|溝通;compare|v.|比較;compassion|n.|同情;compatible|adj.|相容的;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;compile|v.|編纂;complain|v.|抱怨;comply|v.|遵從;compose|v.|創作;comprehend|v.|理解;comprehensive|adj.|全面的;compromise|v.|妥協;compulsory|adj.|強制的;conceal|v.|隱瞞;concede|v.|讓步;concentrate|v.|專注;concept|n.|概念;conclude|v.|得出結論;condemn|v.|譴責;conduct|v.|進行;confess|v.|坦白;confident|adj.|自信的;confine|v.|限制;confirm|v.|確認;conflict|n.|衝突;confront|v.|面對;confuse|v.|使困惑;congratulate|v.|祝賀;connect|v.|連接;conquer|v.|征服;conscience|n.|良心;conscious|adj.|有意識的;consent|v.|同意;consequence|n.|後果;conserve|v.|節省;considerable|adj.|相當大的;consistent|adj.|始終如一的;consolidate|v.|鞏固;constant|adj.|持續的;constitute|v.|構成;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contain|v.|包含;contaminate|v.|污染;contemplate|v.|沉思;contemporary|adj.|當代的;contend|v.|競爭;continue|v.|繼續;contract|n.|合約;contradict|v.|反駁;contribute|v.|貢獻;controversial|adj.|有爭議的;convenient|adj.|便利的;conventional|adj.|傳統的;convert|v.|轉換;convey|v.|傳達;convince|v.|說服;cooperate|v.|合作;coordinate|v.|協調;cope|v.|應付;correspond|v.|符合;corrupt|adj.|腐敗的;courageous|adj.|勇敢的;crave|v.|渴望;create|v.|創造;credible|adj.|可信的;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;decay|v.|腐爛;deceive|v.|欺騙;declare|v.|宣佈;decline|v.|婉拒;decorate|v.|裝飾;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防護;define|v.|定義;delay|v.|延誤;deliberate|adj.|深思熟慮的;delicate|adj.|脆弱精緻的;deliver|v.|發表;demand|v.|要求;demolish|v.|拆除;demonstrate|v.|證明;denounce|v.|譴責;deny|v.|否認;depart|v.|出發;depend|v.|取決於;depict|v.|描寫;deplete|v.|耗盡;deploy|v.|部署;deposit|v.|存放;depress|v.|使沮喪;deprive|v.|剝奪;derive|v.|源自;descend|v.|下降;describe|v.|描述;deserve|v.|應得;designate|v.|指定;despair|n.|絕望;desperate|adj.|不顧一切的;destroy|v.|摧毀;detach|v.|拆開;detect|v.|偵測;deter|v.|阻止;deteriorate|v.|惡化;determine|v.|查明決定;devastate|v.|摧毀;develop|v.|研發;deviate|v.|偏離;devise|v.|設計;devote|v.|奉獻於;diagnose|v.|診斷;differentiate|v.|區分;diffuse|v.|傳播;digest|v.|消化;diminish|v.|縮減;discard|v.|拋棄;discern|v.|辨識;discharge|v.|釋放;disclose|v.|揭發;discourage|v.|使氣餒;discover|v.|發現;discriminate|v.|區別對待;discuss|v.|討論;dismantle|v.|拆卸;dismiss|v.|解散;disperse|v.|分散;display|v.|展示;dispose|v.|處置;dispute|v.|爭執;disrupt|v.|擾亂;dissolve|v.|溶解;distinguish|v.|辨別;distort|v.|曲解;distract|v.|使分心;distribute|v.|分發;disturb|v.|打擾;divert|v.|轉移;divide|v.|劃分;dominate|v.|支配;donate|v.|捐贈;drain|v.|排空;duplicate|v.|複製;echo|v.|附和;elaborate|v.|詳細說明;elevate|v.|提升;eliminate|v.|淘汰;embody|v.|體現;embrace|v.|擁抱接受;emerge|v.|浮現;emphasize|v.|強調;enable|v.|使能夠;encounter|v.|遭遇;encourage|v.|鼓勵;endanger|v.|危及;endorse|v.|認可;endure|v.|忍耐;enforce|v.|執行;engage|v.|從事;enhance|v.|提升增強;enlarge|v.|擴大;enlighten|v.|啟發;enrich|v.|充實;ensure|v.|確保;entertain|v.|招待;equip|v.|配備;eradicate|v.|根除;erode|v.|侵蝕;erupt|v.|爆發;escalate|v.|升級;escape|v.|逃脫;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;evoke|v.|喚起;evolve|v.|進化;exaggerate|v.|誇大;exceed|v.|超越;excel|v.|擅長;exclude|v.|排除;execute|v.|執行;exert|v.|發揮;exhaust|v.|耗盡;exhibit|v.|展覽;expand|v.|擴張;expect|v.|期盼;explain|v.|解釋;exploit|v.|利用剝削;explore|v.|探索;expose|v.|揭露;express|v.|表達;extend|v.|延伸;extinguish|v.|撲滅;extract|v.|提煉;facilitate|v.|促進;fade|v.|褪色;flourish|v.|繁榮;fluctuate|v.|波動;focus|v.|專注;forecast|v.|預報;foresee|v.|預見;formulate|v.|構想;foster|v.|培養;fulfill|v.|實現;function|v.|運作;generate|v.|產生;govern|v.|統治;guarantee|v.|擔保;halt|v.|中止;handle|v.|處理;harmonize|v.|使和諧;hesitate|v.|遲疑;highlight|v.|強調;hinder|v.|阻礙;identify|v.|辨認;ignite|v.|激起;ignore|v.|忽視;illuminate|v.|照亮闡明;illustrate|v.|闡明;imitate|v.|模仿;immerse|v.|沉浸於;impact|v.|衝擊;implement|v.|實施;imply|v.|暗示;impose|v.|強加;impress|v.|給予深刻印象;improve|v.|改善;incline|v.|傾向;incorporate|v.|吸收合併;indicate|v.|指出;induce|v.|導致;infect|v.|傳染;infer|v.|推論;influence|v.|左右;inform|v.|通報;inhibit|v.|抑制;initiate|v.|發起;innovate|v.|創新;inquire|v.|打聽;inspect|v.|審查;inspire|v.|激勵;install|v.|安裝;instruct|v.|指示;integrate|v.|統合;intensify|v.|加劇;interact|v.|互動;interpret|v.|詮釋;interrupt|v.|中斷;intervene|v.|介入;intimidate|v.|威嚇;intrigue|v.|激起興趣;introduce|v.|引進;invade|v.|侵犯;investigate|v.|調查;isolate|v.|孤立;justify|v.|證明正當;launch|v.|發射啟動;legislate|v.|立法;liberate|v.|釋放;locate|v.|座落於;magnify|v.|放大;maintain|v.|維持;manipulate|v.|操縱;mature|v.|成熟;mediate|v.|調解;memorize|v.|背誦;migrate|v.|移居;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監視;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|談判;nominate|v.|提名;notify|v.|告知;nurture|v.|養育;oblige|v.|迫使;observe|v.|觀察;obtain|v.|獲得;occupy|v.|佔領;occur|v.|發生;operate|v.|運作;oppose|v.|反對;opt|v.|選擇;organize|v.|籌劃;originate|v.|發源;outperform|v.|勝過;overcome|v.|克服;overlook|v.|漏看;oversee|v.|監督;participate|v.|參與;perceive|v.|察覺;perform|v.|表演;persist|v.|堅持;persuade|v.|說服;pioneer|v.|開創;predict|v.|預言;prohibit|v.|禁止;promote|v.|推銷;pursue|v.|追尋;qualify|v.|使合格;reassure|v.|使安心;reconcile|v.|和解;recruit|v.|徵募;refine|v.|精煉改進;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|減輕;remedy|v.|補救;renovate|v.|翻新;reproduce|v.|繁殖;rescue|v.|解救;resemble|v.|相像;resolve|v.|化解;restore|v.|復原;restrict|v.|約束;retain|v.|保有;reveal|v.|展露;reverse|v.|扭轉;revitalize|v.|復興;sanction|v.|認可制裁;scrutinize|v.|細查;simulate|v.|模擬;speculate|v.|推想;stimulate|v.|促發;strengthen|v.|強化;substitute|v.|代用;summarize|v.|概述;supervise|v.|督促;supplement|v.|增補;suppress|v.|壓制;surpass|v.|超越;sustain|v.|支撐;terminate|v.|結束;tolerate|v.|忍耐;transform|v.|轉型;trigger|v.|引起;underline|v.|突顯;undertake|v.|承辦;unify|v.|統整;update|v.|刷新;upgrade|v.|晉級;utilize|v.|運用;validate|v.|驗證;vanish|v.|消退;verify|v.|核對;violate|v.|違背;visualize|v.|形象化;withstand|v.|經受;yield|v.|產出";
 
@@ -290,36 +432,71 @@ const vocabDatabase = RAW_VOCAB_STRING.split(';').map(item => {
 });
 
 /* ==========================================================
-   2. Web Audio API 音效引擎 (低頻打擊 + 清脆破皮)
+   2. Web Audio API 音效引擎 (爆漿 + 痛苦慘叫聲)
    ========================================================== */
 let audioCtx = null;
-function playSound(type) {
-  try {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
+function initAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+}
 
+// 合成被捏時的「叫聲 / 慘痛呻吟」音效 (Pain Yelp)
+function playPainYelp(ratio) {
+  try {
+    initAudio();
     const now = audioCtx.currentTime;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
 
-    if (type === 'pop') {
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(320, now);
-      osc.frequency.exponentialRampToValueAtTime(40, now + 0.18);
-      gain.gain.setValueAtTime(1.0, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
-      osc.start(now);
-      osc.stop(now + 0.2);
-    } else {
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(220, now);
-      gain.gain.setValueAtTime(0.2, now);
-      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
-      osc.start(now);
-      osc.stop(now + 0.08);
-    }
+    // 隨擠壓蓄力越深，叫聲音調越尖銳急促 (380Hz -> 750Hz)
+    osc.type = 'sawtooth';
+    const startFreq = 320 + ratio * 380;
+    const endFreq = startFreq * 1.35;
+    osc.frequency.setValueAtTime(startFreq, now);
+    osc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.08);
+
+    gain.gain.setValueAtTime(0.28, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+
     osc.connect(gain);
     gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.09);
+  } catch(e) {}
+}
+
+// 捏爆巨響 (重低音 Thud + 脆裂 Pop + 滋滋汁液)
+function playPopSound(isCyst) {
+  try {
+    initAudio();
+    const now = audioCtx.currentTime;
+
+    // 低頻衝擊
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = isCyst ? 'triangle' : 'sawtooth';
+    osc.frequency.setValueAtTime(isCyst ? 110 : 280, now);
+    osc.frequency.exponentialRampToValueAtTime(32, now + 0.22);
+
+    gain.gain.setValueAtTime(1.1, now);
+    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + 0.24);
+
+    // 高頻破皮啪滋
+    const snap = audioCtx.createOscillator();
+    const snapG = audioCtx.createGain();
+    snap.type = 'square';
+    snap.frequency.setValueAtTime(820, now);
+    snap.frequency.exponentialRampToValueAtTime(120, now + 0.1);
+    snapG.gain.setValueAtTime(0.7, now);
+    snapG.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
+    snap.connect(snapG);
+    snapG.connect(audioCtx.destination);
+    snap.start(now);
+    snap.stop(now + 0.11);
   } catch (e) {}
 }
 
@@ -332,8 +509,20 @@ function speakWord(text) {
   window.speechSynthesis.speak(utter);
 }
 
+// 偶爾隨機念出人聲痛叫（Ouch! Ow! No!）
+const SCREAM_WORDS = ['Ouch!! 痛!', 'Ow!! 咪捏!', 'Ahhh!! 救命!', 'Nooo!! 痛啊!'];
+function shoutPainText(x, y) {
+  const tag = document.createElement('div');
+  tag.className = 'pain-scream-tag';
+  tag.style.left = `${x}px`;
+  tag.style.top = `${y}px`;
+  tag.textContent = SCREAM_WORDS[Math.floor(Math.random() * SCREAM_WORDS.length)];
+  faceEl.appendChild(tag);
+  setTimeout(() => tag.remove(), 600);
+}
+
 /* ==========================================================
-   3. 遊戲核心邏輯 (支援觸控 / 滑鼠)
+   3. 遊戲核心邏輯 (大臉自適應坐標與立體暗瘡)
    ========================================================== */
 const faceEl = document.getElementById('faceEl');
 const squishIndent = document.getElementById('squishIndent');
@@ -349,27 +538,30 @@ let pops = 0;
 let currentWord = null;
 let historyWords = [];
 
-// 限制暗瘡坐標在臉部區域 (寬 340, 高 440)
+// 擴展適應超大臉部的暗瘡分佈區 (寬度約 410, 高度約 510)
 const AREAS = [
-  { x1: 70, x2: 270, y1: 50, y2: 120 },  // 額頭
-  { x1: 45, x2: 120, y1: 180, y2: 300 }, // 左臉頰
-  { x1: 220, x2: 295, y1: 180, y2: 300 },// 右臉頰
-  { x1: 140, x2: 200, y1: 190, y2: 240 },// 鼻子周圍
-  { x1: 110, x2: 230, y1: 340, y2: 390 } // 下巴
+  { x1: 85, x2: 325, y1: 70, y2: 140 },   // 額頭區
+  { x1: 50, x2: 145, y1: 220, y2: 360 },  // 左臉頰區
+  { x1: 265, x2: 360, y1: 220, y2: 360 }, // 右臉頰區
+  { x1: 175, x2: 235, y1: 225, y2: 285 }, // 鼻子周圍
+  { x1: 135, x2: 275, y1: 400, y2: 460 }  // 下巴區
 ];
 
 function spawnPimple() {
-  if (document.querySelectorAll('.pimple').length >= 10) return; // 保持最多 10 顆
+  if (document.querySelectorAll('.pimple').length >= 12) return;
 
   const area = AREAS[Math.floor(Math.random() * AREAS.length)];
   const x = Math.floor(area.x1 + Math.random() * (area.x2 - area.x1));
   const y = Math.floor(area.y1 + Math.random() * (area.y2 - area.y1));
-  const pType = Math.random() > 0.65 ? 'cyst' : (Math.random() > 0.4 ? 'blackhead' : 'classic');
+  const rand = Math.random();
+  const pType = rand > 0.65 ? 'cyst' : (rand > 0.35 ? 'blackhead' : 'classic');
 
   const p = document.createElement('div');
   p.className = `pimple ${pType}`;
-  p.style.width = pType === 'cyst' ? '36px' : (pType === 'blackhead' ? '24px' : '28px');
-  p.style.height = p.style.width;
+  // 更加立體顯眼的外觀尺寸
+  const size = pType === 'cyst' ? 44 : (pType === 'blackhead' ? 28 : 34);
+  p.style.width = `${size}px`;
+  p.style.height = `${size}px`;
   p.style.left = `${x}px`;
   p.style.top = `${y}px`;
   p.innerHTML = '<div class="core"></div>';
@@ -380,22 +572,33 @@ function spawnPimple() {
   function onStart(e) {
     e.preventDefault();
     e.stopPropagation();
-    playSound('press');
+    initAudio();
+
+    document.body.classList.add('pressing');
     p.classList.add('charging');
-    faceEl.classList.add('squish');
+    faceEl.classList.add('pain'); // 觸發全臉痛苦表情
 
     squishIndent.style.left = `${x}px`;
     squishIndent.style.top = `${y}px`;
     squishIndent.classList.add('active');
 
+    // 立即發出一次痛叫聲與冒出慘叫詞
+    playPainYelp(0.2);
+    shoutPainText(x, y);
+
     pressTimer = setInterval(() => {
-      charge += 20;
+      charge += 18;
+      const ratio = Math.min(charge / 100, 1);
+      playPainYelp(ratio); // 越擠越叫
+
+      p.style.setProperty('--p-scale', 1 + ratio * 0.45);
+
       if (charge >= 100) {
         clearInterval(pressTimer);
         pressTimer = null;
-        burst(p, x, y);
+        burst(p, x, y, pType === 'cyst');
       }
-    }, 100);
+    }, 90);
   }
 
   function onEnd() {
@@ -405,7 +608,7 @@ function spawnPimple() {
     }
     charge = 0;
     p.classList.remove('charging');
-    faceEl.classList.remove('squish');
+    faceEl.classList.remove('pain');
     squishIndent.classList.remove('active');
   }
 
@@ -419,43 +622,45 @@ function spawnPimple() {
   faceEl.appendChild(p);
 }
 
-function burst(pimpleEl, x, y) {
-  playSound('pop');
-  faceEl.classList.remove('squish');
+function burst(pimpleEl, x, y, isCyst) {
+  playPopSound(isCyst);
+  faceEl.classList.remove('pain');
   squishIndent.classList.remove('active');
 
-  // 粒子噴發
-  for (let i = 0; i < 16; i++) {
+  // 飛濺粒子噴發
+  for (let i = 0; i < 20; i++) {
     const pt = document.createElement('div');
     pt.className = 'particle';
-    pt.style.width = '6px';
-    pt.style.height = '6px';
+    const sz = 6 + Math.random() * 8;
+    pt.style.width = `${sz}px`;
+    pt.style.height = `${sz}px`;
     pt.style.left = `${x}px`;
     pt.style.top = `${y}px`;
-    pt.style.background = '#fff3b0';
+    pt.style.background = isCyst ? (Math.random() > 0.5 ? '#ffca28' : '#e53935') : '#fffde7';
+
     const angle = Math.random() * Math.PI * 2;
-    const dist = 30 + Math.random() * 60;
+    const dist = 35 + Math.random() * 85;
     pt.animate([
-      { transform: 'translate(-50%, -50%)', opacity: 1 },
-      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
-    ], { duration: 420 });
+      { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px) scale(0.2)`, opacity: 0 }
+    ], { duration: 450 });
     faceEl.appendChild(pt);
-    setTimeout(() => pt.remove(), 420);
+    setTimeout(() => pt.remove(), 450);
   }
 
-  // 濃稠流膿
+  // 濃稠重力流膿
   const pus = document.createElement('div');
   pus.className = 'pus';
-  pus.style.left = `${x - 4}px`;
+  pus.style.left = `${x - 5}px`;
   pus.style.top = `${y}px`;
   faceEl.appendChild(pus);
-  setTimeout(() => pus.remove(), 1200);
+  setTimeout(() => pus.remove(), 1350);
 
   pimpleEl.remove();
   pops++;
   popCountEl.textContent = pops;
 
-  // 隨機抽取 1,000 單字
+  // 抽考單字
   const item = vocabDatabase[Math.floor(Math.random() * vocabDatabase.length)];
   showWord(item);
 }
@@ -475,7 +680,7 @@ function showWord(item) {
     row.className = 'hb-item';
     row.innerHTML = `
       <div>
-        <b>${item.word}</b> <small style="color:#ff80ab">${item.pos}</small> - ${item.zh}
+        <b style="color:#d81b60">${item.word}</b> <small style="color:#3f51b5; font-weight:bold">${item.pos}</small> - ${item.zh}
       </div>
       <button class="hb-spk">🔊</button>
     `;
@@ -492,7 +697,7 @@ document.getElementById('btnAddPimple').addEventListener('click', () => {
   for (let i = 0; i < 3; i++) spawnPimple();
 });
 
-// 匯出 CSV (含 UTF-8 BOM 避免 Excel 繁中亂碼)
+// 匯出 CSV (含 UTF-8 BOM 防 Excel 繁體亂碼)
 document.getElementById('btnExportCSV').addEventListener('click', () => {
   if (!historyWords.length) return alert('請先捏爆暗瘡學習單字！');
   let csv = '\uFEFF序號,英文單字,詞性,中文解釋\n';
@@ -501,18 +706,18 @@ document.getElementById('btnExportCSV').addEventListener('click', () => {
   });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
-  a.download = `Pop_And_Learn_Vocab_${historyWords.length}words.csv`;
+  a.download = `Pop_And_Learn_Acne_${historyWords.length}words.csv`;
   a.click();
 });
 
-// 一鍵複製
+// 一鍵複製筆記
 document.getElementById('btnCopyAll').addEventListener('click', () => {
   if (!historyWords.length) return alert('尚未解鎖單字！');
   const txt = historyWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) - ${w.zh}`).join('\n');
-  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${historyWords.length} 個英語單字到剪貼簿！`));
+  navigator.clipboard.writeText(txt).then(() => alert(`已成功複製 ${historyWords.length} 個英語單字到剪貼簿！`));
 });
 
-// 頁面載入立即長出 6 顆，且每 2 秒自動生長一顆
+// 頁面載入立即長出 6 顆立體暗瘡，且每 2 秒自動生長新痘痘
 window.addEventListener('DOMContentLoaded', () => {
   for (let i = 0; i < 6; i++) spawnPimple();
   setInterval(() => {

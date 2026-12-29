@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (1000詞彙版)</title>
+<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰</title>
 <style>
   :root {
 --skin-base: #ffdfc4;
@@ -19,15 +19,56 @@
     min-height: 100vh;
     display: flex;
     overflow-x: hidden;
-    /* 自訂雙指預備捏擠游標 */
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 3px rgba(0,0,0,0.5))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,60,60,0.8)'/></g></svg>") 32 32, pointer;
   }
   body.pressing, body:active {
-    /* 按下時雙指用力夾緊泛紅游標 */
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(255,0,0,0.6))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,255,0,0.9)'/></g></svg>") 32 32, pointer;
   }
 
-  /* 主畫面結構：大臉置中，詞彙欄固定最右側 */
+  /* 遊戲開始遮罩 */
+  .start-screen {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 20, 30, 0.93);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+  .start-screen.hide { display: none; }
+  .start-title {
+    font-size: 36px;
+    font-weight: 900;
+    color: #ffeb3b;
+    text-shadow: 0 4px 20px rgba(255, 235, 59, 0.4);
+    margin-bottom: 12px;
+  }
+  .start-desc {
+    font-size: 15px;
+    color: #cfd8dc;
+    max-width: 440px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .btn-start-game {
+    background: linear-gradient(135deg, #ff1744, #ff5252);
+    border: none;
+    color: #fff;
+    padding: 14px 40px;
+    font-size: 20px;
+    font-weight: 900;
+    border-radius: 35px;
+    cursor: pointer;
+    box-shadow: 0 6px 25px rgba(255, 23, 68, 0.5);
+    transition: transform 0.15s;
+  }
+  .btn-start-game:hover { transform: scale(1.08); }
+
+  /* 主舞台 */
   .main-stage {
     flex: 1;
     display: flex;
@@ -47,7 +88,6 @@
     border-radius: 30px;
     margin-bottom: 12px;
     border: 1px solid rgba(255,255,255,0.18);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
   }
   .hud-item { font-size: 15px; font-weight: 700; color: #ffeb3b; }
   .hud-sub { font-size: 13px; color: #cfd8dc; }
@@ -55,17 +95,14 @@
     background: linear-gradient(135deg, #ff5252, #ff1744);
     border: none; color: #fff; padding: 6px 14px; border-radius: 18px;
     font-weight: bold; font-size: 13px; cursor: pointer;
-    box-shadow: 0 3px 10px rgba(255,23,68,0.4);
-    transition: transform 0.15s;
   }
-  .btn-action:hover { transform: scale(1.06); }
 
-  /* 彈出單字卡 (置於大臉上方不擋視線) */
+  /* 單字卡片 */
   .word-banner {
     min-height: 82px;
     width: 460px;
     max-width: 92vw;
-    background: linear-gradient(135deg, #ffffff 0%, #f3f7fa 100%);
+    background: #ffffff;
     color: #1e293b;
     border-radius: 18px;
     padding: 10px 18px;
@@ -75,21 +112,18 @@
     flex-direction: column;
     justify-content: center;
     border-left: 7px solid #ff4081;
-    transition: transform 0.25s cubic-bezier(0.18, 0.89, 0.32, 1.28);
   }
-  .word-banner.pop-anim { transform: scale(1.05); }
   .wb-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-  .wb-word { font-size: 24px; font-weight: 900; color: #d81b60; letter-spacing: 0.5px; }
+  .wb-word { font-size: 24px; font-weight: 900; color: #d81b60; }
   .wb-pos { font-size: 13px; font-weight: 700; color: #fff; background: #5c6bc0; padding: 2px 8px; border-radius: 8px; }
   .wb-zh { font-size: 17px; font-weight: 700; color: #0f172a; margin-left: auto; }
   .wb-speak {
     background: #e8eaf6; border: none; border-radius: 50%; width: 32px; height: 32px;
     cursor: pointer; font-size: 16px; display: inline-flex; align-items: center; justify-content: center;
   }
-  .wb-speak:hover { background: #c5cae9; }
   .wb-ex { font-size: 13px; color: #475569; margin-top: 4px; font-style: italic; }
 
-  /* 超大捏捏樂軟膠臉部 (450x550) */
+  /* 臉部 */
   .face-wrapper {
     position: relative;
     width: 450px;
@@ -104,351 +138,153 @@
     height: 540px;
     background: radial-gradient(ellipse at 50% 38%, #ffe7d1 0%, var(--skin-base) 58%, var(--skin-shadow) 100%);
     border-radius: 47% 47% 43% 43% / 52% 52% 45% 45%;
-    box-shadow:
-      inset 0 -22px 35px rgba(175, 100, 55, 0.45),
-      inset 0 18px 28px rgba(255, 255, 255, 0.65),
-      0 22px 50px rgba(0, 0, 0, 0.55);
+    box-shadow: inset 0 -22px 35px rgba(175, 100, 55, 0.45), 0 22px 50px rgba(0, 0, 0, 0.55);
     border: 4px solid #e0a97c;
-    transition: border-radius 0.18s ease, transform 0.15s cubic-bezier(0.25, 1.5, 0.5, 1), filter 0.15s;
+    transition: border-radius 0.18s ease, transform 0.15s ease;
     overflow: hidden;
   }
-  /* 捏捏樂擠壓變形狀態 */
   .face-container.squishing {
     border-radius: 52% 44% 48% 40% / 47% 55% 42% 49%;
-    filter: saturate(1.25) brightness(0.97);
-  }
-  /* 爆開瞬間爽快果凍回彈 */
-  @keyframes jellyBounce {
-    0%   { transform: scale(0.92, 1.07); }
-    25%  { transform: scale(1.08, 0.91) rotate(-1.5deg); }
-    50%  { transform: scale(0.95, 1.04) rotate(1.5deg); }
-    75%  { transform: scale(1.03, 0.98); }
-    100% { transform: scale(1, 1) rotate(0); }
-  }
-  .face-container.jelly-pop {
-    animation: jellyBounce 0.55s cubic-bezier(0.25, 1.5, 0.5, 1);
   }
 
-  /* 耳朵 */
-  .ear {
-    position: absolute; top: 220px; width: 42px; height: 95px;
-    background: linear-gradient(to bottom, #ffdfc4, #eab388);
-    border: 3px solid #d99b6c; z-index: -1;
-    transition: transform 0.15s;
-  }
+  /* 五官 */
+  .ear { position: absolute; top: 220px; width: 42px; height: 95px; background: #ffdfc4; border: 3px solid #d99b6c; z-index: -1; }
   .ear.left { left: -18px; border-radius: 30px 0 0 40px; }
   .ear.right { right: -18px; border-radius: 0 30px 40px 0; }
-
-  /* 頭髮劉海 */
-  .hair {
-    position: absolute; top: -18px; left: -10px; right: -10px; height: 95px;
-    background: #2c221e;
-    border-radius: 50% 50% 25% 25%;
-    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
-    pointer-events: none; z-index: 3;
-  }
-
-  /* 眉毛 */
-  .brow {
-    position: absolute; top: 155px; width: 76px; height: 15px;
-    background: #3b2d26; border-radius: 12px;
-    transition: all 0.15s ease; pointer-events: none; z-index: 2;
-  }
+  .hair { position: absolute; top: -18px; left: -10px; right: -10px; height: 95px; background: #2c221e; border-radius: 50% 50% 25% 25%; z-index: 3; }
+  .brow { position: absolute; top: 155px; width: 76px; height: 15px; background: #3b2d26; border-radius: 12px; z-index: 2; transition: all 0.15s; }
   .brow.left { left: 82px; transform: rotate(-4deg); }
   .brow.right { right: 82px; transform: rotate(4deg); }
-  .face-container.squishing .brow.left { top: 162px; transform: rotate(18deg) scaleX(0.9); }
-  .face-container.squishing .brow.right { top: 162px; transform: rotate(-18deg) scaleX(0.9); }
-  .face-container.relief .brow.left { top: 145px; transform: rotate(-10deg); }
-  .face-container.relief .brow.right { top: 145px; transform: rotate(10deg); }
+  .face-container.squishing .brow.left { top: 162px; transform: rotate(18deg); }
+  .face-container.squishing .brow.right { top: 162px; transform: rotate(-18deg); }
 
-  /* 眼睛 */
   .eye {
-    position: absolute; top: 185px; width: 58px; height: 42px;
-    background: #fff; border-radius: 50%;
-    border: 3px solid #4a3525; overflow: hidden;
-    transition: all 0.12s ease; pointer-events: none; z-index: 2;
-    display: flex; align-items: center; justify-content: center;
+    position: absolute; top: 185px; width: 58px; height: 42px; background: #fff;
+    border-radius: 50%; border: 3px solid #4a3525; z-index: 2; display: flex; align-items: center; justify-content: center;
   }
   .eye.left { left: 92px; }
   .eye.right { right: 92px; }
-  .pupil {
-    width: 24px; height: 24px; background: #231815; border-radius: 50%;
-    position: relative; transition: transform 0.1s;
-  }
-  .pupil::after {
-    content: ''; position: absolute; top: 4px; left: 5px;
-    width: 7px; height: 7px; background: #fff; border-radius: 50%;
-  }
-  /* 擠壓時瞇眼 > < */
-  .face-container.squishing .eye {
-    height: 10px; top: 202px; background: #4a3525; border-radius: 8px;
-  }
+  .pupil { width: 24px; height: 24px; background: #231815; border-radius: 50%; position: relative; }
+  .pupil::after { content: ''; position: absolute; top: 4px; left: 5px; width: 7px; height: 7px; background: #fff; border-radius: 50%; }
+  .face-container.squishing .eye { height: 10px; top: 202px; background: #4a3525; }
   .face-container.squishing .pupil { opacity: 0; }
-  /* 爆開時爽快大眼 */
-  .face-container.relief .eye { height: 50px; top: 180px; }
-  .face-container.relief .pupil { transform: scale(1.25); background: #d81b60; }
 
-  /* 鼻子 (軟骨立體感) */
   .nose {
-    position: absolute; top: 235px; left: 50%; transform: translateX(-50%);
-    width: 56px; height: 68px;
-    background: radial-gradient(circle at 45% 45%, #ffe9d6, #ebae81);
-    border-radius: 40% 40% 52% 52%;
-    box-shadow: inset -4px -5px 10px rgba(160,90,45,0.4), 0 6px 10px rgba(160,90,45,0.25);
-    pointer-events: none; z-index: 2;
-    transition: transform 0.12s;
+    position: absolute; top: 235px; left: 50%; transform: translateX(-50%); width: 56px; height: 68px;
+    background: radial-gradient(circle at 45% 45%, #ffe9d6, #ebae81); border-radius: 40% 40% 52% 52%; z-index: 2;
   }
-  .face-container.squishing .nose { transform: translateX(-50%) scale(1.08, 0.92); }
-
-  /* 腮紅 */
   .cheek {
     position: absolute; top: 265px; width: 78px; height: 42px;
-    background: radial-gradient(circle, rgba(255,105,115,0.45) 0%, rgba(255,105,115,0) 70%);
-    border-radius: 50%; pointer-events: none; z-index: 1;
-    transition: opacity 0.2s, transform 0.2s;
+    background: radial-gradient(circle, rgba(255,105,115,0.45) 0%, transparent 70%); border-radius: 50%; z-index: 1;
   }
   .cheek.left { left: 45px; }
   .cheek.right { right: 45px; }
-  .face-container.squishing .cheek { opacity: 0.95; transform: scale(1.25); }
-
-  /* 嘴巴 */
   .mouth {
-    position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%);
-    width: 84px; height: 32px;
-    background: #9e2a2b;
-    border-radius: 12px 12px 45px 45px;
-    border: 3px solid #6b1d1d;
-    overflow: hidden; pointer-events: none; z-index: 2;
-    transition: all 0.15s ease;
+    position: absolute; bottom: 92px; left: 50%; transform: translateX(-50%); width: 84px; height: 32px;
+    background: #9e2a2b; border-radius: 12px 12px 45px 45px; border: 3px solid #6b1d1d; z-index: 2;
   }
-  .mouth::before {
-    content: ''; position: absolute; top: 0; left: 10%; width: 80%; height: 8px;
-    background: #fff; border-radius: 0 0 6px 6px;
-  }
-  .mouth::after {
-    content: ''; position: absolute; bottom: -6px; left: 20%; width: 60%; height: 18px;
-    background: #ff758f; border-radius: 50%;
-  }
-  /* 擠壓時咬牙顫抖 */
-  .face-container.squishing .mouth {
-    width: 68px; height: 18px; border-radius: 10px;
-    animation: teethGrit 0.08s infinite;
-  }
-  /* 爆開時大張O嘴舒暢 */
-  .face-container.relief .mouth {
-    width: 58px; height: 58px; border-radius: 50%; bottom: 78px;
-  }
-  @keyframes teethGrit {
-    0% { transform: translateX(-52%) rotate(-1deg); }
-    50% { transform: translateX(-48%) rotate(1deg); }
-    100% { transform: translateX(-50%) rotate(0deg); }
-  }
-
-  /* 捏捏脆脆局部手指壓痕波紋 */
   .squish-indent {
-    position: absolute;
-    width: 86px; height: 86px;
-    border-radius: 50%;
-    pointer-events: none;
-    background: radial-gradient(circle, rgba(210,70,50,0.42) 0%, rgba(255,210,175,0.2) 55%, transparent 72%);
-    box-shadow: inset 0 0 18px rgba(150,40,30,0.55);
-    transform: translate(-50%, -50%) scale(0);
-    transition: transform 0.08s ease;
-    z-index: 4;
+    position: absolute; width: 86px; height: 86px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(210,70,50,0.42) 0%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0); transition: transform 0.08s; z-index: 4;
   }
-  .squish-indent.active {
-    transform: translate(-50%, -50%) scale(1.15);
-  }
+  .squish-indent.active { transform: translate(-50%, -50%) scale(1.15); }
 
-  /* 多樣化暗瘡樣式 */
+  /* 暗瘡與特效 */
   .pimple {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    z-index: 6;
+    position: absolute; transform: translate(-50%, -50%); border-radius: 50%; z-index: 6;
     display: flex; align-items: center; justify-content: center;
-    transition: transform 0.08s ease, box-shadow 0.08s ease;
   }
-  .pimple:hover { filter: brightness(1.08); }
-
-  /* 1. 經典濃熟黃白頭 */
   .pimple.type-classic {
-    background: radial-gradient(circle at 45% 45%, #ff6b6b 20%, #d62828 72%, rgba(180,20,20,0) 100%);
-    box-shadow: 0 3px 7px rgba(140, 15, 15, 0.55), inset 0 2px 4px rgba(255, 200, 200, 0.6);
+    background: radial-gradient(circle at 45% 45%, #ff6b6b 20%, #d62828 72%, transparent 100%);
+    box-shadow: 0 3px 7px rgba(140, 15, 15, 0.55);
   }
   .pimple.type-classic .core {
-    width: 44%; height: 44%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #ffffff 0%, #fff3b0 55%, #f4a261 100%);
-    box-shadow: 0 0 5px rgba(255,255,200,0.9);
-    transition: transform 0.1s;
+    width: 44%; height: 44%; border-radius: 50%; background: #fff3b0;
   }
-
-  /* 2. 巨型深紅紫囊腫痘 */
   .pimple.type-cyst {
-    background: radial-gradient(circle at 40% 40%, #e63946 15%, #9b2226 68%, rgba(120,10,20,0) 100%);
-    box-shadow: 0 4px 10px rgba(90, 0, 15, 0.7), inset 0 3px 6px rgba(255, 150, 150, 0.5);
+    background: radial-gradient(circle at 40% 40%, #e63946 15%, #9b2226 68%, transparent 100%);
+    box-shadow: 0 4px 10px rgba(90, 0, 15, 0.7);
   }
-  .pimple.type-cyst .core {
-    width: 52%; height: 52%; border-radius: 50%;
-    background: radial-gradient(circle at 40% 40%, #ffea85 0%, #ff9f1c 65%, #bb3e03 100%);
-  }
+  .pimple.type-cyst .core { width: 52%; height: 52%; border-radius: 50%; background: #ff9f1c; }
+  .pimple.type-blackhead { background: #f28482; }
+  .pimple.type-blackhead .core { width: 38%; height: 38%; border-radius: 50%; background: #22223b; }
+  .pimple.type-twin { border-radius: 42%; background: #ff4d6d; gap: 3px; }
+  .pimple.type-twin .core { width: 32%; height: 38%; border-radius: 50%; background: #ffe066; }
 
-  /* 3. 頑固黑頭粉刺 */
-  .pimple.type-blackhead {
-    background: radial-gradient(circle, #f28482 25%, #e5989b 68%, transparent 100%);
-    box-shadow: 0 2px 5px rgba(120, 40, 40, 0.45);
-  }
-  .pimple.type-blackhead .core {
-    width: 38%; height: 38%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #4a4e69 0%, #22223b 85%);
-    box-shadow: inset 0 1px 2px rgba(255,255,255,0.3);
-  }
-
-  /* 4. 雙生連體大濃痘 */
-  .pimple.type-twin {
-    border-radius: 42%;
-    background: radial-gradient(ellipse at 50% 50%, #ff4d6d 25%, #c9184a 75%, transparent 100%);
-    box-shadow: 0 4px 8px rgba(130, 10, 40, 0.6);
-    gap: 3px;
-  }
-  .pimple.type-twin .core {
-    width: 32%; height: 38%; border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, #fff 0%, #ffe066 75%);
-  }
-
-  /* 擠壓蓄力環與暗瘡三階段膨脹顫抖 */
-  .charge-ring {
-    position: absolute; inset: -7px;
-    border-radius: 50%;
-    border: 3px solid transparent;
-    pointer-events: none;
-  }
-  .pimple.charging {
-    animation: pimpleTremble 0.05s infinite;
-    z-index: 10;
-  }
+  .charge-ring { position: absolute; inset: -7px; border-radius: 50%; border: 3px solid transparent; pointer-events: none; }
+  .pimple.charging { animation: pimpleTremble 0.05s infinite; z-index: 10; }
   @keyframes pimpleTremble {
     0%   { transform: translate(-52%, -48%) scale(var(--p-scale, 1.15)); }
     50%  { transform: translate(-48%, -52%) scale(var(--p-scale, 1.22)); }
     100% { transform: translate(-50%, -50%) scale(var(--p-scale, 1.18)); }
   }
 
-  /* 爆開飛濺粒子與濃稠流膿特效 */
-  .splat-particle {
-    position: absolute; border-radius: 50%; pointer-events: none; z-index: 15;
-  }
+  .splat-particle { position: absolute; border-radius: 50%; pointer-events: none; z-index: 15; }
   .pus-stream {
-    position: absolute;
-    width: 9px;
-    background: linear-gradient(to bottom, #ffffff 0%, #fff275 45%, #f4a261 100%);
-    border-radius: 6px 6px 12px 12px;
-    box-shadow: 0 2px 5px rgba(140, 80, 10, 0.45), inset 1px 1px 3px #fff;
-    pointer-events: none; z-index: 12;
-    transform-origin: top center;
-    animation: dripDown 1.35s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    position: absolute; width: 8px; background: linear-gradient(to bottom, #fff, #f4a261);
+    border-radius: 6px; pointer-events: none; z-index: 12;
+    animation: dripDown 1.2s forwards;
   }
   @keyframes dripDown {
-    0%   { height: 6px; opacity: 1; transform: scaleX(1.3); }
-    40%  { height: var(--drip-len, 55px); opacity: 0.98; transform: scaleX(0.95); }
-    80%  { height: calc(var(--drip-len, 55px) + 18px); opacity: 0.85; }
-    100% { height: calc(var(--drip-len, 55px) + 25px); opacity: 0; }
+    0%   { height: 6px; opacity: 1; }
+    50%  { height: var(--drip-len, 50px); opacity: 0.95; }
+    100% { height: calc(var(--drip-len, 50px) + 20px); opacity: 0; }
   }
 
-  /* 爆開爽快浮動音效字 */
-  .pop-comic-text {
-    position: absolute;
-    font-weight: 900; font-size: 22px;
-    color: #ffeb3b;
-    text-shadow: 2px 2px 0 #d81b60, -1px -1px 0 #000;
-    pointer-events: none; z-index: 20;
-    animation: comicFloat 0.75s ease-out forwards;
-  }
-  @keyframes comicFloat {
-    0%   { transform: translate(-50%, -50%) scale(0.4) rotate(-12deg); opacity: 1; }
-    50%  { transform: translate(-50%, -95%) scale(1.25) rotate(8deg); opacity: 1; }
-    100% { transform: translate(-50%, -130%) scale(1) rotate(0deg); opacity: 0; }
-  }
-
-  /* 右側最靠邊輕量詞彙表 (不遮擋遊戲) */
+  /* 側邊欄 */
   .vocab-sidebar {
-    position: fixed;
-    top: 12px; right: 12px; bottom: 12px;
-    width: 255px;
-    background: rgba(18, 23, 33, 0.88);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 16px;
-    display: flex;
-    flex-direction: column;
-    padding: 10px;
-    z-index: 30;
-    box-shadow: -6px 0 25px rgba(0,0,0,0.4);
+    position: fixed; top: 12px; right: 12px; bottom: 12px; width: 255px;
+    background: rgba(18, 23, 33, 0.88); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.15); border-radius: 16px;
+    display: flex; flex-direction: column; padding: 10px; z-index: 30;
   }
-  .vs-header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12);
-    font-size: 13px; font-weight: 800; color: #ff80ab;
-  }
-  .vs-actions {
-    display: flex; gap: 6px; margin: 7px 0;
-  }
-  .vs-btn {
-    flex: 1; padding: 5px 6px; font-size: 11px; font-weight: 700;
-    border: none; border-radius: 8px; cursor: pointer; color: #fff;
-    background: #3949ab; transition: background 0.15s;
-  }
+  .vs-header { display: flex; justify-content: space-between; font-size: 13px; font-weight: 800; color: #ff80ab; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+  .vs-actions { display: flex; gap: 6px; margin: 7px 0; }
+  .vs-btn { flex: 1; padding: 5px 6px; font-size: 11px; font-weight: 700; border: none; border-radius: 8px; cursor: pointer; color: #fff; background: #3949ab; }
   .vs-btn.csv { background: #00897b; }
-  .vs-btn:hover { filter: brightness(1.15); }
-  .vs-list {
-    flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
-    padding-right: 3px;
-  }
-  .vs-list::-webkit-scrollbar { width: 5px; }
-  .vs-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.25); border-radius: 4px; }
-  .vs-item {
-    background: rgba(255,255,255,0.07);
-    border-radius: 8px; padding: 5px 8px;
-    font-size: 12px; display: flex; align-items: center; justify-content: space-between;
-    border-left: 3px solid #ff4081;
-  }
-  .vs-item-main { display: flex; flex-direction: column; gap: 1px; }
-  .vs-w { font-weight: 800; color: #fff; font-size: 12.5px; }
+  .vs-list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 5px; }
+  .vs-item { background: rgba(255,255,255,0.07); border-radius: 8px; padding: 5px 8px; font-size: 12px; display: flex; justify-content: space-between; border-left: 3px solid #ff4081; }
+  .vs-w { font-weight: 800; color: #fff; }
   .vs-z { color: #b0bec5; font-size: 11px; }
-  .vs-spk {
-    background: none; border: none; color: #80d8ff; cursor: pointer;
-    font-size: 13px; padding: 2px 4px;
-  }
+  .vs-spk { background: none; border: none; color: #80d8ff; cursor: pointer; }
 
   @media (max-width: 820px) {
     body { flex-direction: column; }
     .main-stage { padding: 10px; }
-    .vocab-sidebar {
-      position: static; width: 95%; height: 220px; margin: 10px auto;
-    }
+    .vocab-sidebar { position: static; width: 95%; height: 220px; margin: 10px auto; }
   }
 </style>
 </head>
 <body>
 
+<!-- 點擊「開始遊戲」解鎖瀏覽器音訊並啟動生長計時器 -->
+<div class="start-screen" id="startScreen">
+  <div class="start-title">Pop & Learn! 爆痘英語大作戰</div>
+  <div class="start-desc">
+    點擊開始後，臉上將自動冒出暗瘡！<br>
+    游標對準暗瘡<b>長按 1 秒</b>即可蓄力捏爆，解鎖中學程度英語詞彙並聆聽真人發音。
+  </div>
+  <button class="btn-start-game" id="btnStartGame">🎮 開始遊戲 (START)</button>
+</div>
+
 <div class="main-stage">
   <div class="top-hud">
     <span class="hud-item">💥 已捏爆：<span id="popCount">0</span> 顆</span>
-    <span class="hud-sub">📚 詞庫量：<span id="totalPoolCount">1000</span> 中學核心字</span>
-    <button class="btn-action" id="btnSpawnMore">✨ 狂生暗瘡 (+8)</button>
+    <span class="hud-sub">📚 詞庫量：<span id="totalPoolCount">1000</span> 字</span>
+    <button class="btn-action" id="btnSpawnMore">✨ 手動加生 (+5)</button>
   </div>
 
-  <!-- 頂部即時單字學習橫幅 -->
   <div class="word-banner" id="wordBanner">
     <div class="wb-top">
       <span class="wb-word" id="wbWord">長按臉上暗瘡！</span>
       <span class="wb-pos" id="wbPos">READY</span>
-      <span class="wb-zh" id="wbZh">按住蓄力擠壓，爆開即學英語</span>
+      <span class="wb-zh" id="wbZh">蓄力捏爆即學英語</span>
       <button class="wb-speak" id="wbSpeak" title="真人發音">🔊</button>
     </div>
-    <div class="wb-ex" id="wbEx">Tip: 捏住暗瘡不放，感受「捏捏脆脆」軟膠臉變形與爆漿減壓音效！</div>
+    <div class="wb-ex" id="wbEx">系統每隔 2 秒會自動冒出新痘痘，長按擠壓感受軟膠變形與爆破音效！</div>
   </div>
 
-  <!-- 中央超大捏捏樂軟膠臉 -->
   <div class="face-wrapper">
     <div class="ear left"></div>
     <div class="ear right"></div>
@@ -462,13 +298,11 @@
       <div class="cheek right"></div>
       <div class="nose"></div>
       <div class="mouth"></div>
-      <!-- 局部手指捏壓凹陷層 -->
       <div class="squish-indent" id="squishIndent"></div>
     </div>
   </div>
 </div>
 
-<!-- 最右側精簡詞彙記錄面板 -->
 <aside class="vocab-sidebar">
   <div class="vs-header">
     <span>📖 已學詞彙筆記</span>
@@ -482,125 +316,31 @@
 </aside>
 
 <script>
-/* ==========================================================
-   1. 1,000 個中學程度 (HKDSE / 中一至中六) 核心英語詞彙庫
-   格式: "英文|詞性|繁體中文" (自動搭配自然語境例句)
-   ========================================================== */
-const RAW_VOCAB_DATA = `
-abandon|v.|放棄；遺棄;ability|n.|能力；才能;able|adj.|能夠的；有能力的;abnormal|adj.|反常的；異常的;aboard|adv.|在船(或飛機、車)上;abolish|v.|廢除；廢止;abortion|n.|墮胎；流產;abrupt|adj.|突然的；唐突的;absence|n.|缺席；缺乏;absent|adj.|缺席的；不在的;absolute|adj.|絕對的；完全的;absorb|v.|吸收；吸引注意;abstract|adj.|抽象的；深奧的;absurd|adj.|荒謬的；可笑的;abundance|n.|豐富；充裕;abundant|adj.|豐富的；充裕的;abuse|v.|濫用；虐待;academic|adj.|學術的；學業的;academy|n.|學會；專科院校;accelerate|v.|加速；促進
-accent|n.|口音；重音;accept|v.|接受；認可;acceptable|adj.|可接受的；合意的;acceptance|n.|接受；接納;access|n.|通道；使用權;accessible|adj.|易接近的；可使用的;accident|n.|意外；事故;accidental|adj.|意外的；偶然的;accommodate|v.|容納；提供住宿;accommodation|n.|住處；膳宿;accompany|v.|陪伴；伴隨;accomplish|v.|完成；實現;accomplishment|n.|成就；完成;accord|n.|一致；符合;accordance|n.|一致；和諧;accordingly|adv.|因此；相應地;account|n.|帳戶；解釋;accountable|adj.|負有責任的;accountant|n.|會計師;accumulate|v.|積累；積聚
-accuracy|n.|準確性；精確度;accurate|adj.|準確的；精確的;accuse|v.|控告；指責;accustomed|adj.|習慣於；適應了的;ache|v.|疼痛；渴望;achieve|v.|達到；完成;achievement|n.|成就；成績;acid|n.|酸；酸性物質;acknowledge|v.|承認；致謝;acquaint|v.|使認識；使了解;acquaintance|n.|熟人；認識;acquire|v.|獲得；學到;acquisition|n.|獲得；收購;acre|n.|英畝;across|prep.|橫過；在對面;act|v.|行動；表演;action|n.|行動；作用;active|adj.|積極的；活躍的;activist|n.|激進分子；積極分子;activity|n.|活動；活力
-actor|n.|男演員;actress|n.|女演員;actual|adj.|實際的；真實的;acute|adj.|急性的；敏銳的;adapt|v.|適應；改編;adaptation|n.|適應；改編作品;add|v.|增加；補充說;addict|n.|成癮者；入迷的人;addiction|n.|成癮；沉溺;addition|n.|增加；加法;additional|adj.|額外的；附加的;address|v.|演講；處理;adequate|adj.|足夠的；勝任的;adhere|v.|黏附；堅持;adjacent|adj.|鄰近的；毗連的;adjective|n.|形容詞;adjust|v.|調整；適應;adjustment|n.|調整；調節;administer|v.|管理；執行;administration|n.|管理；行政部門
-administrative|adj.|行政的；管理的;admirable|adj.|令人欽佩的；極好的;admire|v.|欽佩；欣賞;admission|n.|准許進入；承認;admit|v.|承認；准許進入;adolescence|n.|青春期;adolescent|n.|青少年;adopt|v.|收養；採用;adoption|n.|收養；採納;adore|v.|崇拜；非常喜歡;adult|n.|成年人;advance|v.|前進；推進;advanced|adj.|先進的；高級的;advantage|n.|優勢；好處;adventure|n.|冒險；奇遇;adventurous|adj.|愛冒險的；大膽的;adverse|adj.|不利的；有害的;advertise|v.|做廣告；宣傳;advertisement|n.|廣告；啟事;advice|n.|建議；忠告
-advise|v.|建議；勸告;adviser|n.|顧問；指導教授;advocate|v.|提倡；擁護;aesthetic|adj.|美學的；審美的;affair|n.|事件；事務;affect|v.|影響；打動;affection|n.|喜愛；感情;affectionate|adj.|充滿深情的;affiliate|v.|使隸屬；接納;affirm|v.|斷言；證實;afford|v.|負擔得起；提供;affordable|adj.|負擔得起的;afraid|adj.|害怕的；擔心的;aftermath|n.|後果；餘波;afternoon|n.|下午;afterward|adv.|後來；以後;again|adv.|再次；又;against|prep.|反對；靠著;age|n.|年齡；時代;agency|n.|代理機構；仲介
-agenda|n.|議程；日程表;agent|n.|代理人；特工;aggravate|v.|加重；使惡化;aggressive|adj.|侵略性的；好鬥的;agony|n.|極度痛苦;agree|v.|同意；贊成;agreeable|adj.|令人愉快的；欣然同意的;agreement|n.|協議；同意;agriculture|n.|農業；農學;ahead|adv.|在前面；提前;aid|v.|援助；幫助;aim|v.|瞄準；旨在;air|n.|空氣；天空;aircraft|n.|飛機；航空器;airline|n.|航空公司;airport|n.|機場;aisle|n.|走道；通道;alarm|n.|警報；驚慌;album|n.|專輯；相簿;alcohol|n.|酒精；酒
-alcoholic|adj.|含酒精的；酗酒的;alert|adj.|警覺的；留神的;alien|n.|外星人；外國人;align|v.|對齊；結盟;alike|adj.|相似的；同樣的;alive|adj.|活著的；有活力的;all|adj.|全部的；所有的;allegation|n.|指控；陳述;allege|v.|宣稱；指控;allergic|adj.|過敏的;allergy|n.|過敏症;alliance|n.|聯盟；同盟;allocate|v.|分配；撥出;allow|v.|允許；准許;allowance|n.|津貼；零用錢;ally|n.|盟友；同盟國;almost|adv.|幾乎；差不多;alone|adj.|單獨的；孤獨的;along|prep.|沿著；順著;alongside|prep.|在…旁邊；與…一起
-aloud|adv.|出聲地；大聲地;alphabet|n.|字母表;already|adv.|已經；早已;also|adv.|也；同樣;alter|v.|改變；改動;alternate|v.|交替；輪流;alternative|n.|替代方案；選擇;although|conj.|雖然；儘管;altitude|n.|海拔；高度;altogether|adv.|完全；總共;aluminum|n.|鋁;always|adv.|總是；永遠;amateur|n.|業餘愛好者;amaze|v.|使驚奇；使驚愕;amazement|n.|驚訝；驚愕;amazing|adj.|令人驚奇的；極好的;ambassador|n.|大使；代表;ambiguous|adj.|模稜兩可的；含糊的;ambition|n.|野心；抱負;ambitious|adj.|有雄心的；野心勃勃的
-ambulance|n.|救護車;amend|v.|修訂；修改;amendment|n.|修正案；改進;amid|prep.|在…之中;ammunition|n.|彈藥；軍火;among|prep.|在…當中;amount|n.|數量；總額;ample|adj.|充足的；豐富的;amplify|v.|放大；增強;amuse|v.|逗樂；使娛樂;amusement|n.|娛樂；消遣;analogy|n.|類比；比擬;analyze|v.|分析；分解;analysis|n.|分析；剖析;analyst|n.|分析師；化驗員;ancestor|n.|祖先；祖宗;anchor|n.|錨；新聞主播;ancient|adj.|古代的；古老的;angel|n.|天使；守護神;anger|n.|憤怒；怒氣
-angle|n.|角度；立場;angry|adj.|生氣的；憤怒的;anguish|n.|極度痛苦；苦惱;animal|n.|動物；獸類;animate|v.|使有生氣；製作動畫;animation|n.|動畫；生氣;ankle|n.|腳踝;anniversary|n.|週年紀念日;announce|v.|宣佈；通告;announcement|n.|公告；宣佈;annoy|v.|使惱怒；打擾;annual|adj.|每年的；年度的;anonymous|adj.|匿名的；無名的;another|adj.|另一個的；再一個的;answer|v.|回答；答覆;ant|n.|螞蟻;anticipate|v.|預期；期盼;anxiety|n.|焦慮；渴望;anxious|adj.|焦慮的；擔憂的;any|adj.|任何的；任一的
-anybody|pron.|任何人;anyhow|adv.|無論如何；總之;anymore|adv.|再也不；不再;anyone|pron.|任何人;anything|pron.|任何事物;anyway|adv.|無論如何；反正;anywhere|adv.|任何地方;apart|adv.|分開地；相距;apartment|n.|公寓套房;apologize|v.|道歉；認錯;apology|n.|道歉；謝罪;appall|v.|使驚駭；使膽寒;apparatus|n.|儀器；設備;apparent|adj.|明顯的；表面上的;appeal|v.|呼籲；有吸引力;appear|v.|出現；顯得;appearance|n.|外貌；出現;appetite|n.|食慾；慾望;applaud|v.|鼓掌；稱讚;applause|n.|掌聲；喝采
-apple|n.|蘋果;appliance|n.|家用電器；器具;applicable|adj.|適用的；合適的;applicant|n.|申請人;application|n.|申請；應用程式;apply|v.|申請；應用;appoint|v.|任命；指定;appointment|n.|預約；任命;appreciate|v.|欣賞；感激;appreciation|n.|欣賞；感激;approach|v.|接近；處理;appropriate|adj.|適當的；恰當的;approval|n.|批准；贊成;approve|v.|批准；贊成;approximate|adj.|大概的；近似的;arbitrary|adj.|任意的；專斷的;architect|n.|建築師;architecture|n.|建築學；建築風格;archive|n.|檔案；檔案館;area|n.|地區；面積
-arena|n.|競技場；舞台;argue|v.|爭論；主張;argument|n.|爭論；論點;arise|v.|出現；產生;arithmetic|n.|算術;arm|n.|手臂；武器;armed|adj.|武裝的;armor|n.|盔甲；裝甲;army|n.|軍隊；大群;around|prep.|在…周圍；大約;arouse|v.|喚起；激起;arrange|v.|安排；整理;arrangement|n.|安排；佈置;array|n.|陣列；大批;arrest|v.|逮捕；阻止;arrival|n.|到達；抵達;arrive|v.|到達；來臨;arrogant|adj.|傲慢的；自大的;arrow|n.|箭；箭頭符號;art|n.|藝術；美術
-article|n.|文章；物品;articulate|v.|清晰地表達;artificial|adj.|人造的；人工的;artist|n.|藝術家；畫家;artistic|adj.|藝術的；有美感的;ascend|v.|上升；攀登;ash|n.|灰燼;ashamed|adj.|感到羞愧的;aside|adv.|在旁邊；除…之外;ask|v.|詢問；請求;asleep|adj.|睡著的;aspect|n.|方面；層面;aspiration|n.|抱負；渴望;aspire|v.|渴望；立志;assassinate|v.|暗殺；行刺;assault|v.|襲擊；攻擊;assemble|v.|集合；組裝;assembly|n.|集會；裝配;assert|v.|斷言；主張;assess|v.|評估；估價
-assessment|n.|評估；評定;asset|n.|資產；優點;assign|v.|指派；分配;assignment|n.|作業；任務;assist|v.|協助；幫助;assistance|n.|協助；援助;assistant|n.|助手；助理;associate|v.|聯想；交往;association|n.|協會；關聯;assume|v.|假設；承擔;assumption|n.|假定；臆斷;assurance|n.|保證；自信;assure|v.|向…保證；使確信;astonish|v.|使驚訝；使震驚;astronaut|n.|太空人；宇航員;astronomy|n.|天文學;athlete|n.|運動員;athletic|adj.|運動的；體格健壯的;atmosphere|n.|大氣；氣氛;atom|n.|原子
-atomic|adj.|原子的；核能的;attach|v.|附上；繫上;attachment|n.|附件；依戀;attack|v.|攻擊；抨擊;attain|v.|達到；獲得;attempt|v.|嘗試；企圖;attend|v.|出席；照料;attendance|n.|出席人數；出席;attendant|n.|服務員；隨從;attention|n.|注意；關注;attitude|n.|態度；看法;attorney|n.|律師；代理人;attract|v.|吸引；引起;attraction|n.|吸引力；景點;attractive|adj.|有吸引力的；迷人的;attribute|v.|把…歸因於;auction|n.|拍賣;audience|n.|觀眾；聽眾;audio|adj.|音頻的；聲音的;audit|v.|審計；旁聽
-auditorium|n.|禮堂；觀眾席;augment|v.|增加；擴大;aunt|n.|阿姨；姑媽;authentic|adj.|真正的；正宗的;author|n.|作者；作家;authority|n.|權威；當局;authorize|v.|授權；批准;auto|n.|汽車;automatic|adj.|自動的；無意識的;automobile|n.|汽車;autonomy|n.|自治；自主權;autumn|n.|秋天；秋季;available|adj.|可用的；有空的;avenue|n.|大街；途徑;average|adj.|平均的；普通的;avert|v.|防止；轉移;aviation|n.|航空；飛行;avoid|v.|避免；避開;await|v.|等待；期待;awake|adj.|醒著的
-award|v.|授予；獎勵;aware|adj.|意識到的；知道的;awareness|n.|意識；認識;away|adv.|離開；在遠處;awesome|adj.|令人驚嘆的；極好的;awful|adj.|糟糕的；可怕的;awkward|adj.|尷尬的；笨拙的;axis|n.|軸；軸線;baby|n.|嬰兒;bachelor|n.|單身漢；學士;back|n.|背部；後面;background|n.|背景；經歷;backup|n.|備份；後援;backward|adv.|向後；倒退;bacteria|n.|細菌;bad|adj.|壞的；嚴重的;badge|n.|徽章；證章;badly|adv.|嚴重地；非常;badminton|n.|羽毛球;bag|n.|袋子；提包
-baggage|n.|行李;bail|n.|保釋金;bake|v.|烘烤；烘焙;balance|v.|平衡；權衡;balcony|n.|陽台；露台;bald|adj.|禿頭的；光禿的;ball|n.|球；舞會;ballet|n.|芭蕾舞;balloon|n.|氣球;ballot|n.|選票；投票;bamboo|n.|竹子;ban|v.|禁止；取締;banana|n.|香蕉;band|n.|樂團；帶子;bandage|n.|繃帶;bang|v.|猛擊；砰地關上;bank|n.|銀行；河岸;bankrupt|adj.|破產的;banner|n.|橫幅；旗幟;banquet|n.|宴會；盛宴
-bar|n.|酒吧；條狀物;barbecue|n.|燒烤；烤肉;barber|n.|理髮師;bare|adj.|赤裸的；僅有的;barely|adv.|幾乎不；勉強;bargain|v.|討價還價；便宜貨;bark|v.|吠叫；樹皮;barn|n.|穀倉；牲口棚;barrel|n.|桶；槍管;ego|n.|自我；自尊;barrier|n.|障礙；屏障;base|n.|基礎；基地;baseball|n.|棒球;basement|n.|地下室;basic|adj.|基本的；基礎的;basin|n.|盆地；臉盆;basis|n.|基礎；根據;basket|n.|籃子；簍;basketball|n.|籃球;bat|n.|球棒；蝙蝠
-batch|n.|一批；一組;bath|n.|沐浴；浴缸;bathe|v.|洗澡；沐浴;bathroom|n.|浴室；洗手間;battery|n.|電池;battle|n.|戰役；爭鬥;bay|n.|海灣;beach|n.|海灘；沙灘;beam|n.|光束；橫樑;bean|n.|豆；菜豆;bear|v.|承受；忍受;beard|n.|鬍鬚;Rhythm|n.|節奏；韻律;beast|n.|野獸；牲畜;beat|v.|擊敗；跳動;beautiful|adj.|美麗的；出色的;beauty|n.|美麗；美人;because|conj.|因為;become|v.|變成；成為;bed|n.|床；河床
-bedroom|n.|臥室;bee|n.|蜜蜂;beef|n.|牛肉;beer|n.|啤酒;before|prep.|在…之前;beg|v.|乞求；懇求;beggar|n.|乞丐;begin|v.|開始；著手;beginning|n.|開端；起點;behalf|n.|代表；利益;behave|v.|表現；舉止端正;behavior|n.|行為；舉止;behind|prep.|在…後面；落後;being|n.|存在；生物;belief|n.|信念；信仰;believe|v.|相信；認為;bell|n.|鐘；鈴;belly|n.|腹部；肚子;belong|v.|屬於；歸屬;beloved|adj.|深愛的；摯愛的
-below|prep.|在…下面;belt|n.|腰帶；地帶;bench|n.|長椅；工作台;bend|v.|彎曲；屈服;beneath|prep.|在…下方;beneficial|adj.|有益的；有利的;benefit|n.|利益；好處;benevolent|adj.|仁慈的；慈善的;berry|n.|漿果;beside|prep.|在…旁邊;besides|adv.|此外；而且;best|adj.|最好的;bet|v.|打賭；敢說;betray|v.|背叛；出賣;better|adj.|更好的;between|prep.|在…之間;beverage|n.|飲料;beware|v.|當心；謹防;beyond|prep.|超越；在…那邊;bias|n.|偏見；偏愛
-bible|n.|聖經；權威書籍;bicycle|n.|自行車；單車;bid|v.|出價；投標;big|adj.|大的；重要的;bike|n.|單車；機車;bill|n.|帳單；法案;billion|n.|十億;bin|n.|垃圾箱；貯藏箱;bind|v.|綁；裝訂;biography|n.|傳記;biological|adj.|生物的；生物學的;biology|n.|生物學;bird|n.|鳥；禽;birth|n.|出生；起源;birthday|n.|生日;biscuit|n.|餅乾;bishop|n.|主教;bit|n.|一點兒；小塊;bite|v.|咬；叮;bitter|adj.|苦的；痛苦的
-bizarre|adj.|奇異的；怪誕的;black|adj.|黑色的;blackboard|n.|黑板;blade|n.|刀片；葉片;blame|v.|責備；歸咎於;blank|adj.|空白的；茫然的;blanket|n.|毛毯；毯子;blast|n.|爆炸；一陣強風;blaze|v.|熊熊燃燒；閃耀;bleed|v.|流血；滲出;blend|v.|混合；交融;bless|v.|祝福；保佑;blessing|n.|祝福；幸事;blind|adj.|盲目的；失明的;blink|v.|眨眼；閃爍;block|v.|阻擋；街區;blonde|adj.|金髮的;blood|n.|血液；血統;bloom|v.|開花；繁榮;blossom|n.|花朵；開花期
-blow|v.|吹；打擊;blue|adj.|藍色的；憂鬱的;blueprint|n.|藍圖；設計圖;blunder|n.|大錯；疏忽;blunt|adj.|鈍的；率直的;blur|v.|使模糊；弄髒;blush|v.|臉紅；羞愧;board|n.|木板；董事會;boast|v.|自誇；以擁有…自豪;boat|n.|小船；艇;body|n.|身體；主體;boil|v.|沸騰；煮沸;bold|adj.|大膽的；粗體的;bolt|n.|螺栓；閃電;bomb|n.|炸彈；轟炸;bond|n.|紐帶；債券;bone|n.|骨頭；骨骼;bonus|n.|獎金；紅利;book|n.|書；預訂;boom|v.|繁榮；發出隆隆聲
-boost|v.|促進；提升;boot|n.|靴子；後車廂;booth|n.|攤位；電話亭;border|n.|邊界；邊緣;bore|v.|使厭煩；鑽孔;bored|adj.|感到無聊的;boring|adj.|無聊的；乏味的;born|adj.|出生的；天生的;borrow|v.|借入；借用;boss|n.|老闆；上司;botany|n.|植物學;both|adj.|兩者的;bother|v.|打擾；費心;bottle|n.|瓶子;bottom|n.|底部；盡頭;bounce|v.|彈起；反彈;bound|adj.|必定的；受約束的;boundary|n.|分界線；邊界;bow|v.|鞠躬；蝴蝶結;bowl|n.|碗；鉢
-box|n.|盒子；箱子;boxing|n.|拳擊運動;boy|n.|男孩；少年;boycott|v.|抵制；拒絕購買;brace|v.|支撐；做好準備;bracket|n.|括號；支架;agility|n.|敏捷；靈活;brain|n.|大腦；智力;brake|n.|煞車；制動器;branch|n.|樹枝；分店;brand|n.|品牌；商標;brass|n.|黃銅；銅管樂器;brave|adj.|勇敢的；無畏的;bravery|n.|勇敢；勇氣;breach|v.|違反；突破;bread|n.|麵包;breadth|n.|寬度；廣度;break|v.|打破；休息;breakdown|n.|故障；崩潰;breakfast|n.|早餐
-breakthrough|n.|突破；重大進展;breast|n.|胸部；乳房;breath|n.|呼吸；氣息;breathe|v.|呼吸；吐露;breed|v.|繁殖；撫養;breeze|n.|微風；輕而易舉的事;brew|v.|沖泡；釀造;bribe|v.|賄賂；收買;brick|n.|磚塊；積木;bride|n.|新娘;bridge|n.|橋樑；紐帶;brief|adj.|簡短的；簡要的;briefcase|n.|公事包;bright|adj.|明亮的；聰明的;brilliant|adj.|傑出的；燦爛的;brim|n.|邊緣；帽簷;bring|v.|帶來；引起;brisk|adj.|輕快的；興隆的;brittle|adj.|易碎的；脆弱的;broad|adj.|寬闊的；廣泛的
-broadcast|v.|廣播；播送;brochure|n.|小冊子；宣傳冊;bronze|n.|青銅；銅牌;brook|n.|小溪;broom|n.|掃帚;brother|n.|兄弟;brow|n.|眉；額頭;brown|adj.|棕色的；褐色的;browse|v.|瀏覽；隨意翻閱;bruise|n.|瘀傷；擦傷;brush|v.|刷；畫筆;brutal|adj.|殘忍的；野蠻的;bubble|n.|氣泡；泡沫;buck|n.|美元；雄鹿;bucket|n.|水桶；鏟斗;bud|n.|芽；花蕾;budget|n.|預算；經費;buffet|n.|自助餐;bug|n.|蟲子；程式錯誤;build|v.|建造；建立
-building|n.|建築物；大樓;bulb|n.|電燈泡；球莖;bulk|n.|大部分；體積;bull|n.|公牛;bullet|n.|子彈;bulletin|n.|公報；新聞簡報;bully|v.|欺凌；威嚇;bump|v.|碰撞；腫塊;bunch|n.|一束；一群;bundle|n.|捆；包;burden|n.|負擔；重擔;bureau|n.|局；辦事處;bureaucracy|n.|官僚體制;burglar|n.|竊賊；破門盜竊者;burn|v.|燃燒；燒傷;burst|v.|爆裂；突然發作;bury|v.|埋葬；隱藏;bus|n.|巴士；公車;bush|n.|灌木叢;business|n.|商業；生意
-busy|adj.|忙碌的；熱鬧的;butcher|n.|屠夫；肉販;butter|n.|牛油；奶油;butterfly|n.|蝴蝶;button|n.|按鈕；鈕扣;buy|v.|購買；相信;buyer|n.|買家；採購員;buzz|v.|發出嗡嗡聲;cab|n.|計程車；駕駛室;cabbage|n.|捲心菜；椰菜;cabin|n.|小木屋；機艙;cabinet|n.|櫥櫃；內閣;cable|n.|電纜；有線電視;cafe|n.|咖啡館；小餐館;cafeteria|n.|自助餐廳;cage|n.|籠子;cake|n.|蛋糕；餅;calcium|n.|鈣;calculate|v.|計算；推算;calculation|n.|計算；估計
-calculator|n.|計算機;calendar|n.|日曆；行事曆;calf|n.|小牛；小腿肚;call|v.|呼叫；打電話;calm|adj.|平靜的；鎮定的;calorie|n.|卡路里；熱量;camel|n.|駱駝;camera|n.|照相機；攝影機;camp|n.|營地；露營;campaign|n.|運動；戰役;campus|n.|大學校園;can|n.|罐頭；能夠;canal|n.|運河；溝渠;cancel|v.|取消；撤銷;cancer|n.|癌症；毒瘤;candidate|n.|候選人；應考者;candle|n.|蠟燭;candy|n.|糖果;cane|n.|手杖；甘蔗;cannon|n.|大砲
-canoe|n.|獨木舟;canteen|n.|食堂；飯堂;canvas|n.|帆布；畫布;cap|n.|便帽；上限;capable|adj.|有能力的；能幹的;capacity|n.|容量；能力;cape|n.|披肩；海角;capital|n.|首都；資本;capitalism|n.|資本主義;capsule|n.|膠囊；太空艙;captain|n.|隊長；船長;caption|n.|圖片說明；字幕;captive|adj.|被俘虜的；被迷住的;capture|v.|捕獲；奪取;car|n.|汽車；車廂;carbon|n.|碳;card|n.|卡片；紙牌;cardboard|n.|硬紙板;care|v.|關心；照顧;career|n.|職業；生涯
-careful|adj.|小心的；仔細的;careless|adj.|粗心的；疏忽的;cargo|n.|船貨；貨物;carpenter|n.|木匠;carpet|n.|地毯;carriage|n.|馬車；客車廂;carrier|n.|運輸公司；帶菌者;carrot|n.|胡蘿蔔;carry|v.|攜帶；搬運;cart|n.|手推車；購物車;cartoon|n.|卡通；漫畫;carve|v.|雕刻；切開;case|n.|情況；案件;cash|n.|現金；兌現;cashier|n.|收銀員;casino|n.|賭場;cast|v.|投擲；選角;castle|n.|城堡;casual|adj.|隨意的；偶然的;casualty|n.|傷亡人員；受害者
-cat|n.|貓;catalog|n.|目錄；型錄;catastrophe|n.|大災難；浩劫;catch|v.|抓住；趕上;category|n.|類別；範疇;cater|v.|迎合；提供飲食;cathedral|n.|大教堂;catholic|adj.|天主教的；廣泛的;cattle|n.|牛群；家畜;cause|v.|導致；原因;caution|n.|謹慎；警告;cautious|adj.|小心的；謹慎的;cave|n.|洞穴；山洞;cavity|n.|腔；蛀牙洞;cease|v.|停止；終止;ceiling|n.|天花板；上限;celebrate|v.|慶祝；歌頌;celebration|n.|慶祝活動；慶典;celebrity|n.|名人；名流;cell|n.|細胞；牢房
-cellar|n.|地窖；酒窖;cement|n.|水泥；鞏固;cemetery|n.|墓地；公墓;censor|v.|審查；刪改;census|n.|人口普查;cent|n.|分（貨幣單位）;center|n.|中心；中央;central|adj.|中心的；主要的;century|n.|世紀；百年;ceramic|adj.|陶瓷的;cereal|n.|穀類早餐；穀物;ceremony|n.|典禮；儀式;certain|adj.|確定的；某一個;certainly|adv.|當然；必定;certainty|n.|確定性；必然的事;certificate|n.|證書；證明書;certify|v.|證明；發證書給;chain|n.|鏈條；連鎖店;chair|n.|椅子；主席;chairman|n.|主席；董事長
-chalk|n.|粉筆;challenge|v.|挑戰；質疑;chamber|n.|議院；房間;champion|n.|冠軍；捍衛者;championship|n.|錦標賽；冠軍地位;chance|n.|機會；可能性;chancellor|n.|總理；大學校長;change|v.|改變；零錢;channel|n.|頻道；海峽;chaos|n.|混亂；無秩序;chaotic|adj.|混亂的；無序的;chapel|n.|小教堂;chapter|n.|章；回;character|n.|性格；角色;characteristic|n.|特徵；特色;characterize|v.|以…為特徵；描繪;charge|v.|收費；充電;charity|n.|慈善機構；仁慈;charm|n.|魅力；吸引;charming|adj.|迷人的；有魅力的
-chart|n.|圖表；排行榜;charter|n.|憲章；包租;chase|v.|追逐；追求;chat|v.|聊天；閒談;cheap|adj.|便宜的；小氣的;cheat|v.|作弊；欺騙;check|v.|檢查；支票;cheek|n.|臉頰；面頰;cheer|v.|歡呼；振奮;cheerful|adj.|快樂的；開朗的;cheese|n.|芝士；乳酪;chef|n.|主廚；廚師;chemical|adj.|化學的；化學品;chemist|n.|化學家；藥劑師;chemistry|n.|化學;cheque|n.|支票;cherish|v.|珍愛；懷抱;cherry|n.|櫻桃;chess|n.|國際象棋;chest|n.|胸膛；大箱子
-chew|v.|咀嚼；深思;chicken|n.|雞；雞肉;chief|adj.|主要的；首領;child|n.|兒童；小孩;childhood|n.|童年；幼年;chill|v.|使變冷；寒意;chilly|adj.|寒冷的；冷淡的;chimney|n.|煙囪;chin|n.|下巴;china|n.|瓷器;chip|n.|薯片；晶片;chocolate|n.|朱古力；巧克力;choice|n.|選擇；精選品;choir|n.|合唱團；唱詩班;choke|v.|窒息；哽咽;choose|v.|選擇；決定;chop|v.|砍；切碎;chord|n.|和弦；心弦;chore|n.|家務雜事;chorus|n.|合唱；副歌
-chronic|adj.|慢性的；長期的;chunk|n.|大塊；相當大的部分;church|n.|教堂；教會;cigar|n.|雪茄;cigarette|n.|香煙;cinema|n.|電影院；電影;circle|n.|圓圈；圈子;circuit|n.|電路；巡迴;circular|adj.|圓形的；循環的;circulate|v.|循環；流傳;circulation|n.|血液循環；發行量;circumstance|n.|環境；情況;circus|n.|馬戲團;cite|v.|引用；傳喚;citizen|n.|公民；市民;citizenship|n.|公民身份；國籍;city|n.|城市；都市;civic|adj.|公民的；市政的;civil|adj.|公民的；文明的;civilian|n.|平民；百姓
-civilization|n.|文明；文化;civilize|v.|使文明；教化;claim|v.|聲稱；索賠;clamp|v.|夾緊；鉗住;clan|n.|宗族；部落;clap|v.|拍手；鼓掌;clarify|v.|澄清；闡明;clarity|n.|清晰；清楚;clash|v.|衝突；撞擊聲;clasp|v.|扣緊；緊握;class|n.|班級；階級;classic|adj.|經典的；典範;classical|adj.|古典的；傳統的;classification|n.|分類；分級;classify|v.|分類；歸類;classmate|n.|同班同學;classroom|n.|課室；教室;clause|n.|條款；子句;claw|n.|爪；鉗;clay|n.|黏土；陶土
-clean|adj.|乾淨的；打掃;clear|adj.|清晰的；清除;clearance|n.|清理；許可;clearly|adv.|清楚地；無疑地;clergy|n.|神職人員;clerk|n.|職員；店員;clever|adj.|聰明的；機靈的;click|v.|點擊；發出咔噠聲;client|n.|客戶；委託人;cliff|n.|懸崖；峭壁;climate|n.|氣候；風氣;climax|n.|高潮；頂點;climb|v.|攀登；爬升;cling|v.|緊抓；依附;clinic|n.|診所；門診部;clinical|adj.|臨床的；冷靜客觀的;clip|v.|夾住；修剪;cloak|n.|斗篷；掩護;clock|n.|時鐘;clockwise|adv.|順時針方向地
-clone|v.|複製；無性繁殖;close|v.|關閉；親密的;closet|n.|壁櫥；衣帽間;closure|n.|關閉；結束;cloth|n.|布料；織物;clothe|v.|給…穿衣;clothes|n.|衣服；服裝;clothing|n.|服裝；衣著;cloud|n.|雲；陰影;cloudy|adj.|多雲的；陰天的;clown|n.|小丑;club|n.|俱樂部；球桿;clue|n.|線索；提示;clumsy|adj.|笨拙的；不靈活的;cluster|n.|簇；群;clutch|v.|緊握；離合器;coach|n.|教練；長途巴士;coal|n.|煤；煤塊;coalition|n.|聯盟；聯合政府;coarse|adj.|粗糙的；粗俗的
-coast|n.|海岸；海濱;coastal|adj.|沿海的；海岸的;coat|n.|外套；塗層;cocktail|n.|雞尾酒;code|n.|代碼；法典;coffee|n.|咖啡;cognitive|adj.|認知的；認識的;coherent|adj.|連貫的；條理清楚的;cohesion|n.|凝聚力；團結;coil|v.|盤繞；線圈;coin|n.|硬幣；創造新詞;coincide|v.|同時發生；一致;coincidence|n.|巧合；同時發生;cold|adj.|寒冷的；傷風;collaborate|v.|合作；協作;collaboration|n.|合作；通敵;collapse|v.|倒塌；崩潰;collar|n.|衣領；項圈;colleague|n.|同事；同僚;collect|v.|收集；領取
-collection|n.|收藏品；收集;collective|adj.|集體的；共同的;collector|n.|收藏家；收稅員;college|n.|學院；大學;collide|v.|碰撞；衝突;collision|n.|碰撞；衝突;colonial|adj.|殖民地的;colony|n.|殖民地；群落;color|n.|顏色；色彩;colorful|adj.|多姿多彩的;column|n.|專欄；圓柱;columnist|n.|專欄作家;coma|n.|昏迷狀態;comb|n.|梳子；梳理;combat|v.|戰鬥；打擊;combination|n.|結合；組合;combine|v.|結合；兼備;come|v.|來；到達;comedy|n.|喜劇;comet|n.|彗星
-comfort|n.|安慰；舒適;comfortable|adj.|舒適的；自在的;comic|adj.|滑稽的；連環畫;command|v.|命令；指揮;commander|n.|指揮官；司令官;commemorate|v.|紀念；慶祝;commence|v.|開始；著手;commend|v.|稱讚；推薦;comment|v.|評論；意見;commentary|n.|實況報導；評論;commerce|n.|商業；貿易;commercial|adj.|商業的；廣告;commission|n.|委員會；佣金;commit|v.|犯(錯)；承諾;commitment|n.|承諾；奉獻;committee|n.|委員會;commodity|n.|商品；日用品;common|adj.|常見的；共同的;commonly|adv.|通常；普遍地;commonwealth|n.|聯邦；共和國
-communicate|v.|溝通；傳達;communication|n.|溝通；通訊;communism|n.|共產主義;communist|n.|共產主義者;community|n.|社區；群體;commute|v.|通勤；減刑;compact|adj.|緊湊的；小巧的;companion|n.|同伴；伴侶;company|n.|公司；陪伴;comparable|adj.|可比較的；比得上的;comparative|adj.|比較的；相當的;compare|v.|比較；對照;comparison|n.|比較；比喻;compartment|n.|分隔間；車廂隔間;compass|n.|指南針；圓規;compassion|n.|同情；憐憫;compatible|adj.|相容的；合得來的;compel|v.|強迫；迫使;compensate|v.|補償；賠償;compensation|n.|賠償金；補償
-compete|v.|競爭；比賽;competence|n.|能力；勝任;competent|adj.|有能力的；勝任的;competition|n.|競爭；比賽;competitive|adj.|競爭的；好勝的;competitor|n.|競爭對手；參賽者;compile|v.|編纂；匯編;complain|v.|抱怨；投訴;complaint|n.|投訴；抱怨;complement|v.|補充；補足;complete|adj.|完整的；完成;completely|adv.|完全地；徹底地;completion|n.|完成；結束;complex|adj.|複雜的；綜合大樓;complexity|n.|複雜性；錯綜複雜;compliance|n.|遵守；服從;complicate|v.|使複雜化;complicated|adj.|複雜難懂的;iment|n.|讚美；恭維;comply|v.|遵從；服從
-component|n.|組件；成分;compose|v.|創作；由…組成;composer|n.|作曲家;composition|n.|作文；作品;compound|n.|化合物；複合詞;comprehend|v.|理解；領悟;comprehension|n.|理解力；閱讀理解;comprehensive|adj.|全面的；綜合的;compress|v.|壓縮；壓緊;comprise|v.|包含；由…組成;compromise|v.|妥協；折衷;compulsory|adj.|強制性的；必修的;compute|v.|計算；估算;computer|n.|電腦；計算機;comrade|n.|同志；戰友;conceal|v.|隱藏；隱瞞;concede|v.|承認；退讓;conceit|n.|自負；狂妄;conceive|v.|構想；懷孕;concentrate|v.|專注；濃縮
-concentration|n.|專注；濃度;concept|n.|概念；觀念;conception|n.|構想；理解;concern|v.|涉及；擔憂;concerned|adj.|擔心的；有關的;concert|n.|音樂會；演奏會;concession|n.|讓步；特許權;concise|adj.|簡明扼要的;conclude|v.|推斷出；結束;conclusion|n.|結論；結局;concrete|adj.|具體的；混凝土;condemn|v.|譴責；判刑;condense|v.|凝結；精簡;condition|n.|條件；狀況;conditional|adj.|有條件的;conduct|v.|進行；表現;conductor|n.|樂隊指揮；列車長;cone|n.|圓錐體；甜筒;confer|v.|商議；授予;conference|n.|會議；研討會
-confess|v.|坦白；承認;confession|n.|供認；告解;confidence|n.|信心；信任;confident|adj.|自信的；確信的;confidential|adj.|機密的；保密的;configuration|n.|配置；結構;confine|v.|限制；禁閉;confirm|v.|確認；證實;confirmation|n.|確認；證實;conflict|n.|衝突；爭執;conform|v.|遵守；順應;confront|v.|面對；對抗;confrontation|n.|對抗；對質;confuse|v.|使困惑；混淆;confusion|n.|混亂；困惑;congratulate|v.|祝賀；恭喜;congratulation|n.|祝賀；賀詞;congregation|n.|會眾；集會;congress|n.|國會；代表大會;conjunction|n.|連接詞；結合
-connect|v.|連接；聯繫;connection|n.|連接；關係;conquer|v.|征服；克服;conquest|n.|征服；戰利品;conscience|n.|良心；良知;conscious|adj.|有意識的；察覺到的;consciousness|n.|意識；知覺;consecutive|adj.|連續不斷的;consensus|n.|共識；一致意見;consent|v.|同意；准許;consequence|n.|結果；後果;consequent|adj.|隨之發生的;conservation|n.|保育；保護;conservative|adj.|保守的；守舊的;conserve|v.|節約；保護;consider|v.|考慮；認為;considerable|adj.|相當大的；可觀的;considerate|adj.|體貼的；周到的;consideration|n.|考慮；體諒;consist|v.|由…組成；在於
-consistent|adj.|一致的；始終如一的;console|v.|安慰；控制台;consolidate|v.|鞏固；合併;conspiracy|n.|陰謀；共謀;constant|adj.|持續的；恆定的;constitute|v.|構成；組成;constitution|n.|憲法；體格;constrain|v.|限制；強迫;constraint|n.|限制；約束;construct|v.|建造；構建;construction|n.|建築；施工;constructive|adj.|有建設性的;consult|v.|諮詢；查閱;consultant|n.|顧問；會診醫生;consultation|n.|諮詢；磋商;consume|v.|消耗；消費;consumer|n.|消費者；用戶;consumption|n.|消費；消耗量;contact|v.|聯繫；接觸;contain|v.|包含；容納
-container|n.|容器；貨櫃;contaminate|v.|污染；弄髒;contemplate|v.|沉思；盤算;contemporary|adj.|當代的；同時期的;contempt|n.|輕視；藐視;contend|v.|競爭；主張;content|n.|內容；滿足的;contest|n.|比賽；爭奪;context|n.|背景；上下文;continent|n.|大陸；洲;continual|adj.|頻繁的；再三的;continue|v.|繼續；延續;continuous|adj.|連續不斷的;contract|n.|合約；收縮;contradict|v.|反駁；與…矛盾;contradiction|n.|矛盾；反駁;contrary|adj.|相反的；對立面;contrast|v.|對比；對照;contribute|v.|貢獻；捐助;contribution|n.|貢獻；捐款
-controversial|adj.|有爭議的;controversy|n.|爭議；爭論;convenience|n.|便利；方便;convenient|adj.|方便的；便利的;convention|n.|慣例；大型會議;conventional|adj.|傳統的；常規的;conversation|n.|對話；交談;converse|v.|交談；相反的;convert|v.|轉換；改變信仰;convey|v.|傳達；運送;convict|v.|宣判有罪；囚犯;conviction|n.|定罪；堅定信念;convince|v.|說服；使確信;convincing|adj.|有說服力的;cook|v.|烹飪；廚師;cookie|n.|曲奇餅;cool|adj.|涼爽的；冷靜的;cooperate|v.|合作；配合;cooperation|n.|合作；協作;cooperative|adj.|合作的；合作社
-coordinate|v.|協調；座標;cop|n.|警察;cope|v.|應付；處理;copper|n.|銅；銅幣;copy|v.|複製；副本;copyright|n.|版權；著作權;cord|n.|細繩；電線;cordial|adj.|熱誠的；衷心的;core|n.|核心；果核;corn|n.|玉米；穀物;corner|n.|角落；轉角;corporate|adj.|企業的；法人的;corporation|n.|大公司；企業;correct|adj.|正確的；批改;correction|n.|修正；改正;correlate|v.|相互關聯;correspond|v.|符合；通信;correspondence|n.|通信；一致;correspondent|n.|特派記者；通信者;corridor|n.|走廊；通道
-corrupt|adj.|腐敗的；貪污的;corruption|n.|貪污；腐敗;cosmic|adj.|宇宙的;cost|v.|花費；成本;costly|adj.|昂貴的；代價高的;costume|n.|戲服；服裝;cozy|adj.|溫暖舒適的;cottage|n.|村舍；小屋;cotton|n.|棉花；棉布;couch|n.|長沙發;cough|v.|咳嗽;council|n.|議會；委員會;counsel|v.|忠告；法律顧問;counselor|n.|輔導員；顧問;count|v.|計算；重要;counter|n.|櫃檯；反擊;counterpart|n.|對應的人或物;countless|adj.|無數的；數不清的;country|n.|國家；鄉村;countryside|n.|農村；鄉下
-county|n.|郡；縣;couple|n.|一對；夫妻;courage|n.|勇氣；膽量;courageous|adj.|勇敢的；無畏的;course|n.|課程；航向;court|n.|法院；球場;courtesy|n.|禮貌；殷勤;courtyard|n.|庭院；院子;cousin|n.|堂(或表)兄弟姊妹;cover|v.|覆蓋；報導;coverage|n.|新聞報導；覆蓋範圍;cow|n.|母牛；奶牛;coward|n.|懦夫；膽小鬼;crab|n.|螃蟹;crack|v.|破裂；裂縫;cradle|n.|搖籃；發源地;craft|n.|工藝；船隻;cram|v.|塞滿；臨時抱佛腳;crane|n.|起重機；鶴;crash|v.|墜毀；撞擊
-crate|n.|板條箱；木箱;crave|v.|渴望；熱望;crawl|v.|爬行；緩慢行進;crazy|adj.|瘋狂的；著迷的;cream|n.|忌廉；乳霜;create|v.|創造；建立;creation|n.|創造；作品;creative|adj.|有創意的；創造性的;creativity|n.|創造力；創意;creator|n.|創造者；創作者;creature|n.|生物；動物;credential|n.|資格證書；憑證;credible|adj.|可信的；可靠的;credit|n.|信用；學分;creep|v.|躡手躡腳地走；蔓延;crew|n.|全體船員；工作團隊;cricket|n.|板球；蟋蟀;crime|n.|犯罪；罪行;criminal|n.|罪犯；刑事的;cripple|v.|使殘廢；嚴重削弱
-crisis|n.|危機；緊要關頭;crisp|adj.|脆的；清新的;criterion|n.|標準；準則;critic|n.|評論家；批評者;critical|adj.|批判性的；關鍵的;criticism|n.|批評；評論;criticize|v.|批評；指責;crop|n.|農作物；收成;cross|v.|穿越；十字架;crossing|n.|十字路口；斑馬線;crouch|v.|蹲下；蜷縮;crow|n.|烏鴉；啼叫;crowd|n.|人群；擠滿;crowded|adj.|擁擠的;crown|n.|王冠；加冕;crucial|adj.|至關重要的;crude|adj.|粗糙的；天然的;cruel|adj.|殘酷的；殘忍的;cruelty|n.|殘酷；殘暴行為;cruise|n.|乘船巡遊；郵輪
-crumb|n.|麵包屑；少許;crumble|v.|粉碎；崩潰;crush|v.|壓碎；迷戀對象;crust|n.|麵包皮；地殼;cry|v.|哭泣；呼喊;crystal|n.|水晶；結晶體;cube|n.|立方體；方塊;cubic|adj.|立方的;cucumber|n.|黃瓜；青瓜;cue|n.|提示；球桿;cuisine|n.|菜餚；烹飪法;cultivate|v.|耕作；培養;cultural|adj.|文化的；教養的;culture|n.|文化；修養;cumulative|adj.|累積的；漸增的;cunning|adj.|狡猾的；精巧的;cup|n.|杯子；獎盃;cupboard|n.|碗櫃；櫥櫃;curb|v.|抑制；路緣;cure|v.|治癒；療法
-curiosity|n.|好奇心；珍品;curious|adj.|好奇的；奇特的;curl|v.|捲曲；捲髮;currency|n.|貨幣；流通;current|adj.|當前的；水流;curriculum|n.|全部課程;curse|v.|詛咒；咒罵;curtain|n.|窗簾；幕布;curve|n.|曲線；彎曲;cushion|n.|靠墊；緩衝;custody|n.|撫養權；拘留;custom|n.|習俗；海關;customary|adj.|習慣上的；慣常的;customer|n.|顧客；客戶;cut|v.|切；削減;cute|adj.|可愛的；聰明的;cycle|n.|循環；單車;cynical|adj.|憤世嫉俗的;dad|n.|爸爸;daily|adj.|每日的；日常的
-dairy|n.|乳製品；牛奶場;dam|n.|水壩；堤坝;damage|v.|損害；賠償金;damp|adj.|潮濕的；微濕的;dance|v.|跳舞；舞蹈;dancer|n.|舞蹈演員;danger|n.|危險；威脅;dangerous|adj.|危險的;dare|v.|敢於；挑戰;dark|adj.|黑暗的；深色的;darken|v.|變暗；使憂鬱;darkness|n.|黑暗；漆黑;darling|n.|親愛的人;dart|n.|飛鏢；猛衝;dash|v.|猛衝；破折號;data|n.|數據；資料;database|n.|資料庫；數據庫;date|n.|日期；約會;daughter|n.|女兒;dawn|n.|黎明；開端
-day|n.|日子；白天;daylight|n.|日光；白晝;dazzle|v.|使目眩；使讚嘆;dead|adj.|死的；無生氣的;deadline|n.|截止期限;deadly|adj.|致命的；極度的;deaf|adj.|聾的；不願聽的;deal|v.|處理；交易;dealer|n.|經銷商；商人;dean|n.|學院院長；系主任;dear|adj.|親愛的；昂貴的;death|n.|死亡；毀滅;debate|v.|辯論；爭論;debris|n.|碎片；殘骸;debt|n.|債務；借款;debut|n.|首次亮相；出道;decade|n.|十年;decay|v.|腐爛；衰退;deceive|v.|欺騙；蒙蔽;decent|adj.|得體的；像樣的
-deception|n.|欺騙；詭計;decide|v.|決定；下決心;decimal|adj.|十進制的；小數;decision|n.|決定；果斷;decisive|adj.|決定性的；果斷的;deck|n.|甲板；一副牌;declaration|n.|宣言；申報;declare|v.|宣佈；聲明;decline|v.|下降；婉拒;decorate|v.|裝飾；裝修;decoration|n.|裝飾品；裝潢;decrease|v.|減少；降低;decree|n.|法令；政令;dedicate|v.|奉獻；致力於;dedication|n.|奉獻；專心致志;deduce|v.|推論；演繹;deduct|v.|扣除；減去;deed|n.|行為；契約;deem|v.|認為；視為;deep|adj.|深的；深沉的
-deepen|v.|加深；強化;deer|n.|鹿;default|n.|違約；預設值;defeat|v.|擊敗；挫敗;defect|n.|缺點；瑕疵;defend|v.|防守；辯護;defendant|n.|被告;defense|n.|防禦；辯護;defensive|adj.|防禦性的；戒備的;deficiency|n.|缺乏；不足;deficit|n.|赤字；逆差;define|v.|定義；界定;definite|adj.|明確的；肯定的;definitely|adv.|肯定地；絕對;definition|n.|定義；清晰度;defy|v.|違抗；蔑視;degenerate|v.|退化；墮落;degrade|v.|貶低；降解;degree|n.|程度；學位;delay|v.|延遲；耽擱
-delegate|n.|代表；委派;delete|v.|刪除；擦掉;deliberate|adj.|故意的；深思熟慮的;delicate|adj.|精緻的；脆弱的;delicious|adj.|美味的；可口的;delight|n.|高興；使欣喜;delightful|adj.|令人愉快的;deliver|v.|遞送；發表;delivery|n.|運送；分娩;demand|v.|強烈要求；需求;democracy|n.|民主；民主制度;democratic|adj.|民主的;demolish|v.|拆除；推翻;demonstrate|v.|證明；示威;demonstration|n.|示範；遊行示威;denial|n.|否認；拒絕;denote|v.|表示；意味著;denounce|v.|公開指責；譴責;dense|adj.|密集的；濃厚的;density|n.|密度；濃度
-dental|adj.|牙齒的；牙科的;dentist|n.|牙醫;deny|v.|否認；拒絕給予;depart|v.|離開；起程;departure|n.|離開；出發;depend|v.|取決於；依賴;dependent|adj.|依賴的；取決於…的;depict|v.|描繪；描寫;deplete|v.|耗盡；使枯竭;deploy|v.|部署；調動;deposit|v.|存入；押金;depress|v.|使沮喪；使蕭條;depression|n.|抑鬱症；經濟蕭條;deprive|v.|剝奪；使喪失;depth|n.|深度；深處;deputy|n.|副手；代理人;derive|v.|源於；得自;descend|v.|下降；遺傳;descendant|n.|後代；子孫;descent|n.|下降；血統
-describe|v.|描述；形容;description|n.|描述；說明書;desert|n.|沙漠；拋棄;deserve|v.|應得；值得;design|v.|設計；圖案;designate|v.|指定；指派;designer|n.|設計師;desirable|adj.|令人嚮往的；可取的;desire|v.|渴望；願望;desk|n.|書桌；辦公桌;desolate|adj.|荒涼的；孤寂的;despair|n.|絕望;desperate|adj.|絕望的；不顧一切的;despise|v.|鄙視；看不起;despite|prep.|儘管；不管;dessert|n.|甜品；餐後甜點;destination|n.|目的地；終點;destiny|n.|命運；天命;destroy|v.|摧毀；破壞;destruction|n.|破壞；毀滅
-destructive|adj.|破壞性的;detach|v.|拆開；使分離;detail|n.|細節；詳情;detailed|adj.|詳細的；詳盡的;detain|v.|拘留；耽擱;detect|v.|偵測；察覺;detective|n.|偵探;detector|n.|探測器;deter|v.|威懾；阻止;deteriorate|v.|惡化；變壞;determination|n.|決心；果斷;determine|v.|決定；查明;determined|adj.|堅決的；下定決心的;detest|v.|厭惡；痛恨;devastate|v.|摧毀；使極度震驚;develop|v.|發展；研發;development|n.|發展；開發;deviate|v.|偏離；背離;device|n.|裝置；設備;devil|n.|魔鬼；惡魔
-devise|v.|設計；想出;devote|v.|奉獻；致力於;devotion|n.|奉獻；忠誠;devour|v.|狼吞虎嚥；吞噬;diagnose|v.|診斷；判斷;diagnosis|n.|診斷；調查結果;diagram|n.|圖解；示意圖;dial|v.|撥號；刻度盤;dialect|n.|方言；土語;dialogue|n.|對話；對白;diameter|n.|直徑;diamond|n.|鑽石；菱形;diary|n.|日記；記事簿;dictate|v.|口述；命令;dictator|n.|獨裁者;dictionary|n.|字典；詞典;die|v.|死亡；消失;diet|n.|日常飲食；節食;differ|v.|不同；意見相左;difference|n.|差異；差別
-different|adj.|不同的；各種的;differentiate|v.|區分；區別;difficult|adj.|困難的；不易相處的;difficulty|n.|困難；難題;diffuse|v.|擴散；傳播;dig|v.|挖掘；探究;digest|v.|消化；領會;digital|adj.|數碼的；數字的;dignity|n.|尊嚴；莊嚴;dilemma|n.|進退兩難；困境;diligent|adj.|勤奮的；用功的;dilute|v.|稀釋；沖淡;dim|adj.|昏暗的；渺茫的;dimension|n.|維度；尺寸;diminish|v.|減少；削弱;dine|v.|進餐；用正餐;dinner|n.|晚餐；正餐;dinosaur|n.|恐龍;dip|v.|浸；蘸;diploma|n.|畢業文憑；證書
-diplomat|n.|外交官;diplomatic|adj.|外交的；圓滑的;direct|adj.|直接的；指導;direction|n.|方向；指示;directly|adv.|直接地；立即;director|n.|導演；主管;directory|n.|名錄；電話簿;dirt|n.|污垢；泥土;dirty|adj.|骯髒的；卑鄙的;disability|n.|殘疾；無能為力;disable|v.|使殘障；停用;disadvantage|n.|缺點；不利條件;disagree|v.|不同意；不一致;disagreement|n.|分歧；爭執;disappear|v.|消失；失蹤;disappearance|n.|消失；不見;disappoint|v.|使失望;disappointed|adj.|感到失望的;disappointment|n.|失望；沮喪;disapprove|v.|不贊成；反對
-disaster|n.|災難；禍害;disastrous|adj.|災難性的；慘重的;discard|v.|丟棄；拋棄;discern|v.|辨別；看出;discharge|v.|排放；獲准離開;disciple|n.|門徒；信徒;discipline|n.|紀律；學科;disclose|v.|揭露；公開;disclosure|n.|揭發；披露;disco|n.|迪斯可舞廳;discomfort|n.|不適；不安;disconnect|v.|斷開；切斷電源;discontent|n.|不滿；不平;discount|n.|折扣；忽視;discourage|v.|使氣餒；勸阻;discourse|n.|論述；語篇;discover|v.|發現；發覺;discovery|n.|發現；被發現的事物;discreet|adj.|言行謹慎的;discrepancy|n.|差異；不符
-discrete|adj.|分離的；不相關聯的;discretion|n.|自行決定權；謹慎;discriminate|v.|歧視；區別;discrimination|n.|歧視；辨別力;discuss|v.|討論；商議;discussion|n.|討論；談論;disease|n.|疾病；弊病;disgrace|n.|恥辱；丟臉;disguise|v.|偽裝；假扮;disgust|n.|厭惡；反感;dish|n.|盤子；菜餚;dishonest|adj.|不誠實的；欺詐的;disk|n.|磁碟；圓盤;dislike|v.|不喜歡；厭惡;dismantle|v.|拆卸；廢除;dismay|n.|驚愕；氣餒;dismiss|v.|解散；解僱;disorder|n.|混亂；失調症;dispatch|v.|派遣；發送;disperse|v.|分散；驅散
-`;
+// 1. 中學詞庫字串（以分號切分，避免複製產生的換行語法錯誤）
+const RAW_VOCAB = "abandon|v.|放棄;ability|n.|能力;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;accelerate|v.|加速;accept|v.|接受;access|n.|通道;accessible|adj.|可使用的;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|控告;achieve|v.|達到;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;advocate|v.|提倡;affect|v.|影響;aggressive|adj.|積極好鬥的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;ambition|n.|野心;amend|v.|修訂;analyze|v.|分析;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|欣賞;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;articulate|v.|清晰表達;artificial|adj.|人工的;ascend|v.|上升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;authorize|v.|授權;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;blend|v.|混合;boost|v.|提升;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breach|v.|破壞;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡短的;brilliant|adj.|傑出的;broadcast|v.|廣播;brutal|adj.|殘忍的;calculate|v.|計算;campaign|n.|運動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|類別;cease|v.|終止;celebrate|v.|慶祝;challenge|v.|挑戰;cherish|v.|珍愛;chronic|adj.|慢性的;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;climax|n.|高潮;cling|v.|緊抓;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;commence|v.|開始;commend|v.|稱讚;commit|v.|承諾;communicate|v.|溝通;compare|v.|比較;compassion|n.|同情;compatible|adj.|相容的;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;compile|v.|編纂;complain|v.|抱怨;comply|v.|遵從;compose|v.|創作;comprehend|v.|理解;comprehensive|adj.|全面的;compromise|v.|妥協;compulsory|adj.|強制的;conceal|v.|隱瞞;concede|v.|讓步;conceive|v.|構想;concentrate|v.|專注;concept|n.|概念;conclude|v.|得出結論;condemn|v.|譴責;conduct|v.|執行;confess|v.|坦白;confident|adj.|自信的;confine|v.|限制;confirm|v.|確認;conflict|n.|衝突;conform|v.|遵從;confront|v.|面對;confuse|v.|使困惑;congratulate|v.|祝賀;connect|v.|連接;conquer|v.|征服;conscience|n.|良心;conscious|adj.|有意識的;consent|v.|同意;consequence|n.|後果;conserve|v.|節省;considerable|adj.|相當大的;consistent|adj.|始終如一的;consolidate|v.|鞏固;constant|adj.|恆定的;constitute|v.|構成;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contain|v.|包含;contaminate|v.|污染;contemplate|v.|沉思;contemporary|adj.|當代的;contend|v.|競爭;continue|v.|繼續;contract|n.|合約;contradict|v.|反駁;contribute|v.|貢獻;controversial|adj.|有爭議的;convenient|adj.|便利的;conventional|adj.|傳統的;convert|v.|轉換;convey|v.|傳達;convince|v.|說服;cooperate|v.|合作;coordinate|v.|協調;cope|v.|應對;correspond|v.|符合;corrupt|adj.|貪污的;courageous|adj.|勇敢的;crave|v.|渴望;create|v.|創造;credible|adj.|可信的;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;decay|v.|腐爛;deceive|v.|欺騙;declare|v.|宣佈;decline|v.|下降婉拒;decorate|v.|裝飾;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防衛;define|v.|定義;delay|v.|延遲;deliberate|adj.|故意的;delicate|adj.|精緻脆弱的;deliver|v.|遞送;demand|v.|強烈要求;demolish|v.|拆除;demonstrate|v.|示範證明;denounce|v.|譴責;deny|v.|否認;depart|v.|啟程;depend|v.|依賴;depict|v.|描繪;deplete|v.|耗盡;deploy|v.|部署;deposit|v.|存放;depress|v.|使沮喪;deprive|v.|剝奪;derive|v.|源於;descend|v.|下降;describe|v.|描述;deserve|v.|應得;designate|v.|指定;despair|n.|絕望;desperate|adj.|不顧一切的;destroy|v.|摧毀;detach|v.|拆卸;detect|v.|偵測;deter|v.|阻止;deteriorate|v.|惡化;determine|v.|查明決定;devastate|v.|摧毀;develop|v.|發展;deviate|v.|偏離;devise|v.|想出;devote|v.|致力於;diagnose|v.|診斷;differ|v.|不同;differentiate|v.|區分;diffuse|v.|傳播;digest|v.|消化;diminish|v.|減少;discard|v.|丟棄;discern|v.|辨識;discharge|v.|釋放;disclose|v.|揭露;discourage|v.|使氣餒;discover|v.|發現;discriminate|v.|歧視;discuss|v.|討論;dismantle|v.|拆卸;dismiss|v.|解散;disperse|v.|分散;display|v.|展示;dispose|v.|處理;dispute|v.|爭執;disrupt|v.|擾亂;dissolve|v.|溶解;distinguish|v.|辨別;distort|v.|扭曲;distract|v.|分心;distribute|v.|分配;disturb|v.|打擾;divert|v.|轉向;divide|v.|分開;dominate|v.|支配;donate|v.|捐贈;drain|v.|排出;duplicate|v.|複製;echo|v.|附和;elaborate|v.|詳述;elevate|v.|提升;eliminate|v.|消滅;embody|v.|體現;embrace|v.|欣然接受;emerge|v.|顯露;emphasize|v.|強調;enable|v.|使能夠;encounter|v.|遭遇;encourage|v.|鼓勵;endanger|v.|危及;endorse|v.|認可;endure|v.|忍耐;enforce|v.|執行;engage|v.|從事;enhance|v.|加強;enlarge|v.|擴大;enlighten|v.|啟發;enrich|v.|充實;ensure|v.|確保;entertain|v.|招待;equip|v.|配備;eradicate|v.|根除;erode|v.|侵蝕;erupt|v.|爆發;escalate|v.|升級;escape|v.|逃脫;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;evoke|v.|喚起;evolve|v.|進化;exaggerate|v.|誇大;exceed|v.|超越;excel|v.|擅長;exclude|v.|排除;execute|v.|執行;exert|v.|施加;exhaust|v.|耗盡;exhibit|v.|展覽;expand|v.|擴展;expect|v.|期待;explain|v.|解釋;exploit|v.|利用;explore|v.|探索;expose|v.|揭發;express|v.|表達;extend|v.|延伸;extinguish|v.|撲滅;extract|v.|提煉;facilitate|v.|促進;fade|v.|褪色;flourish|v.|繁榮;fluctuate|v.|波動;focus|v.|專注;forecast|v.|預測;foresee|v.|預見;formulate|v.|構想規劃;foster|v.|培養;fulfill|v.|履行;function|v.|運作;generate|v.|產生;govern|v.|統治;guarantee|v.|保證;halt|v.|停止;handle|v.|處理;harmonize|v.|協調;hesitate|v.|猶豫;highlight|v.|強調;hinder|v.|妨礙;identify|v.|辨認;ignite|v.|激起;ignore|v.|忽視;illuminate|v.|照亮闡明;illustrate|v.|說明;imitate|v.|模仿;immerse|v.|沉浸;impact|v.|衝擊;implement|v.|實施;imply|v.|暗示;impose|v.|強加;impress|v.|使印象深刻;improve|v.|改善;incline|v.|傾向;incorporate|v.|合併吸收;indicate|v.|顯示;induce|v.|導致;infect|v.|感染;infer|v.|推論;influence|v.|影響;inform|v.|通知;inhibit|v.|抑制;initiate|v.|發起;innovate|v.|創新;inquire|v.|詢問;inspect|v.|檢查;inspire|v.|鼓舞;install|v.|安裝;instruct|v.|指導;integrate|v.|融合;intensify|v.|加劇;interact|v.|互動;interpret|v.|詮釋;interrupt|v.|打斷;intervene|v.|干預;intimidate|v.|威嚇;intrigue|v.|激起好奇;introduce|v.|引進;invade|v.|侵略;investigate|v.|調查;isolate|v.|孤立;justify|v.|證明合理;launch|v.|發動;legislate|v.|立法;liberate|v.|解放;locate|v.|座落於;magnify|v.|放大;maintain|v.|維持;manipulate|v.|操縱;mature|v.|成熟;mediate|v.|調解;memorize|v.|熟記;migrate|v.|遷徙;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監控;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|協商;nominate|v.|提名;notify|v.|通報;nurture|v.|培育;oblige|v.|迫使;observe|v.|觀察;obtain|v.|獲得;occupy|v.|佔據;occur|v.|發生;operate|v.|操作;oppose|v.|反對;opt|v.|選擇;organize|v.|籌辦;originate|v.|起源;outperform|v.|勝過;overcome|v.|克服;overlook|v.|忽略;oversee|v.|監督;participate|v.|參與;perceive|v.|感知;perform|v.|執行;persist|v.|堅持;persuade|v.|說服;pioneer|v.|開拓;predict|v.|預測;prohibit|v.|禁止;promote|v.|推廣;pursue|v.|追求;qualify|v.|使合格;reassure|v.|使放心;reconcile|v.|和解;recruit|v.|招聘;refine|v.|改進;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|舒緩;remedy|v.|補救;renovate|v.|翻新;reproduce|v.|複製;rescue|v.|拯救;resemble|v.|類似;resolve|v.|解決;restore|v.|修復;restrict|v.|限制;retain|v.|保留;reveal|v.|揭曉;reverse|v.|徹底翻轉;revitalize|v.|復興;sanction|v.|認可制裁;scrutinize|v.|審視;simulate|v.|模擬;speculate|v.|推測;stimulate|v.|激發;strengthen|v.|加強;substitute|v.|替代;summarize|v.|總結;supervise|v.|監督;supplement|v.|增補;suppress|v.|壓抑;surpass|v.|凌駕;sustain|v.|支撐;terminate|v.|終止;tolerate|v.|忍受;transform|v.|轉化;trigger|v.|觸發;underline|v.|凸顯;undertake|v.|承擔;unify|v.|統一;update|v.|更新;upgrade|v.|升級;utilize|v.|善用;validate|v.|證實;vanish|v.|消逝;verify|v.|查證;violate|v.|違背;visualize|v.|想像;withstand|v.|抵擋;yield|v.|產出";
 
-const vocabDatabase = RAW_VOCAB_DATA.trim().split(/[
-;]+/).map(entry => {
-  const parts = entry.trim().split('|');
-  if (parts.length < 3) return null;
-  const [word, pos, zh] = parts;
-  let ex = '';
-  if (pos === 'v.') ex = `Students should learn how to "${word}" effectively in daily life.`;
-  else if (pos === 'adj.') ex = `It is very "${word}" to pay attention to this DSE topic.`;
-  else if (pos === 'n.') ex = `Understanding "${word}" is essential for secondary school learners.`;
-  else ex = `Please use "${word}" in your English writing composition.`;
-  return { word, pos, zh, ex };
-}).filter(Boolean);
+const vocabDatabase = RAW_VOCAB.split(';').map(item => {
+  const [word, pos, zh] = item.split('|');
+  return { word, pos, zh, ex: `Remember to use "${word}" in your composition!` };
+});
 
 document.getElementById('totalPoolCount').textContent = vocabDatabase.length;
 
-/* ==========================================================
-   2. Web Audio API 三層爆音與挤压軟膠音效引擎 (免外部音檔)
-   ========================================================== */
+// 2. 音效系統 (Web Audio API)
 let audioCtx = null;
-function ensureAudio() {
+function initAudio() {
   if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
 }
 
-// 捏捏樂軟膠擠壓蓄力聲音
 function playSquishSound(progress) {
-  ensureAudio();
+  if (!audioCtx) return;
   const now = audioCtx.currentTime;
   const osc = audioCtx.createOscillator();
   const gain = audioCtx.createGain();
   osc.type = 'sine';
-  const baseFreq = 190 + progress * 340;
-  osc.frequency.setValueAtTime(baseFreq, now);
-  osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.25, now + 0.07);
-  gain.gain.setValueAtTime(0.18, now);
+  osc.frequency.setValueAtTime(200 + progress * 300, now);
+  gain.gain.setValueAtTime(0.15, now);
   gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
   osc.connect(gain);
   gain.connect(audioCtx.destination);
@@ -608,62 +348,22 @@ function playSquishSound(progress) {
   osc.stop(now + 0.08);
 }
 
-// 超大聲爽快三層爆破音效 (重低音衝擊 + 脆皮高頻啪聲 + 爆汁濾波噪音)
-function playMegaPopSound(isCyst = false) {
-  ensureAudio();
+function playPopSound(isCyst) {
+  if (!audioCtx) return;
   const now = audioCtx.currentTime;
-
-  // 1. 低頻重擊 Thud
-  const subOsc = audioCtx.createOscillator();
-  const subGain = audioCtx.createGain();
-  subOsc.type = 'triangle';
-  subOsc.frequency.setValueAtTime(isCyst ? 95 : 135, now);
-  subOsc.frequency.exponentialRampToValueAtTime(28, now + 0.22);
-  subGain.gain.setValueAtTime(1.0, now);
-  subGain.gain.exponentialRampToValueAtTime(0.01, now + 0.24);
-  subOsc.connect(subGain);
-  subGain.connect(audioCtx.destination);
-  subOsc.start(now);
-  subOsc.stop(now + 0.25);
-
-  // 2. 清脆破皮高頻 Pop
-  const snapOsc = audioCtx.createOscillator();
-  const snapGain = audioCtx.createGain();
-  snapOsc.type = 'sawtooth';
-  snapOsc.frequency.setValueAtTime(980, now);
-  snapOsc.frequency.exponentialRampToValueAtTime(180, now + 0.09);
-  snapGain.gain.setValueAtTime(0.85, now);
-  snapGain.gain.exponentialRampToValueAtTime(0.01, now + 0.1);
-  snapOsc.connect(snapGain);
-  snapGain.connect(audioCtx.destination);
-  snapOsc.start(now);
-  snapOsc.stop(now + 0.11);
-
-  // 3. 爆漿噴汁 Squelch 噪音
-  const bufSize = audioCtx.sampleRate * 0.22;
-  const noiseBuf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-  const output = noiseBuf.getChannelData(0);
-  for (let i = 0; i < bufSize; i++) output[i] = Math.random() * 2 - 1;
-
-  const whiteNoise = audioCtx.createBufferSource();
-  whiteNoise.buffer = noiseBuf;
-  const filter = audioCtx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.setValueAtTime(1400, now);
-  filter.frequency.exponentialRampToValueAtTime(420, now + 0.2);
-  filter.Q.value = 3.2;
-
-  const noiseGain = audioCtx.createGain();
-  noiseGain.gain.setValueAtTime(0.95, now);
-  noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
-
-  whiteNoise.connect(filter);
-  filter.connect(noiseGain);
-  noiseGain.connect(audioCtx.destination);
-  whiteNoise.start(now);
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = isCyst ? 'triangle' : 'sawtooth';
+  osc.frequency.setValueAtTime(isCyst ? 120 : 850, now);
+  osc.frequency.exponentialRampToValueAtTime(30, now + 0.2);
+  gain.gain.setValueAtTime(0.9, now);
+  gain.gain.exponentialRampToValueAtTime(0.01, now + 0.22);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(now);
+  osc.stop(now + 0.22);
 }
 
-// 英語真人發音
 function speakWord(text) {
   if (!('speechSynthesis' in window)) return;
   window.speechSynthesis.cancel();
@@ -673,38 +373,34 @@ function speakWord(text) {
   window.speechSynthesis.speak(utter);
 }
 
-/* ==========================================================
-   3. 捏捏樂軟膠臉互動、三階段蓄力擠壓與流膿物理系統
-   ========================================================== */
+// 3. 遊戲核心與暗瘡生成
 const faceContainer = document.getElementById('faceContainer');
 const squishIndent = document.getElementById('squishIndent');
-const learnedListEl = document.getElementById('learnedList');
 const popCountEl = document.getElementById('popCount');
+const learnedListEl = document.getElementById('learnedList');
 const learnedCountBadge = document.getElementById('learnedCountBadge');
 
 let popTotal = 0;
 let learnedWords = [];
 let currentWordObj = null;
 
-// 暗瘡安全生成座標區 (額頭、左右臉頰、鼻子、下巴)
 const SAFE_ZONES = [
-  { xMin: 85, xMax: 355, yMin: 85, yMax: 142 },   // 額頭
-  { xMin: 45, xMax: 155, yMin: 245, yMax: 385 },  // 左臉頰
-  { xMin: 285, xMax: 395, yMin: 245, yMax: 385 }, // 右臉頰
-  { xMin: 195, xMax: 245, yMin: 235, yMax: 295 }, // 鼻頭/鼻翼
-  { xMin: 135, xMax: 305, yMin: 435, yMax: 495 }  // 下巴
+  { xMin: 90, xMax: 350, yMin: 90, yMax: 140 },
+  { xMin: 50, xMax: 150, yMin: 250, yMax: 380 },
+  { xMin: 290, xMax: 390, yMin: 250, yMax: 380 },
+  { xMin: 195, xMax: 245, yMin: 240, yMax: 290 },
+  { xMin: 140, xMax: 300, yMin: 440, yMax: 490 }
 ];
-
 const PIMPLE_TYPES = ['type-classic', 'type-cyst', 'type-blackhead', 'type-twin'];
-const COMIC_WORDS = ['POP!! 啪滋!', 'SQUISH!! 爆漿!', 'SPLASH!! 爽!', 'CRACK!! 清脆!'];
 
 function spawnPimple() {
+  if (document.querySelectorAll('.pimple').length >= 14) return; // 上限14顆防過載
+
   const zone = SAFE_ZONES[Math.floor(Math.random() * SAFE_ZONES.length)];
   const x = Math.floor(zone.xMin + Math.random() * (zone.xMax - zone.xMin));
   const y = Math.floor(zone.yMin + Math.random() * (zone.yMax - zone.yMin));
   const pType = PIMPLE_TYPES[Math.floor(Math.random() * PIMPLE_TYPES.length)];
-  const size = pType === 'type-cyst' ? (32 + Math.random() * 10) :
-               pType === 'type-blackhead' ? (22 + Math.random() * 6) : (26 + Math.random() * 10);
+  const size = pType === 'type-cyst' ? 38 : (pType === 'type-blackhead' ? 24 : 28);
 
   const pimple = document.createElement('div');
   pimple.className = `pimple ${pType}`;
@@ -714,51 +410,37 @@ function spawnPimple() {
   pimple.style.height = `${size}px`;
 
   if (pType === 'type-twin') {
-    pimple.innerHTML = `<div class="core"></div><div class="core"></div><div class="charge-ring"></div>`;
+    pimple.innerHTML = '<div class="core"></div><div class="core"></div><div class="charge-ring"></div>';
   } else {
-    pimple.innerHTML = `<div class="core"></div><div class="charge-ring"></div>`;
+    pimple.innerHTML = '<div class="core"></div><div class="charge-ring"></div>';
   }
 
   let charge = 0;
   let timer = null;
   const ring = pimple.querySelector('.charge-ring');
-  const cores = pimple.querySelectorAll('.core');
 
   const startSqueeze = (e) => {
     e.stopPropagation();
+    initAudio();
     document.body.classList.add('pressing');
     pimple.classList.add('charging');
-    faceContainer.classList.remove('relief', 'jelly-pop');
     faceContainer.classList.add('squishing');
 
-    // 顯示局部手指捏壓凹陷與軟膠臉不對稱扭曲
     squishIndent.style.left = `${x}px`;
     squishIndent.style.top = `${y}px`;
     squishIndent.classList.add('active');
 
     timer = setInterval(() => {
-      charge += 14;
+      charge += 15;
       const ratio = Math.min(charge / 100, 1);
       playSquishSound(ratio);
-
-      // 暗瘡三階段細膩變化：充血變大 -> 膿頭凸起泛白 -> 臨界爆裂
-      const scaleVal = 1 + ratio * 0.55;
-      pimple.style.setProperty('--p-scale', scaleVal.toFixed(2));
-      cores.forEach(c => {
-        c.style.transform = `scale(${1 + ratio * 0.65})`;
-      });
+      pimple.style.setProperty('--p-scale', 1 + ratio * 0.5);
       ring.style.borderColor = ratio < 0.6 ? '#ffeb3b' : '#ff1744';
-      ring.style.transform = `scale(${1.25 - ratio * 0.25})`;
-
-      // 捏捏樂臉部隨擠壓力度動態扭曲
-      const skewX = ((x - 220) / 220) * (ratio * 5.5);
-      const skewY = ((y - 270) / 270) * (ratio * 4.5);
-      faceContainer.style.transform = `scale(${1 - ratio * 0.04}, ${1 + ratio * 0.05}) skew(${skewX}deg, ${skewY}deg)`;
 
       if (charge >= 100) {
         clearInterval(timer);
         timer = null;
-        triggerPopExplosion(pimple, x, y, pType);
+        popPimple(pimple, x, y, pType);
       }
     }, 55);
   };
@@ -769,9 +451,7 @@ function spawnPimple() {
     pimple.classList.remove('charging');
     squishIndent.classList.remove('active');
     faceContainer.classList.remove('squishing');
-    faceContainer.style.transform = '';
     charge = 0;
-    cores.forEach(c => c.style.transform = 'scale(1)');
     ring.style.borderColor = 'transparent';
   };
 
@@ -783,128 +463,69 @@ function spawnPimple() {
   faceContainer.appendChild(pimple);
 }
 
-// 捏爆瞬間：噴射粒子 + 濃稠流膿 + 臉部果凍回彈 + 抽1000詞庫生字
-function triggerPopExplosion(pimpleEl, x, y, pType) {
+function popPimple(pimpleEl, x, y, pType) {
   document.body.classList.remove('pressing');
   squishIndent.classList.remove('active');
   faceContainer.classList.remove('squishing');
-  faceContainer.style.transform = '';
 
-  // 播放高音量三層爆破聲與果凍回彈表情
-  playMegaPopSound(pType === 'type-cyst');
-  faceContainer.classList.add('jelly-pop', 'relief');
-  setTimeout(() => faceContainer.classList.remove('jelly-pop', 'relief'), 680);
+  playPopSound(pType === 'type-cyst');
 
-  // 1. 浮動爽快漫畫字
-  const comic = document.createElement('div');
-  comic.className = 'pop-comic-text';
-  comic.style.left = `${x}px`;
-  comic.style.top = `${y}px`;
-  comic.textContent = COMIC_WORDS[Math.floor(Math.random() * COMIC_WORDS.length)];
-  faceContainer.appendChild(comic);
-  setTimeout(() => comic.remove(), 750);
-
-  // 2. 26 顆高動感飛濺膿液/角栓粒子
-  const colors = pType === 'type-blackhead' ? ['#22223b', '#4a4e69', '#f2e9e4'] :
-                 pType === 'type-cyst' ? ['#ffea00', '#ff5400', '#d90429', '#ffffff'] :
-                 ['#ffffff', '#fff3b0', '#ffbe0b', '#ff595e'];
-
-  for (let i = 0; i < 26; i++) {
+  // 粒子
+  for (let i = 0; i < 20; i++) {
     const pt = document.createElement('div');
     pt.className = 'splat-particle';
-    const sz = 5 + Math.random() * 9;
-    pt.style.width = `${sz}px`;
-    pt.style.height = `${sz}px`;
+    pt.style.width = '7px';
+    pt.style.height = '7px';
     pt.style.left = `${x}px`;
     pt.style.top = `${y}px`;
-    pt.style.background = colors[Math.floor(Math.random() * colors.length)];
-
+    pt.style.background = '#fff3b0';
     const angle = Math.random() * Math.PI * 2;
-    const dist = 35 + Math.random() * 95;
-    const dx = Math.cos(angle) * dist;
-    const dy = Math.sin(angle) * dist;
-
+    const dist = 30 + Math.random() * 80;
     pt.animate([
-      { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 1 },
-      { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.2)`, opacity: 0 }
-    ], { duration: 480 + Math.random() * 250, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
-
+      { transform: 'translate(-50%, -50%)', opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
+    ], { duration: 500 });
     faceContainer.appendChild(pt);
-    setTimeout(() => pt.remove(), 750);
+    setTimeout(() => pt.remove(), 500);
   }
 
-  // 3. 2~3 道濃稠重力流膿特效
-  const streamCount = pType === 'type-blackhead' ? 1 : (2 + Math.floor(Math.random() * 2));
-  for (let s = 0; s < streamCount; s++) {
-    const drip = document.createElement('div');
-    drip.className = 'pus-stream';
-    drip.style.left = `${x - 4 + (s - 0.5) * 7}px`;
-    drip.style.top = `${y}px`;
-    drip.style.setProperty('--drip-len', `${42 + Math.random() * 48}px`);
-    faceContainer.appendChild(drip);
-    setTimeout(() => drip.remove(), 1400);
-  }
+  // 流膿
+  const drip = document.createElement('div');
+  drip.className = 'pus-stream';
+  drip.style.left = `${x}px`;
+  drip.style.top = `${y}px`;
+  drip.style.setProperty('--drip-len', '55px');
+  faceContainer.appendChild(drip);
+  setTimeout(() => drip.remove(), 1200);
 
   pimpleEl.remove();
   popTotal++;
   popCountEl.textContent = popTotal;
 
-  // 4. 隨機抽取 1000 詞庫並朗讀、加入右側筆記
+  // 抽單字
   const picked = vocabDatabase[Math.floor(Math.random() * vocabDatabase.length)];
-  showAndRecordWord(picked);
-
-  // 自動補生新暗瘡
-  setTimeout(() => {
-    if (document.querySelectorAll('.pimple').length < 7) spawnPimple();
-  }, 600);
+  showWord(picked);
 }
 
-// 即使點擊臉部空白處也有「捏捏脆脆」軟膠Q彈感
-faceContainer.addEventListener('mousedown', (e) => {
-  if (e.target !== faceContainer) return;
-  const rect = faceContainer.getBoundingClientRect();
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-  squishIndent.style.left = `${x}px`;
-  squishIndent.style.top = `${y}px`;
-  squishIndent.classList.add('active');
-  faceContainer.classList.add('squishing');
-  playSquishSound(0.25);
-});
-window.addEventListener('mouseup', () => {
-  squishIndent.classList.remove('active');
-  faceContainer.classList.remove('squishing');
-});
-
-/* ==========================================================
-   4. 英語詞彙展示與右側匯出/複製功能
-   ========================================================== */
-function showAndRecordWord(item) {
+function showWord(item) {
   currentWordObj = item;
-  const banner = document.getElementById('wordBanner');
   document.getElementById('wbWord').textContent = item.word;
   document.getElementById('wbPos').textContent = item.pos;
   document.getElementById('wbZh').textContent = item.zh;
   document.getElementById('wbEx').textContent = item.ex;
-
-  banner.classList.remove('pop-anim');
-  void banner.offsetWidth;
-  banner.classList.add('pop-anim');
-
   speakWord(item.word);
 
   if (!learnedWords.some(w => w.word === item.word)) {
     learnedWords.unshift(item);
     learnedCountBadge.textContent = `${learnedWords.length} 字`;
-
     const row = document.createElement('div');
     row.className = 'vs-item';
     row.innerHTML = `
-      <div class="vs-item-main">
-        <span class="vs-w">${item.word} <small style="color:#ff80ab">${item.pos}</small></span>
+      <div>
+        <span class="vs-w">${item.word} <small style="color:#ff80ab">${item.pos}</small></span><br>
         <span class="vs-z">${item.zh}</span>
       </div>
-      <button class="vs-spk" title="發音">🔊</button>
+      <button class="vs-spk">🔊</button>
     `;
     row.querySelector('.vs-spk').addEventListener('click', () => speakWord(item.word));
     learnedListEl.prepend(row);
@@ -916,36 +537,47 @@ document.getElementById('wbSpeak').addEventListener('click', () => {
 });
 
 document.getElementById('btnSpawnMore').addEventListener('click', () => {
-  for (let i = 0; i < 8; i++) spawnPimple();
+  for (let i = 0; i < 5; i++) spawnPimple();
 });
 
-// 匯出 CSV (含 UTF-8 BOM 防亂碼)
+// CSV 匯出
 document.getElementById('btnExportCSV').addEventListener('click', () => {
-  if (!learnedWords.length) return alert('請先捏爆暗瘡學習至少一個單字！');
-  let csv = '\uFEFF序號,英文單字,詞性,中文解釋,例句
+  if (!learnedWords.length) return alert('請先捏爆暗瘡學習單字！');
+  let csv = '\uFEFF序號,英文,詞性,中文
 ';
-  learnedWords.forEach((w, idx) => {
-    csv += `${idx + 1},"${w.word}","${w.pos}","${w.zh}","${w.ex.replace(/"/g, '""')}"
+  learnedWords.forEach((w, i) => {
+    csv += `${i + 1},"${w.word}","${w.pos}","${w.zh}"
 `;
   });
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
-  a.href = url;
-  a.download = `Pop_And_Learn_Vocab_${learnedWords.length}words.csv`;
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `Vocab_${learnedWords.length}words.csv`;
   a.click();
 });
 
-// 一鍵複製筆記
+// 複製剪貼簿
 document.getElementById('btnCopyAll').addEventListener('click', () => {
-  if (!learnedWords.length) return alert('尚未解鎖任何單字！');
+  if (!learnedWords.length) return alert('尚未解鎖單字！');
   const txt = learnedWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) - ${w.zh}`).join('
 ');
-  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${learnedWords.length} 個英語詞彙到剪貼簿！`));
+  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${learnedWords.length} 個單字！`));
 });
 
-// 初始生成 9 顆不同類型的暗瘡
-for (let i = 0; i < 9; i++) spawnPimple();
+// 4. 遊戲啟動控制
+function startGame() {
+  document.getElementById('startScreen').classList.add('hide');
+  initAudio();
+
+  // 1. 立即生成 8 顆初始暗瘡
+  for (let i = 0; i < 8; i++) spawnPimple();
+
+  // 2. 核心：每 2 秒自動生長一顆新暗瘡！
+  setInterval(() => {
+    spawnPimple();
+  }, 2000);
+}
+
+document.getElementById('btnStartGame').addEventListener('click', startGame);
 </script>
 </body>
 </html>

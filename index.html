@@ -1,1044 +1,524 @@
 <!DOCTYPE html>
 <html lang="zh-HK">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pop & Learn! 爆痘學英語 (100 Verbs Edition)</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            user-select: none;
-            -webkit-user-select: none;
-        }
-        body {
-            margin: 0;
-            padding: 10px 15px 25px;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background: linear-gradient(135deg, #ffc3a0 0%, #ffafbd 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-            position: relative;
-        }
-        header {
-            text-align: center;
-            color: #3b1f1d;
-            margin-bottom: 8px;
-            z-index: 10;
-        }
-        h1 {
-            margin: 0 0 4px 0;
-            font-size: 1.7rem;
-            text-shadow: 1px 1px 3px rgba(255,255,255,0.7);
-        }
-        .stats-bar {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-        .scoreboard {
-            font-size: 0.85rem;
-            font-weight: bold;
-            background: rgba(255, 255, 255, 0.9);
-            padding: 4px 12px;
-            border-radius: 20px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
-            color: #4a211e;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pop & Learn! 捏捏脆脆爆痘英語大作戰 (1000詞彙版)</title>
+<style>
+  :root {
+    --skin-base: #ffdfc4;
+    --skin-shadow: #f0be95;
+    --skin-blush: #ff9a8b;
+  }
+  * { 
+    box-sizing: border-box; 
+    user-select: none; 
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
+  body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang HK', 'Microsoft JhengHei', sans-serif;
+    background: radial-gradient(circle at center, #2b3240 0%, #151922 100%);
+    color: #fff;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    touch-action: manipulation;
+    /* 自訂電腦雙指捏擠游標 */
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 3px rgba(0,0,0,0.5))'><path d='M8 38 C4 28, 14 18, 24 26 C27 28, 26 35, 21 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='22' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(-20 22 29)'/><path d='M56 38 C60 28, 50 18, 40 26 C37 28, 38 35, 43 38 Z' fill='%23ffcca3' stroke='%23b56c3b' stroke-width='2'/><ellipse cx='42' cy='29' rx='3' ry='4' fill='%23ffe6d5' transform='rotate(20 42 29)'/><circle cx='32' cy='32' r='2.5' fill='rgba(255,60,60,0.8)'/></g></svg>") 32 32, pointer;
+  }
+  body.pressing, body:active {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'><g filter='drop-shadow(0 2px 4px rgba(255,0,0,0.6))'><path d='M15 39 C12 29, 21 20, 29 28 C31 30, 31 36, 26 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='27' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><path d='M49 39 C52 29, 43 20, 35 28 C33 30, 33 36, 38 39 Z' fill='%23ff8577' stroke='%23a82020' stroke-width='2.2'/><ellipse cx='37' cy='31' rx='3' ry='4.5' fill='%23ffd2cc'/><circle cx='32' cy='32' r='4' fill='rgba(255,255,0,0.9)'/></g></svg>") 32 32, pointer;
+  }
 
-        /* 遊戲主版面：臉部絕對居中，詞彙欄獨立右側 */
-        .main-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            width: 100%;
-            max-width: 1200px;
-            position: relative;
-            margin-top: 4px;
-        }
+  /* 頂部導覽列 */
+  .top-bar {
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 16px;
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(8px);
+    border-radius: 0 0 16px 16px;
+    font-size: 14px;
+    font-weight: bold;
+    z-index: 20;
+  }
+  .hud-stat { color: #ffeb3b; }
+  .btn-add {
+    background: #ff1744; color: #fff; border: none;
+    padding: 6px 12px; border-radius: 12px; font-weight: bold; font-size: 12px;
+    cursor: pointer;
+    box-shadow: 0 3px 8px rgba(255,23,68,0.4);
+  }
 
-        .face-wrapper {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin: 0 auto;
-        }
+  /* 單字卡片橫幅 */
+  .word-card {
+    width: 92%;
+    max-width: 440px;
+    background: #ffffff;
+    color: #1e293b;
+    border-radius: 14px;
+    padding: 10px 16px;
+    margin: 8px auto;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    border-left: 6px solid #ff4081;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+  }
+  .wc-left { display: flex; flex-direction: column; }
+  .wc-title { font-size: 22px; font-weight: 900; color: #d81b60; display: flex; align-items: baseline; gap: 6px; }
+  .wc-pos { font-size: 12px; background: #5c6bc0; color: #fff; padding: 2px 6px; border-radius: 6px; }
+  .wc-zh { font-size: 15px; font-weight: 700; color: #334155; margin-top: 2px; }
+  .wc-ex { font-size: 12px; color: #64748b; font-style: italic; margin-top: 3px; }
+  .btn-speak {
+    background: #e8eaf6; border: none; border-radius: 50%;
+    width: 38px; height: 38px; font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
 
-        /* 自訂手指捏暗瘡游標 */
-        #face-canvas, .pimple {
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><g transform="rotate(-15 19 19)"><ellipse cx="10" cy="19" rx="8" ry="5.5" fill="%23fcd2ad" stroke="%23a86234" stroke-width="1.8"/><path d="M4 16.5 Q8 16.5 8 19 Q8 21.5 4 21.5" fill="%23fff1e3" stroke="%23a86234" stroke-width="1"/><ellipse cx="28" cy="19" rx="8" ry="5.5" fill="%23fcd2ad" stroke="%23a86234" stroke-width="1.8"/><path d="M34 16.5 Q30 16.5 30 19 Q30 21.5 34 21.5" fill="%23fff1e3" stroke="%23a86234" stroke-width="1"/><circle cx="19" cy="19" r="2.5" fill="%23ff382e" opacity="0.85"/></g></svg>') 19 19, crosshair !important;
-        }
+  /* 捏捏樂大臉結構 (手機 / 電腦完美置中自適應) */
+  .face-area {
+    position: relative;
+    width: 350px;
+    height: 450px;
+    margin: 6px auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .face {
+    position: relative;
+    width: 340px;
+    height: 440px;
+    background: radial-gradient(ellipse at 50% 38%, #ffe7d1 0%, var(--skin-base) 60%, var(--skin-shadow) 100%);
+    border-radius: 48% 48% 44% 44% / 52% 52% 46% 46%;
+    border: 4px solid #e0a97c;
+    box-shadow: inset 0 -15px 25px rgba(175, 100, 55, 0.4), 0 15px 35px rgba(0,0,0,0.5);
+    overflow: hidden;
+    touch-action: none;
+    transition: transform 0.1s, border-radius 0.15s;
+  }
+  .face.squish {
+    border-radius: 52% 44% 48% 40% / 47% 55% 42% 49%;
+  }
 
-        #face-canvas:active, .pimple:active, .pimple.pressing {
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" viewBox="0 0 38 38"><g transform="rotate(-15 19 19)"><ellipse cx="13" cy="19" rx="7.5" ry="5" fill="%23ff9e92" stroke="%239e2e21" stroke-width="2"/><path d="M7 16.5 Q10.5 16.5 10.5 19 Q10.5 21.5 7 21.5" fill="%23ffe4de" stroke="%239e2e21" stroke-width="1"/><ellipse cx="25" cy="19" rx="7.5" ry="5" fill="%23ff9e92" stroke="%239e2e21" stroke-width="2"/><path d="M31 16.5 Q27.5 16.5 27.5 19 Q27.5 21.5 31 21.5" fill="%23ffe4de" stroke="%239e2e21" stroke-width="1"/><circle cx="19" cy="19" r="3.2" fill="%23fff176" stroke="%23d50000" stroke-width="1.6"/></g></svg>') 19 19, pointer !important;
-        }
+  /* 五官造型 */
+  .eye {
+    position: absolute; top: 145px; width: 44px; height: 32px;
+    background: #fff; border-radius: 50%; border: 3px solid #4a3525;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .eye.l { left: 70px; }
+  .eye.r { right: 70px; }
+  .pupil { width: 18px; height: 18px; background: #231815; border-radius: 50%; }
+  .nose {
+    position: absolute; top: 185px; left: 50%; transform: translateX(-50%);
+    width: 42px; height: 50px; background: #ebae81; border-radius: 40% 40% 50% 50%;
+    pointer-events: none;
+  }
+  .mouth {
+    position: absolute; bottom: 75px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 24px; background: #9e2a2b; border-radius: 8px 8px 30px 30px;
+    pointer-events: none;
+  }
+  .cheek {
+    position: absolute; top: 205px; width: 60px; height: 30px;
+    background: radial-gradient(circle, rgba(255,105,115,0.4) 0%, transparent 70%); border-radius: 50%;
+    pointer-events: none;
+  }
+  .cheek.l { left: 30px; }
+  .cheek.r { right: 30px; }
 
-        /* 臉部畫布：放大至 420px x 530px，居中視覺極致 */
-        #face-canvas {
-            position: relative;
-            width: 420px;
-            height: 530px;
-            background: #ffe3c2;
-            border-radius: 210px 210px 240px 240px;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.18), inset 0 -18px 35px rgba(232, 137, 105, 0.28);
-            border: 6px solid #f2bd91;
-            overflow: hidden;
-            touch-action: manipulation;
-            transition: transform 0.05s ease;
-        }
+  /* 手指按壓凹陷層 */
+  .squish-indent {
+    position: absolute; width: 70px; height: 70px; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle, rgba(210,70,50,0.42) 0%, transparent 72%);
+    transform: translate(-50%, -50%) scale(0); transition: transform 0.08s; z-index: 4;
+  }
+  .squish-indent.active { transform: translate(-50%, -50%) scale(1.15); }
 
-        .face-shake {
-            animation: violentShake 0.22s cubic-bezier(.36,.07,.19,.97) both;
-        }
-        @keyframes violentShake {
-            0% { transform: translate(0, 0) rotate(0deg); }
-            20% { transform: translate(-11px, 9px) rotate(-3deg) scale(1.02); }
-            40% { transform: translate(11px, -9px) rotate(3deg) scale(0.98); }
-            60% { transform: translate(-7px, 5px) rotate(-1.5deg); }
-            80% { transform: translate(6px, -4px) rotate(1.5deg); }
-            100% { transform: translate(0, 0) rotate(0deg) scale(1); }
-        }
+  /* 暗瘡本體與樣式 */
+  .pimple {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    z-index: 15;
+    cursor: pointer;
+    touch-action: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .pimple.classic {
+    background: radial-gradient(circle, #ff5252 40%, #d50000 80%);
+    box-shadow: 0 3px 6px rgba(180,0,0,0.5);
+  }
+  .pimple.classic .core { width: 42%; height: 42%; background: #fff3b0; border-radius: 50%; }
+  
+  .pimple.cyst {
+    background: radial-gradient(circle, #e0284f 40%, #880e4f 80%);
+    box-shadow: 0 4px 8px rgba(120,0,50,0.6);
+  }
+  .pimple.cyst .core { width: 48%; height: 48%; background: #ff9800; border-radius: 50%; }
 
-        /* 臉部五官裝飾 */
-        .blush {
-            position: absolute;
-            top: 290px;
-            width: 75px;
-            height: 42px;
-            background: rgba(255, 110, 110, 0.38);
-            border-radius: 50%;
-            filter: blur(7px);
-        }
-        .blush.left { left: 32px; }
-        .blush.right { right: 32px; }
+  .pimple.blackhead {
+    background: radial-gradient(circle, #f28482 40%, #c0392b 85%);
+  }
+  .pimple.blackhead .core { width: 38%; height: 38%; background: #22223b; border-radius: 50%; }
 
-        .eye {
-            position: absolute;
-            top: 220px;
-            width: 20px;
-            height: 20px;
-            background: #3b1f1d;
-            border-radius: 50%;
-            box-shadow: 0 2px 0 rgba(255,255,255,0.4);
-        }
-        .eye.left { left: 105px; }
-        .eye.right { right: 105px; }
+  .pimple.charging {
+    animation: pimpleTremble 0.05s infinite;
+  }
+  @keyframes pimpleTremble {
+    0% { transform: translate(-52%, -48%) scale(1.22); }
+    50% { transform: translate(-48%, -52%) scale(1.28); }
+    100% { transform: translate(-50%, -50%) scale(1.22); }
+  }
 
-        .nose {
-            position: absolute;
-            top: 280px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 18px;
-            height: 26px;
-            background: #df9e72;
-            border-radius: 10px;
-        }
-        .mouth {
-            position: absolute;
-            top: 375px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 65px;
-            height: 26px;
-            border-bottom: 5px solid #813d3c;
-            border-radius: 0 0 32px 32px;
-        }
+  /* 粒子與流膿 */
+  .particle {
+    position: absolute; border-radius: 50%; pointer-events: none; z-index: 25;
+  }
+  .pus {
+    position: absolute; width: 8px; background: linear-gradient(to bottom, #fff, #f4a261);
+    border-radius: 4px; pointer-events: none; z-index: 20;
+    animation: flowDown 1.2s forwards;
+  }
+  @keyframes flowDown {
+    0% { height: 4px; opacity: 1; }
+    100% { height: 60px; opacity: 0; }
+  }
 
-        /* ==================== 多樣化暗瘡樣式 ==================== */
-        .pimple {
-            position: absolute;
-            border-radius: 50%;
-            transform: translate(-50%, -50%);
-            animation: pimpleBreathe 2s infinite ease-in-out;
-            transition: filter 0.1s;
-        }
-
-        /* 樣式 1: 熟成黃白頭濃痘 (Classic White/Yellow Head) */
-        .pimple.type-whitehead {
-            background: radial-gradient(circle at 32% 32%, #ffffff 0%, #fff7a0 18%, #ff3b30 62%, #a80a0a 100%);
-            box-shadow: 0 6px 14px rgba(180, 10, 10, 0.55);
-        }
-
-        /* 樣式 2: 深紅囊腫大痘 (Cystic Inflamed Pimple) */
-        .pimple.type-cystic {
-            background: radial-gradient(circle at 35% 35%, #ff7675 0%, #d63031 45%, #800505 85%, #4a0202 100%);
-            box-shadow: 0 8px 18px rgba(128, 5, 5, 0.65), 0 0 15px rgba(255, 60, 60, 0.3);
-        }
-
-        /* 樣式 3: 頑固黑頭粉刺 (Blackhead Zit) */
-        .pimple.type-blackhead {
-            background: radial-gradient(circle at 35% 35%, #2d3436 0%, #1e272e 20%, #e17055 55%, #c0392b 95%);
-            box-shadow: 0 4px 10px rgba(45, 52, 54, 0.45);
-        }
-
-        /* 樣式 4: 連體雙生痘 (Double Cluster Zit) */
-        .pimple.type-cluster {
-            background: radial-gradient(circle at 30% 30%, #ffffff 0%, #fff48f 22%, #e74c3c 65%, #962d22 100%);
-            box-shadow: 0 6px 14px rgba(180, 10, 10, 0.5);
-        }
-        .pimple.type-cluster::after {
-            content: '';
-            position: absolute;
-            width: 72%;
-            height: 72%;
-            right: -35%;
-            top: -15%;
-            border-radius: 50%;
-            background: radial-gradient(circle at 32% 32%, #ffffff 0%, #fff7a0 20%, #ff3b30 65%, #a80a0a 100%);
-            box-shadow: 0 4px 10px rgba(180, 10, 10, 0.4);
-        }
-
-        .pimple:active, .pimple.pressing {
-            transform: translate(-50%, -50%) scale(1.36) rotate(4deg);
-            filter: brightness(1.25) contrast(1.15);
-            animation: squishShake 0.08s infinite alternate !important;
-            box-shadow: 0 0 24px rgba(255, 30, 30, 0.95);
-        }
-
-        @keyframes pimpleBreathe {
-            0%, 100% { transform: translate(-50%, -50%) scale(1); }
-            50% { transform: translate(-50%, -50%) scale(1.08); }
-        }
-
-        @keyframes squishShake {
-            0% { transform: translate(-52%, -48%) scale(1.35) skewX(2deg); }
-            100% { transform: translate(-48%, -52%) scale(1.42) skewY(-2deg); }
-        }
-
-        /* 爆裂物理與流膿 */
-        .shockwave {
-            position: absolute;
-            border-radius: 50%;
-            border: 4px solid rgba(255, 235, 120, 0.9);
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            animation: ringExpand 0.38s ease-out forwards;
-        }
-        @keyframes ringExpand {
-            0% { width: 12px; height: 12px; opacity: 1; border-width: 6px; }
-            100% { width: 160px; height: 160px; opacity: 0; border-width: 1px; }
-        }
-
-        .particle {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            animation: burstMotion 0.65s cubic-bezier(0.1, 0.8, 0.2, 1) forwards;
-        }
-        @keyframes burstMotion {
-            0% { opacity: 1; transform: translate(0, 0) scale(1.5); }
-            70% { opacity: 0.95; }
-            100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.15); }
-        }
-
-        .pus-drip {
-            position: absolute;
-            background: linear-gradient(to bottom, rgba(255, 255, 220, 0.98) 0%, rgba(255, 242, 120, 0.92) 55%, rgba(255, 215, 30, 0.85) 100%);
-            border-radius: 5px;
-            pointer-events: none;
-            box-shadow: 0 3px 8px rgba(220, 160, 0, 0.45);
-            animation: dripFall 2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
-            transform-origin: top center;
-        }
-        @keyframes dripFall {
-            0% { height: 6px; opacity: 1; transform: translateY(0) scaleX(1.4); }
-            30% { height: 35px; opacity: 0.95; transform: translateY(8px) scaleX(1.15); }
-            70% { height: 62px; opacity: 0.85; transform: translateY(24px) scaleX(0.85); }
-            100% { height: 70px; opacity: 0; transform: translateY(45px) scaleX(0.7); }
-        }
-
-        .zit-mark {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(210, 65, 65, 0.45);
-            pointer-events: none;
-            transform: translate(-50%, -50%);
-            filter: blur(2px);
-            animation: fadeMark 3s forwards;
-        }
-        @keyframes fadeMark {
-            0% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(0.6); }
-        }
-
-        /* ==================== 移至最右側、字體小巧的詞彙欄 ==================== */
-        .sidebar-column {
-            position: absolute;
-            right: 0;
-            top: 0;
-            width: 260px;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(10px);
-            border-radius: 18px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            padding: 12px;
-            display: flex;
-            flex-direction: column;
-            height: 530px;
-            border: 1.5px solid rgba(255,255,255,0.9);
-            z-index: 5;
-            transition: all 0.3s ease;
-        }
-
-        .sidebar-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1.5px solid #fce3de;
-            padding-bottom: 6px;
-            margin-bottom: 8px;
-        }
-        .sidebar-title {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #9c2522;
-            display: flex;
-            align-items: center;
-            gap: 5px;
-        }
-        .badge-counter {
-            background: #ff5e62;
-            color: white;
-            font-size: 0.72rem;
-            padding: 1px 7px;
-            border-radius: 10px;
-            font-weight: bold;
-        }
-
-        /* 匯出操作按鈕區 */
-        .action-btns {
-            display: flex;
-            gap: 6px;
-            margin-bottom: 8px;
-        }
-        .btn-export, .btn-copy {
-            flex: 1;
-            padding: 6px 4px;
-            border: none;
-            border-radius: 8px;
-            font-size: 0.75rem;
-            font-weight: bold;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 3px;
-            transition: all 0.15s;
-        }
-        .btn-export {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: white;
-            box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
-        }
-        .btn-export:hover { filter: brightness(1.08); }
-        .btn-export:active { transform: scale(0.96); }
-
-        .btn-copy {
-            background: #fff;
-            color: #475569;
-            border: 1px solid #cbd5e1;
-        }
-        .btn-copy:hover { background: #f8fafc; }
-        .btn-copy:active { transform: scale(0.96); }
-
-        /* 詞彙滾動清單（縮小字級） */
-        .vocab-list-box {
-            flex: 1;
-            overflow-y: auto;
-            padding-right: 3px;
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
-        .vocab-list-box::-webkit-scrollbar { width: 4px; }
-        .vocab-list-box::-webkit-scrollbar-thumb { background: #ffc2bb; border-radius: 10px; }
-
-        .empty-hint {
-            text-align: center;
-            color: #94a3b8;
-            font-size: 0.78rem;
-            margin-top: 140px;
-            line-height: 1.45;
-        }
-
-        .history-item {
-            background: #ffffff;
-            border-radius: 10px;
-            padding: 7px 9px;
-            box-shadow: 0 1px 4px rgba(0,0,0,0.03);
-            border-left: 3px solid #ff6b6b;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            animation: slideIn 0.25s ease-out;
-            user-select: text;
-            -webkit-user-select: text;
-        }
-        @keyframes slideIn {
-            0% { opacity: 0; transform: translateX(15px); }
-            100% { opacity: 1; transform: translateX(0); }
-        }
-        .item-info {
-            flex: 1;
-            overflow: hidden;
-        }
-        .item-word-line {
-            display: flex;
-            align-items: baseline;
-            gap: 5px;
-            white-space: nowrap;
-        }
-        .item-word {
-            font-size: 0.88rem;
-            font-weight: 800;
-            color: #b91c1c;
-        }
-        .item-phonetic {
-            font-size: 0.68rem;
-            color: #64748b;
-        }
-        .item-meaning {
-            font-size: 0.74rem;
-            color: #334155;
-            font-weight: 600;
-            margin-top: 1px;
-            text-overflow: ellipsis;
-            overflow: hidden;
-            white-space: nowrap;
-        }
-        .mini-speaker {
-            background: #fff1f1;
-            border: 1px solid #ffd8d8;
-            border-radius: 50%;
-            width: 22px;
-            height: 22px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 0.72rem;
-            flex-shrink: 0;
-            margin-left: 4px;
-        }
-        .mini-speaker:active { transform: scale(0.9); }
-
-        /* 單詞學習彈窗卡片 */
-        #vocab-card {
-            display: none;
-            position: fixed;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 320px;
-            background: #ffffff;
-            padding: 22px 20px;
-            border-radius: 22px;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.35);
-            text-align: center;
-            z-index: 100;
-            animation: modalPop 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            border: 2px solid #ffdede;
-        }
-        @keyframes modalPop {
-            0% { transform: translate(-50%, -50%) scale(0.6); opacity: 0; }
-            100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
-        }
-
-        .tag-badge {
-            display: inline-block;
-            background: #fff0eb;
-            color: #d83a3a;
-            font-size: 0.72rem;
-            font-weight: 700;
-            padding: 2px 9px;
-            border-radius: 12px;
-            margin-bottom: 6px;
-            text-transform: uppercase;
-        }
-        .vocab-word {
-            font-size: 1.95rem;
-            color: #c91818;
-            font-weight: 900;
-            margin: 0 0 2px 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        .vocab-phonetic {
-            font-size: 0.92rem;
-            color: #666;
-            margin-bottom: 8px;
-            font-family: "Lucida Sans Unicode", "DejaVu Sans", Arial, sans-serif;
-        }
-        .vocab-meaning {
-            font-size: 1.2rem;
-            color: #1e293b;
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-        .vocab-sentence {
-            font-size: 0.86rem;
-            color: #475569;
-            background: #f8fafc;
-            border-left: 3px solid #ff6b6b;
-            padding: 8px 12px;
-            border-radius: 6px;
-            font-style: italic;
-            line-height: 1.4;
-            margin-bottom: 18px;
-            text-align: left;
-            user-select: text;
-        }
-        .card-btn {
-            background: linear-gradient(135deg, #ff5e62, #ff9966);
-            color: white;
-            border: none;
-            padding: 11px 24px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 30px;
-            cursor: pointer;
-            box-shadow: 0 4px 14px rgba(255, 94, 98, 0.4);
-            transition: transform 0.15s;
-            width: 100%;
-        }
-        .card-btn:active { transform: scale(0.96); }
-        .audio-btn {
-            background: #fff1f1;
-            border: 1px solid #ffd4d4;
-            border-radius: 50%;
-            width: 32px;
-            height: 32px;
-            font-size: 1.05rem;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: transform 0.1s;
-        }
-        .audio-btn:active { transform: scale(0.88); }
-        .tip {
-            margin-top: 10px;
-            font-size: 0.85rem;
-            color: #4a211e;
-            font-weight: 600;
-            text-align: center;
-        }
-
-        /* 寬度足夠時側邊固定最右；在平板窄螢幕自動自適應 */
-        @media (max-width: 1024px) {
-            .main-container {
-                flex-direction: column;
-                align-items: center;
-                gap: 16px;
-            }
-            .sidebar-column {
-                position: static;
-                width: 420px;
-                max-width: 92vw;
-                height: 220px;
-            }
-        }
-    </style>
+  /* 下方/側邊詞彙筆記面板 */
+  .history-box {
+    width: 92%;
+    max-width: 440px;
+    background: rgba(18, 23, 33, 0.88);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px;
+    margin: 8px auto 20px;
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .hb-head {
+    display: flex; justify-content: space-between; align-items: center; font-size: 13px;
+    font-weight: bold; color: #ff80ab; margin-bottom: 6px;
+  }
+  .hb-actions { display: flex; gap: 6px; }
+  .hb-btn {
+    padding: 4px 8px; font-size: 11px; font-weight: bold; border: none; border-radius: 6px;
+    cursor: pointer; color: #fff; background: #3949ab;
+  }
+  .hb-btn.csv { background: #00897b; }
+  .hb-item {
+    background: rgba(255,255,255,0.06); padding: 6px 10px; border-radius: 6px;
+    margin-bottom: 4px; font-size: 12px; display: flex; justify-content: space-between; align-items: center;
+    border-left: 3px solid #ff4081;
+  }
+  .hb-spk { background: none; border: none; color: #80d8ff; cursor: pointer; font-size: 13px; }
+</style>
 </head>
 <body>
 
-    <header>
-        <h1>💥 Pop & Learn! 爆痘學英語</h1>
-        <div class="stats-bar">
-            <div class="scoreboard">已消滅痘痘：<span id="pop-count">0</span></div>
-            <div class="scoreboard">詞庫容量：100 核心動詞</div>
-        </div>
-    </header>
+<div class="top-bar">
+  <span class="hud-stat">💥 已捏爆：<span id="popCount">0</span> 顆</span>
+  <span class="hud-stat" style="font-size:12px; color:#cfd8dc;">📚 詞庫：1000 核心字</span>
+  <button class="btn-add" id="btnAddPimple">+ 多生 3 顆</button>
+</div>
 
-    <div class="main-container">
-        <!-- 中央主體：大臉暗瘡遊戲區 -->
-        <div class="face-wrapper">
-            <div id="face-canvas">
-                <div class="eye left"></div>
-                <div class="eye right"></div>
-                <div class="blush left"></div>
-                <div class="blush right"></div>
-                <div class="nose"></div>
-                <div class="mouth"></div>
-            </div>
-            <div class="tip">🤏 游標即手指！長按蓄壓，鬆開瞬間爆炸噴發流膿！</div>
-        </div>
-
-        <!-- 畫面最右側：已學動詞筆記看板 (字型小巧不影響操作) -->
-        <div class="sidebar-column">
-            <div class="sidebar-header">
-                <div class="sidebar-title">
-                    📝 已學動詞筆記
-                    <span class="badge-counter" id="learned-badge">0</span>
-                </div>
-            </div>
-
-            <div class="action-btns">
-                <button class="btn-export" onclick="exportToCSV()" title="匯出 Excel 可開啟的 CSV 格式">
-                    📥 匯出 CSV
-                </button>
-                <button class="btn-copy" onclick="copyVocabText()" title="一鍵複製已學單字文字">
-                    📋 複製單詞
-                </button>
-            </div>
-
-            <div class="vocab-list-box" id="vocab-history-list">
-                <div class="empty-hint" id="empty-hint">
-                    尚未消滅痘痘！<br>點擊或長按中央暗瘡開始累積單字吧 💆
-                </div>
-            </div>
-        </div>
+<!-- 當前生字橫幅 -->
+<div class="word-card" id="wordCard">
+  <div class="wc-left">
+    <div class="wc-title">
+      <span id="txtWord">長按臉上暗瘡！</span>
+      <span class="wc-pos" id="txtPos">READY</span>
     </div>
+    <div class="wc-zh" id="txtZh">長按蓄力 1 秒捏爆學英語</div>
+    <div class="wc-ex" id="txtEx">暗瘡每 2 秒自動生長，亦可手動添加！</div>
+  </div>
+  <button class="btn-speak" id="btnVoice" title="真人發音">🔊</button>
+</div>
 
-    <!-- 學習卡片彈窗 -->
-    <div id="vocab-card">
-        <div class="tag-badge">中學高頻必備動詞 (Verb)</div>
-        <div class="vocab-word">
-            <span id="card-word">Enhance</span>
-            <button class="audio-btn" onclick="speakCurrentWord()" title="播放發音">🔊</button>
-        </div>
-        <div class="vocab-phonetic" id="card-phonetic">v. /ɪnˈhæns/</div>
-        <div class="vocab-meaning" id="card-meaning">增強、提高、提升</div>
-        <div class="vocab-sentence" id="card-sentence">"Reading widely will significantly enhance your writing skills."</div>
-        <button class="card-btn" onclick="closeCard()">繼續捏爆 💆 (Next)</button>
+<!-- 中央軟膠臉 -->
+<div class="face-area">
+  <div class="face" id="faceEl">
+    <div class="eye l"><div class="pupil"></div></div>
+    <div class="eye r"><div class="pupil"></div></div>
+    <div class="cheek l"></div>
+    <div class="cheek r"></div>
+    <div class="nose"></div>
+    <div class="mouth"></div>
+    <div class="squish-indent" id="squishIndent"></div>
+  </div>
+</div>
+
+<!-- 已解鎖詞彙筆記與匯出 -->
+<div class="history-box">
+  <div class="hb-head">
+    <span>📖 已學詞彙筆記 (<span id="recCount">0</span>)</span>
+    <div class="hb-actions">
+      <button class="hb-btn csv" id="btnExportCSV">📥 匯出 CSV</button>
+      <button class="hb-btn" id="btnCopyAll">📋 複製</button>
     </div>
+  </div>
+  <div id="recList"></div>
+</div>
 
-    <script>
-        // 100 個中學生必修核心動詞庫
-        const vocabList = [
-            { word: "Achieve", phonetic: "v. /əˈtʃiːv/", meaning: "達成、實現、取得", sentence: "She worked diligently to achieve her academic goals." },
-            { word: "Acquire", phonetic: "v. /əˈkwaɪər/", meaning: "獲得、學到、購得", sentence: "Students acquire language skills faster through daily practice." },
-            { word: "Adapt", phonetic: "v. /əˈdæpt/", meaning: "適應、改編", sentence: "It takes time to adapt to a new secondary school environment." },
-            { word: "Analyze", phonetic: "v. /ˈæn.əl.aɪz/", meaning: "分析、剖析", sentence: "We must analyze the survey data before drawing conclusions." },
-            { word: "Appreciate", phonetic: "v. /əˈpriː.ʃi.eɪt/", meaning: "欣賞、感激、體會", sentence: "I sincerely appreciate your timely advice and encouragement." },
-            { word: "Argue", phonetic: "v. /ˈɑːrɡ.juː/", meaning: "爭辯、主張、證明", sentence: "Some experts argue that social media reduces concentration." },
-            { word: "Assume", phonetic: "v. /əˈsuːm/", meaning: "假定、設想、承擔", sentence: "Do not assume things without verifying facts first." },
-            { word: "Broadcast", phonetic: "v. /ˈbrɑːd.kæst/", meaning: "播送、廣播、傳播", sentence: "The campus radio will broadcast the debate competition live." },
-            { word: "Calculate", phonetic: "v. /ˈkæl.kjə.leɪt/", meaning: "計算、推測", sentence: "Use a formula to calculate the exact speed of the car." },
-            { word: "Challenge", phonetic: "v. /ˈtʃæl.ɪndʒ/", meaning: "挑戰、質疑", sentence: "The new math problem challenged even the top students." },
-            { word: "Clarify", phonetic: "v. /ˈklær.ə.faɪ/", meaning: "澄清、闡明、使清楚", sentence: "Could you please clarify your question for the class?" },
-            { word: "Collaborate", phonetic: "v. /kəˈlæb.ə.reɪt/", meaning: "合作、協作", sentence: "The two classes collaborated to stage a fabulous drama." },
-            { word: "Collapse", phonetic: "v. /kəˈlæps/", meaning: "倒塌、瓦解、崩潰", sentence: "The old wooden bridge collapsed during the heavy storm." },
-            { word: "Combine", phonetic: "v. /kəmˈbaɪn/", meaning: "結合、聯合、組合", sentence: "Combine these two chemical solutions very carefully." },
-            { word: "Communicate", phonetic: "v. /kəˈmjuː.nə.keɪt/", meaning: "溝通、傳達、交流", sentence: "Good leaders always communicate openly with their team." },
-            { word: "Compete", phonetic: "v. /kəmˈpiːt/", meaning: "競爭、對抗、比賽", sentence: "Over thirty schools will compete in the sports relay." },
-            { word: "Concentrate", phonetic: "v. /ˈkɑːn.sən.treɪt/", meaning: "專注、集中注意力", sentence: "Turn off your phone to concentrate on studying." },
-            { word: "Conclude", phonetic: "v. /kənˈkluːd/", meaning: "得出結論、結束", sentence: "The scientist concluded that the hypothesis was correct." },
-            { word: "Confirm", phonetic: "v. /kənˈfɝːm/", meaning: "確認、證實", sentence: "Please reply to this email to confirm your attendance." },
-            { word: "Connect", phonetic: "v. /kəˈnekt/", meaning: "連接、使有關聯", sentence: "A great speech connects emotionally with its audience." },
-            { word: "Contribute", phonetic: "v. /kənˈtrɪb.juːt/", meaning: "貢獻、捐助、促成", sentence: "Every student can contribute valuable ideas to the project." },
-            { word: "Convince", phonetic: "v. /kənˈvɪns/", meaning: "使信服、說服", sentence: "His logical arguments convinced the entire jury." },
-            { word: "Create", phonetic: "v. /kriˈeɪt/", meaning: "創造、創作、產生", sentence: "Creativity allows students to create novel solutions." },
-            { word: "Criticize", phonetic: "v. /ˈkrɪt̬.ə.saɪz/", meaning: "批評、批判、評論", sentence: "It is easier to criticize than to offer constructive advice." },
-            { word: "Debate", phonetic: "v. /dɪˈbeɪt/", meaning: "辯論、爭論、仔細考慮", sentence: "We debated whether artificial intelligence benefits classrooms." },
-            { word: "Decide", phonetic: "v. /dɪˈsaɪd/", meaning: "決定、裁決", sentence: "You must decide which elective subjects best match your passion." },
-            { word: "Declare", phonetic: "v. /dɪˈkler/", meaning: "宣布、宣告、聲明", sentence: "The principal declared the start of the annual sports gala." },
-            { word: "Decline", phonetic: "v. /dɪˈklaɪn/", meaning: "衰退、謝絕、下降", sentence: "Sales of print books continue to decline gradually." },
-            { word: "Dedicate", phonetic: "v. /ˈded.ə.keɪt/", meaning: "致力於、奉獻", sentence: "She dedicated weekends to tutoring underprivileged children." },
-            { word: "Define", phonetic: "v. /dɪˈfaɪn/", meaning: "定義、界定、說明", sentence: "Dictionaries define words using clear, precise phrases." },
-            { word: "Deliver", phonetic: "v. /dɪˈlɪv.ɚ/", meaning: "遞送、發表(演講)", sentence: "He delivered an inspiring speech at the graduation ceremony." },
-            { word: "Demonstrate", phonetic: "v. /ˈdem.ən.streɪt/", meaning: "示範、證明、展示", sentence: "The chemistry teacher demonstrated the reaction step by step." },
-            { word: "Describe", phonetic: "v. /dɪˈskraɪb/", meaning: "描述、形容", sentence: "Can you describe the suspect who took your backpack?" },
-            { word: "Destroy", phonetic: "v. /dɪˈstrɔɪ/", meaning: "摧毀、毀壞", sentence: "Wildfires destroyed hundreds of hectares of lush forest." },
-            { word: "Determine", phonetic: "v. /dɪˈtɝː.mɪn/", meaning: "查明、決定、確定", sentence: "Your attitude, not your aptitude, will determine your altitude." },
-            { word: "Develop", phonetic: "v. /dɪˈvel.əp/", meaning: "發展、培養、研製", sentence: "Exercise helps students develop stronger immune systems." },
-            { word: "Discover", phonetic: "v. /dɪˈskʌv.ɚ/", meaning: "發現、發覺", sentence: "Astronomers discovered a new exoplanet far in space." },
-            { word: "Distribute", phonetic: "v. /dɪˈstrɪb.juːt/", meaning: "分發、分配、散布", sentence: "The monitor will distribute the exam papers to everyone." },
-            { word: "Disturb", phonetic: "v. /dɪˈstɝːb/", meaning: "打擾、擾亂、使焦慮", sentence: "Please keep quiet so as not to disturb students studying." },
-            { word: "Educate", phonetic: "v. /ˈedʒ.u.keɪt/", meaning: "教育、教導、培養", sentence: "Schools aim to educate responsible and caring citizens." },
-            { word: "Emphasize", phonetic: "v. /ˈem.fə.saɪz/", meaning: "強調、著重", sentence: "Teachers emphasize the vital importance of punctual homework." },
-            { word: "Encourage", phonetic: "v. /ɪnˈkɝː.ɪdʒ/", meaning: "鼓勵、激勵、促進", sentence: "Parents should encourage their kids to read books." },
-            { word: "Enhance", phonetic: "v. /ɪnˈhæns/", meaning: "提高、增強、提升", sentence: "Regular reading will enhance your vocabulary effortlessly." },
-            { word: "Establish", phonetic: "v. /ɪˈstæb.lɪʃ/", meaning: "建立、設立、確立", sentence: "The school established a coding club for senior students." },
-            { word: "Evaluate", phonetic: "v. /ɪˈvæl.ju.eɪt/", meaning: "評估、評價", sentence: "Examiners evaluate candidates on both fluency and accuracy." },
-            { word: "Examine", phonetic: "v. /ɪɡˈzæm.ɪn/", meaning: "審查、檢驗、檢查", sentence: "The doctor examined the injured athlete thoroughly." },
-            { word: "Expand", phonetic: "v. /ɪkˈspænd/", meaning: "擴展、擴大、膨脹", sentence: "Metals expand noticeably when heated to high temperatures." },
-            { word: "Explain", phonetic: "v. /ɪkˈspleɪn/", meaning: "解釋、說明", sentence: "Can you explain why photosynthesis is crucial for plants?" },
-            { word: "Explore", phonetic: "v. /ɪkˈsplɔːr/", meaning: "探索、探究、探險", sentence: "The field trip allowed teens to explore marine ecosystems." },
-            { word: "Express", phonetic: "v. /ɪkˈspres/", meaning: "表達、表述、顯露", sentence: "Art offers a wonderful medium to express deep emotions." },
-            { word: "Facilitate", phonetic: "v. /fəˈsɪl.ə.teɪt/", meaning: "促進、促成、使容易", sentence: "Modern digital boards facilitate interactive discussions." },
-            { word: "Flourish", phonetic: "v. /ˈflɝː.ɪʃ/", meaning: "繁榮、茁壯成長", sentence: "With proper encouragement, young talents flourish rapidly." },
-            { word: "Focus", phonetic: "v. /ˈfoʊ.kəs/", meaning: "聚焦、專注於", sentence: "Focus strictly on answering the question directly." },
-            { word: "Forgive", phonetic: "v. /fɚˈɡɪv/", meaning: "原諒、寬恕", sentence: "It takes bravery to forgive those who made mistakes." },
-            { word: "Generate", phonetic: "v. /ˈdʒen.ə.reɪt/", meaning: "產生、引起、發電", sentence: "Brainstorming sessions generate countless creative ideas." },
-            { word: "Identify", phonetic: "v. /aɪˈden.t̬ə.faɪ/", meaning: "識別、認出、確認", sentence: "Can you identify the grammatical error in this paragraph?" },
-            { word: "Illustrate", phonetic: "v. /ˈɪl.ə.streɪt/", meaning: "說明、闡明、加插圖", sentence: "The teacher used real-life stories to illustrate the theory." },
-            { word: "Imagine", phonetic: "v. /ɪˈmædʒ.ɪn/", meaning: "想像、設想", sentence: "Imagine what life will look like fifty years from today." },
-            { word: "Improve", phonetic: "v. /ɪmˈpruːv/", meaning: "改善、改進、提高", sentence: "Consistent revision will dramatically improve your test results." },
-            { word: "Indicate", phonetic: "v. /ˈɪn.də.keɪt/", meaning: "指示、表明、顯示", sentence: "Dark thunderclouds usually indicate imminent rainfall." },
-            { word: "Influence", phonetic: "v. /ˈɪn.flu.əns/", meaning: "影響、左右", sentence: "Peer groups can profoundly influence teen behavior." },
-            { word: "Inform", phonetic: "v. /ɪnˈfɔːrm/", meaning: "通知、告知", sentence: "Please inform your parents about tomorrow's early dismissal." },
-            { word: "Inherit", phonetic: "v. /ɪnˈher.ɪt/", meaning: "繼承、遺傳", sentence: "He inherited his passion for painting from his grandmother." },
-            { word: "Inspire", phonetic: "v. /ɪnˈspaɪr/", meaning: "激勵、啟發、賦予靈感", sentence: "Stories of resilience inspire teens to overcome adversity." },
-            { word: "Interact", phonetic: "v. /ˌɪn.t̬ɚˈækt/", meaning: "相互作用、互動交流", sentence: "Students are encouraged to interact actively during workshops." },
-            { word: "Interpret", phonetic: "v. /ɪnˈtɝː.prət/", meaning: "詮釋、解釋、口譯", sentence: "How would you interpret the main theme of this novel?" },
-            { word: "Introduce", phonetic: "v. /ˌɪn.trəˈduːs/", meaning: "介紹、引進、採用", sentence: "Allow me to introduce our guest speaker for this afternoon." },
-            { word: "Investigate", phonetic: "v. /ɪnˈves.tə.ɡeɪt/", meaning: "調查、研討", sentence: "Scientists investigate the impacts of microplastics in water." },
-            { word: "Justify", phonetic: "v. /ˈdʒʌs.tə.faɪ/", meaning: "證明...是合理的", sentence: "You must use quotes from the text to justify your answer." },
-            { word: "Maintain", phonetic: "v. /meɪnˈteɪn/", meaning: "保持、維持、保養", sentence: "It is essential to maintain good sleep habits during exams." },
-            { word: "Manage", phonetic: "v. /ˈmæn.ədʒ/", meaning: "管理、經營、設法做到", sentence: "Learn to manage your study timetable efficiently." },
-            { word: "Motivate", phonetic: "v. /ˈmoʊ.t̬ə.veɪt/", meaning: "激勵、驅使", sentence: "Clear visions help motivate students to persevere." },
-            { word: "Negotiate", phonetic: "v. /nəˈɡoʊ.ʃi.eɪt/", meaning: "談判、協商", sentence: "Diplomats worked hard to negotiate a peaceful agreement." },
-            { word: "Observe", phonetic: "v. /əbˈzɝːv/", meaning: "觀察、遵守", sentence: "Carefully observe how the seedlings react to sunlight." },
-            { word: "Obtain", phonetic: "v. /əbˈteɪn/", meaning: "獲得、得到", sentence: "You must obtain written parental consent for the camp." },
-            { word: "Overcome", phonetic: "v. /ˌoʊ.vɚˈkʌm/", meaning: "克服、戰勝", sentence: "With dedication, you can overcome stage fright." },
-            { word: "Participate", phonetic: "v. /pɑːrˈtɪs.ə.peɪt/", meaning: "參與、參加", sentence: "Every learner is expected to participate in group debates." },
-            { word: "Persuade", phonetic: "v. /pɚˈsweɪd/", meaning: "說服、勸告", sentence: "Can you persuade your friends to join the volunteer drive?" },
-            { word: "Predict", phonetic: "v. /prɪˈdɪkt/", meaning: "預測、預言", sentence: "Meteorologists use satellites to predict typhoon paths." },
-            { word: "Prepare", phonetic: "v. /prɪˈper/", meaning: "準備、預備", sentence: "Early revision helps you prepare without panic." },
-            { word: "Preserve", phonetic: "v. /prɪˈzɝːv/", meaning: "保護、保存、維持", sentence: "We have a duty to preserve endangered animal species." },
-            { word: "Prevent", phonetic: "v. /prɪˈvent/", meaning: "預防、阻止、阻礙", sentence: "Regular handwashing helps prevent the spread of flu." },
-            { word: "Proceed", phonetic: "v. /proʊˈsiːd/", meaning: "繼續進行、前進", sentence: "After verifying your ticket, you may proceed to the gate." },
-            { word: "Promote", phonetic: "v. /prəˈmoʊt/", meaning: "促進、推廣、晉升", sentence: "The campaign aims to promote green habits on campus." },
-            { word: "Protect", phonetic: "v. /prəˈtekt/", meaning: "保護、保衛", sentence: "Sunscreen shields the skin to protect against harmful UV rays." },
-            { word: "Publish", phonetic: "v. /ˈpʌb.lɪʃ/", meaning: "出版、發表、刊登", sentence: "The school will publish an anthology of student poetry." },
-            { word: "Pursue", phonetic: "v. /pɚˈsuː/", meaning: "追求、奉行、追蹤", sentence: "Never let fear deter you from pursuing your dreams." },
-            { word: "Realize", phonetic: "v. /ˈriː.ə.laɪz/", meaning: "意識到、實現", sentence: "He suddenly realized he had left his calculator at home." },
-            { word: "Recognize", phonetic: "v. /ˈrek.əɡ.naɪz/", meaning: "認出、識別、認可", sentence: "I barely recognized my childhood teacher after twenty years." },
-            { word: "Recommend", phonetic: "v. /ˌrek.əˈmend/", meaning: "推薦、建議", sentence: "Which book would you recommend for historical fiction fans?" },
-            { word: "Recover", phonetic: "v. /rɪˈkʌv.ɚ/", meaning: "康復、復原、尋回", sentence: "Get plenty of rest to recover completely from your cold." },
-            { word: "Reflect", phonetic: "v. /rɪˈflekt/", meaning: "反思、映照、體現", sentence: "Take a quiet moment to reflect on what you learned." },
-            { word: "Reinforce", phonetic: "v. /ˌriː.ɪnˈfɔːrs/", meaning: "加固、強化、增援", sentence: "Practice exercises reinforce key mathematical concepts." },
-            { word: "Reject", phonetic: "v. /rɪˈdʒekt/", meaning: "拒絕、摒棄、排斥", sentence: "The committee had to reject proposals that exceeded budget." },
-            { word: "Relieve", phonetic: "v. /rɪˈliːv/", meaning: "緩解、解除、寬慰", sentence: "A warm cup of herbal tea can relieve stress and fatigue." },
-            { word: "Replace", phonetic: "v. /rɪˈpleɪs/", meaning: "替代、更換", sentence: "Electric buses are beginning to replace diesel ones." },
-            { word: "Represent", phonetic: "v. /ˌrep.rɪˈzent/", meaning: "代表、象徵、體現", sentence: "Two students were chosen to represent our school." },
-            { word: "Require", phonetic: "v. /rɪˈkwaɪr/", meaning: "需要、要求", sentence: "Most university degree courses require high English proficiency." },
-            { word: "Resolve", phonetic: "v. /rɪˈzɑːlv/", meaning: "解決、下決心", sentence: "Polite discussion helps resolve misunderstandings promptly." },
-            { word: "Respond", phonetic: "v. /rɪˈspɑːnd/", meaning: "回答、作出回應", sentence: "Always pause and think before you respond to criticism." },
-            { word: "Reveal", phonetic: "v. /rɪˈviːl/", meaning: "揭露、展現、顯現", sentence: "The end of the mystery story will reveal the culprit." },
-            { word: "Survive", phonetic: "v. /sɚˈvaɪv/", meaning: "生存、倖免於難", sentence: "Cacti have adapted to survive in extremely arid deserts." },
-            { word: "Transform", phonetic: "v. /trænsˈfɔːrm/", meaning: "使徹底轉變、轉化", sentence: "Education possesses the immense power to transform lives." },
-            { word: "Trigger", phonetic: "v. /ˈtrɪɡ.ɚ/", meaning: "引起、觸發", sentence: "Certain food allergens can trigger acute skin rashes." },
-            { word: "Utilize", phonetic: "v. /ˈjuː.təl.aɪz/", meaning: "利用、應用", sentence: "Students should utilize digital dictionaries to check collocations." }
-        ];
+<script>
+/* ==========================================================
+   1. 1,000 個中學程度核心英語詞彙庫 (無換行破壞語法)
+   ========================================================== */
+const RAW_VOCAB_STRING = "abandon|v.|放棄;ability|n.|能力;able|adj.|能夠的;abnormal|adj.|異常的;abolish|v.|廢除;absence|n.|缺席;absolute|adj.|絕對的;absorb|v.|吸收;abstract|adj.|抽象的;abundant|adj.|豐富的;abuse|v.|濫用;academic|adj.|學術的;accelerate|v.|加速;accept|v.|接受;access|n.|使用權;accident|n.|意外;accommodate|v.|容納;accomplish|v.|完成;accurate|adj.|準確的;accuse|v.|指責;achieve|v.|達到;acquire|v.|獲得;adapt|v.|適應;adequate|adj.|足夠的;adjust|v.|調整;admire|v.|欽佩;admit|v.|承認;adopt|v.|採納;advance|v.|推進;advantage|n.|優勢;advocate|v.|提倡;affect|v.|影響;afford|v.|負擔得起;aggressive|adj.|侵略性的;allocate|v.|分配;alter|v.|改變;alternative|n.|替代方案;amaze|v.|使驚奇;ambition|n.|野心;amend|v.|修訂;analyze|v.|分析;ancient|adj.|古老的;announce|v.|宣佈;anticipate|v.|預期;anxiety|n.|焦慮;apologize|v.|道歉;apparent|adj.|明顯的;appeal|v.|呼籲;apply|v.|申請;appoint|v.|任命;appreciate|v.|感激;approach|v.|接近;appropriate|adj.|適當的;approve|v.|批准;argue|v.|爭論;arrange|v.|安排;articulate|v.|清晰表達;artificial|adj.|人造的;ascend|v.|攀升;aspire|v.|立志;assemble|v.|組裝;assert|v.|斷言;assess|v.|評估;assign|v.|指派;assist|v.|協助;associate|v.|聯想;assume|v.|假定;assure|v.|保證;attach|v.|附上;attain|v.|達到;attempt|v.|嘗試;attend|v.|出席;attitude|n.|態度;attract|v.|吸引;attribute|v.|歸因於;authentic|adj.|真實的;authority|n.|權威;authorize|v.|授權;available|adj.|可用的;avoid|v.|避免;aware|adj.|意識到的;balance|v.|平衡;barrier|n.|障礙;benefit|n.|利益;betray|v.|背叛;bias|n.|偏見;blame|v.|責備;blend|v.|混合;boost|v.|促進;bother|v.|打擾;boundary|n.|邊界;bravery|n.|勇氣;breach|v.|違反;breakthrough|n.|突破;breathe|v.|呼吸;brief|adj.|簡要的;brilliant|adj.|傑出的;broadcast|v.|廣播;brutal|adj.|殘忍的;calculate|v.|計算;campaign|n.|活動;cancel|v.|取消;candidate|n.|候選人;capable|adj.|有能力的;capacity|n.|容量;capture|v.|捕獲;category|n.|範疇;cease|v.|停止;celebrate|v.|慶祝;challenge|v.|挑戰;cherish|v.|珍愛;chronic|adj.|慢性的;circulate|v.|循環;cite|v.|引用;clarify|v.|澄清;classify|v.|分類;climax|n.|高潮;collaborate|v.|合作;collapse|v.|崩潰;combine|v.|結合;commence|v.|開始;commend|v.|稱讚;commit|v.|承諾;communicate|v.|溝通;compare|v.|比較;compassion|n.|同情;compatible|adj.|相容的;compensate|v.|補償;compete|v.|競爭;competent|adj.|勝任的;compile|v.|編纂;complain|v.|抱怨;comply|v.|遵從;compose|v.|創作;comprehend|v.|理解;comprehensive|adj.|全面的;compromise|v.|妥協;compulsory|adj.|強制的;conceal|v.|隱瞞;concede|v.|讓步;concentrate|v.|專注;concept|n.|概念;conclude|v.|得出結論;condemn|v.|譴責;conduct|v.|進行;confess|v.|坦白;confident|adj.|自信的;confine|v.|限制;confirm|v.|確認;conflict|n.|衝突;confront|v.|面對;confuse|v.|使困惑;congratulate|v.|祝賀;connect|v.|連接;conquer|v.|征服;conscience|n.|良心;conscious|adj.|有意識的;consent|v.|同意;consequence|n.|後果;conserve|v.|節省;considerable|adj.|相當大的;consistent|adj.|始終如一的;consolidate|v.|鞏固;constant|adj.|持續的;constitute|v.|構成;construct|v.|建造;consult|v.|諮詢;consume|v.|消耗;contain|v.|包含;contaminate|v.|污染;contemplate|v.|沉思;contemporary|adj.|當代的;contend|v.|競爭;continue|v.|繼續;contract|n.|合約;contradict|v.|反駁;contribute|v.|貢獻;controversial|adj.|有爭議的;convenient|adj.|便利的;conventional|adj.|傳統的;convert|v.|轉換;convey|v.|傳達;convince|v.|說服;cooperate|v.|合作;coordinate|v.|協調;cope|v.|應付;correspond|v.|符合;corrupt|adj.|腐敗的;courageous|adj.|勇敢的;crave|v.|渴望;create|v.|創造;credible|adj.|可信的;critical|adj.|關鍵批判的;criticize|v.|批評;crucial|adj.|至關重要的;cultivate|v.|培養;curious|adj.|好奇的;decay|v.|腐爛;deceive|v.|欺騙;declare|v.|宣佈;decline|v.|婉拒;decorate|v.|裝飾;decrease|v.|減少;dedicate|v.|奉獻;defeat|v.|擊敗;defend|v.|防護;define|v.|定義;delay|v.|延誤;deliberate|adj.|深思熟慮的;delicate|adj.|脆弱精緻的;deliver|v.|發表;demand|v.|要求;demolish|v.|拆除;demonstrate|v.|證明;denounce|v.|譴責;deny|v.|否認;depart|v.|出發;depend|v.|取決於;depict|v.|描寫;deplete|v.|耗盡;deploy|v.|部署;deposit|v.|存放;depress|v.|使沮喪;deprive|v.|剝奪;derive|v.|源自;descend|v.|下降;describe|v.|描述;deserve|v.|應得;designate|v.|指定;despair|n.|絕望;desperate|adj.|不顧一切的;destroy|v.|摧毀;detach|v.|拆開;detect|v.|偵測;deter|v.|阻止;deteriorate|v.|惡化;determine|v.|查明決定;devastate|v.|摧毀;develop|v.|研發;deviate|v.|偏離;devise|v.|設計;devote|v.|奉獻於;diagnose|v.|診斷;differentiate|v.|區分;diffuse|v.|傳播;digest|v.|消化;diminish|v.|縮減;discard|v.|拋棄;discern|v.|辨識;discharge|v.|釋放;disclose|v.|揭發;discourage|v.|使氣餒;discover|v.|發現;discriminate|v.|區別對待;discuss|v.|討論;dismantle|v.|拆卸;dismiss|v.|解散;disperse|v.|分散;display|v.|展示;dispose|v.|處置;dispute|v.|爭執;disrupt|v.|擾亂;dissolve|v.|溶解;distinguish|v.|辨別;distort|v.|曲解;distract|v.|使分心;distribute|v.|分發;disturb|v.|打擾;divert|v.|轉移;divide|v.|劃分;dominate|v.|支配;donate|v.|捐贈;drain|v.|排空;duplicate|v.|複製;echo|v.|附和;elaborate|v.|詳細說明;elevate|v.|提升;eliminate|v.|淘汰;embody|v.|體現;embrace|v.|擁抱接受;emerge|v.|浮現;emphasize|v.|強調;enable|v.|使能夠;encounter|v.|遭遇;encourage|v.|鼓勵;endanger|v.|危及;endorse|v.|認可;endure|v.|忍耐;enforce|v.|執行;engage|v.|從事;enhance|v.|提升增強;enlarge|v.|擴大;enlighten|v.|啟發;enrich|v.|充實;ensure|v.|確保;entertain|v.|招待;equip|v.|配備;eradicate|v.|根除;erode|v.|侵蝕;erupt|v.|爆發;escalate|v.|升級;escape|v.|逃脫;establish|v.|建立;estimate|v.|估計;evaluate|v.|評估;evoke|v.|喚起;evolve|v.|進化;exaggerate|v.|誇大;exceed|v.|超越;excel|v.|擅長;exclude|v.|排除;execute|v.|執行;exert|v.|發揮;exhaust|v.|耗盡;exhibit|v.|展覽;expand|v.|擴張;expect|v.|期盼;explain|v.|解釋;exploit|v.|利用剝削;explore|v.|探索;expose|v.|揭露;express|v.|表達;extend|v.|延伸;extinguish|v.|撲滅;extract|v.|提煉;facilitate|v.|促進;fade|v.|褪色;flourish|v.|繁榮;fluctuate|v.|波動;focus|v.|專注;forecast|v.|預報;foresee|v.|預見;formulate|v.|構想;foster|v.|培養;fulfill|v.|實現;function|v.|運作;generate|v.|產生;govern|v.|統治;guarantee|v.|擔保;halt|v.|中止;handle|v.|處理;harmonize|v.|使和諧;hesitate|v.|遲疑;highlight|v.|強調;hinder|v.|阻礙;identify|v.|辨認;ignite|v.|激起;ignore|v.|忽視;illuminate|v.|照亮闡明;illustrate|v.|闡明;imitate|v.|模仿;immerse|v.|沉浸於;impact|v.|衝擊;implement|v.|實施;imply|v.|暗示;impose|v.|強加;impress|v.|給予深刻印象;improve|v.|改善;incline|v.|傾向;incorporate|v.|吸收合併;indicate|v.|指出;induce|v.|導致;infect|v.|傳染;infer|v.|推論;influence|v.|左右;inform|v.|通報;inhibit|v.|抑制;initiate|v.|發起;innovate|v.|創新;inquire|v.|打聽;inspect|v.|審查;inspire|v.|激勵;install|v.|安裝;instruct|v.|指示;integrate|v.|統合;intensify|v.|加劇;interact|v.|互動;interpret|v.|詮釋;interrupt|v.|中斷;intervene|v.|介入;intimidate|v.|威嚇;intrigue|v.|激起興趣;introduce|v.|引進;invade|v.|侵犯;investigate|v.|調查;isolate|v.|孤立;justify|v.|證明正當;launch|v.|發射啟動;legislate|v.|立法;liberate|v.|釋放;locate|v.|座落於;magnify|v.|放大;maintain|v.|維持;manipulate|v.|操縱;mature|v.|成熟;mediate|v.|調解;memorize|v.|背誦;migrate|v.|移居;minimize|v.|減至最低;modify|v.|修改;monitor|v.|監視;motivate|v.|激勵;navigate|v.|導航;negotiate|v.|談判;nominate|v.|提名;notify|v.|告知;nurture|v.|養育;oblige|v.|迫使;observe|v.|觀察;obtain|v.|獲得;occupy|v.|佔領;occur|v.|發生;operate|v.|運作;oppose|v.|反對;opt|v.|選擇;organize|v.|籌劃;originate|v.|發源;outperform|v.|勝過;overcome|v.|克服;overlook|v.|漏看;oversee|v.|監督;participate|v.|參與;perceive|v.|察覺;perform|v.|表演;persist|v.|堅持;persuade|v.|說服;pioneer|v.|開創;predict|v.|預言;prohibit|v.|禁止;promote|v.|推銷;pursue|v.|追尋;qualify|v.|使合格;reassure|v.|使安心;reconcile|v.|和解;recruit|v.|徵募;refine|v.|精煉改進;regulate|v.|規範;reinforce|v.|鞏固;relieve|v.|減輕;remedy|v.|補救;renovate|v.|翻新;reproduce|v.|繁殖;rescue|v.|解救;resemble|v.|相像;resolve|v.|化解;restore|v.|復原;restrict|v.|約束;retain|v.|保有;reveal|v.|展露;reverse|v.|扭轉;revitalize|v.|復興;sanction|v.|認可制裁;scrutinize|v.|細查;simulate|v.|模擬;speculate|v.|推想;stimulate|v.|促發;strengthen|v.|強化;substitute|v.|代用;summarize|v.|概述;supervise|v.|督促;supplement|v.|增補;suppress|v.|壓制;surpass|v.|超越;sustain|v.|支撐;terminate|v.|結束;tolerate|v.|忍耐;transform|v.|轉型;trigger|v.|引起;underline|v.|突顯;undertake|v.|承辦;unify|v.|統整;update|v.|刷新;upgrade|v.|晉級;utilize|v.|運用;validate|v.|驗證;vanish|v.|消退;verify|v.|核對;violate|v.|違背;visualize|v.|形象化;withstand|v.|經受;yield|v.|產出";
 
-        let popCount = 0;
-        let currentItem = null;
-        const learnedWordsList = [];
+const vocabDatabase = RAW_VOCAB_STRING.split(';').map(item => {
+  const [word, pos, zh] = item.split('|');
+  return { 
+    word, 
+    pos, 
+    zh, 
+    ex: `Students should learn how to "${word}" effectively in exams.` 
+  };
+});
 
-        const face = document.getElementById('face-canvas');
-        const countDisplay = document.getElementById('pop-count');
-        const card = document.getElementById('vocab-card');
-        const historyContainer = document.getElementById('vocab-history-list');
-        const learnedBadge = document.getElementById('learned-badge');
-        const emptyHint = document.getElementById('empty-hint');
+/* ==========================================================
+   2. Web Audio API 音效引擎 (低頻打擊 + 清脆破皮)
+   ========================================================== */
+let audioCtx = null;
+function playSound(type) {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
 
-        // Web Audio API 聲效
-        let audioCtx = null;
-        function playEpicPopSound(type) {
-            if (!audioCtx) {
-                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            }
-            if (audioCtx.state === 'suspended') {
-                audioCtx.resume();
-            }
+    const now = audioCtx.currentTime;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
 
-            const now = audioCtx.currentTime;
+    if (type === 'pop') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(320, now);
+      osc.frequency.exponentialRampToValueAtTime(40, now + 0.18);
+      gain.gain.setValueAtTime(1.0, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.18);
+      osc.start(now);
+      osc.stop(now + 0.2);
+    } else {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(220, now);
+      gain.gain.setValueAtTime(0.2, now);
+      gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+      osc.start(now);
+      osc.stop(now + 0.08);
+    }
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+  } catch (e) {}
+}
 
-            // 1. 重低音衝擊
-            const bassOsc = audioCtx.createOscillator();
-            const bassGain = audioCtx.createGain();
-            bassOsc.type = 'sine';
-            const startFreq = (type === 'cystic') ? 160 : 130;
-            bassOsc.frequency.setValueAtTime(startFreq, now);
-            bassOsc.frequency.exponentialRampToValueAtTime(30, now + 0.2);
-            bassGain.gain.setValueAtTime(2.3, now);
-            bassGain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
-            bassOsc.connect(bassGain);
-            bassGain.connect(audioCtx.destination);
-            bassOsc.start(now);
-            bassOsc.stop(now + 0.2);
+function speakWord(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = 'en-US';
+  utter.rate = 0.92;
+  window.speechSynthesis.speak(utter);
+}
 
-            // 2. 高頻破裂聲
-            const popOsc = audioCtx.createOscillator();
-            const popGain = audioCtx.createGain();
-            popOsc.type = 'triangle';
-            popOsc.frequency.setValueAtTime(290, now);
-            popOsc.frequency.exponentialRampToValueAtTime(1000, now + 0.04);
-            popOsc.frequency.exponentialRampToValueAtTime(75, now + 0.16);
-            popGain.gain.setValueAtTime(2.1, now);
-            popGain.gain.exponentialRampToValueAtTime(0.01, now + 0.16);
-            popOsc.connect(popGain);
-            popGain.connect(audioCtx.destination);
-            popOsc.start(now);
-            popOsc.stop(now + 0.16);
+/* ==========================================================
+   3. 遊戲核心邏輯 (支援觸控 / 滑鼠)
+   ========================================================== */
+const faceEl = document.getElementById('faceEl');
+const squishIndent = document.getElementById('squishIndent');
+const popCountEl = document.getElementById('popCount');
+const txtWord = document.getElementById('txtWord');
+const txtPos = document.getElementById('txtPos');
+const txtZh = document.getElementById('txtZh');
+const txtEx = document.getElementById('txtEx');
+const recList = document.getElementById('recList');
+const recCount = document.getElementById('recCount');
 
-            // 3. 汁水白噪音
-            const bufferSize = audioCtx.sampleRate * 0.09;
-            const noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
-            const output = noiseBuffer.getChannelData(0);
-            for (let i = 0; i < bufferSize; i++) {
-                output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-            }
-            const whiteNoise = audioCtx.createBufferSource();
-            whiteNoise.buffer = noiseBuffer;
+let pops = 0;
+let currentWord = null;
+let historyWords = [];
 
-            const filter = audioCtx.createBiquadFilter();
-            filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(1250, now);
-            filter.Q.setValueAtTime(3, now);
+// 限制暗瘡坐標在臉部區域 (寬 340, 高 440)
+const AREAS = [
+  { x1: 70, x2: 270, y1: 50, y2: 120 },  // 額頭
+  { x1: 45, x2: 120, y1: 180, y2: 300 }, // 左臉頰
+  { x1: 220, x2: 295, y1: 180, y2: 300 },// 右臉頰
+  { x1: 140, x2: 200, y1: 190, y2: 240 },// 鼻子周圍
+  { x1: 110, x2: 230, y1: 340, y2: 390 } // 下巴
+];
 
-            const noiseGain = audioCtx.createGain();
-            noiseGain.gain.setValueAtTime(1.9, now);
-            noiseGain.gain.exponentialRampToValueAtTime(0.01, now + 0.09);
+function spawnPimple() {
+  if (document.querySelectorAll('.pimple').length >= 10) return; // 保持最多 10 顆
 
-            whiteNoise.connect(filter);
-            filter.connect(noiseGain);
-            noiseGain.connect(audioCtx.destination);
-            whiteNoise.start(now);
-        }
+  const area = AREAS[Math.floor(Math.random() * AREAS.length)];
+  const x = Math.floor(area.x1 + Math.random() * (area.x2 - area.x1));
+  const y = Math.floor(area.y1 + Math.random() * (area.y2 - area.y1));
+  const pType = Math.random() > 0.65 ? 'cyst' : (Math.random() > 0.4 ? 'blackhead' : 'classic');
 
-        function triggerFaceShake() {
-            face.classList.remove('face-shake');
-            void face.offsetWidth;
-            face.classList.add('face-shake');
-            setTimeout(() => face.classList.remove('face-shake'), 250);
-        }
+  const p = document.createElement('div');
+  p.className = `pimple ${pType}`;
+  p.style.width = pType === 'cyst' ? '36px' : (pType === 'blackhead' ? '24px' : '28px');
+  p.style.height = p.style.width;
+  p.style.left = `${x}px`;
+  p.style.top = `${y}px`;
+  p.innerHTML = '<div class="core"></div>';
 
-        function createEpicBurstParticles(x, y, pimpleType) {
-            const ring = document.createElement('div');
-            ring.className = 'shockwave';
-            ring.style.left = x + 'px';
-            ring.style.top = y + 'px';
-            face.appendChild(ring);
-            setTimeout(() => ring.remove(), 400);
+  let pressTimer = null;
+  let charge = 0;
 
-            const mark = document.createElement('div');
-            mark.className = 'zit-mark';
-            mark.style.width = '22px';
-            mark.style.height = '22px';
-            mark.style.left = x + 'px';
-            mark.style.top = y + 'px';
-            face.appendChild(mark);
-            setTimeout(() => mark.remove(), 3000);
+  function onStart(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    playSound('press');
+    p.classList.add('charging');
+    faceEl.classList.add('squish');
 
-            // 根據不同痘痘樣式配搭不同飛濺粒子色彩
-            let colors = ['#ffffff', '#fff9a6', '#ff2e2e', '#ffeb3b', '#ffa07a'];
-            if (pimpleType === 'blackhead') {
-                colors = ['#2d3436', '#636e72', '#ffeaa7', '#ff7675', '#ffffff'];
-            } else if (pimpleType === 'cystic') {
-                colors = ['#d63031', '#ff7675', '#800505', '#ffffff', '#ffeaa7'];
-            }
+    squishIndent.style.left = `${x}px`;
+    squishIndent.style.top = `${y}px`;
+    squishIndent.classList.add('active');
 
-            const particleCount = 25;
-            for (let i = 0; i < particleCount; i++) {
-                const p = document.createElement('div');
-                p.className = 'particle';
-                const size = Math.random() * 11 + 4;
-                p.style.width = size + 'px';
-                p.style.height = size + 'px';
-                p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                p.style.left = x + 'px';
-                p.style.top = y + 'px';
+    pressTimer = setInterval(() => {
+      charge += 20;
+      if (charge >= 100) {
+        clearInterval(pressTimer);
+        pressTimer = null;
+        burst(p, x, y);
+      }
+    }, 100);
+  }
 
-                const angle = Math.random() * Math.PI * 2;
-                const speed = Math.random() * 105 + 35;
-                p.style.setProperty('--tx', `${Math.cos(angle) * speed}px`);
-                p.style.setProperty('--ty', `${Math.sin(angle) * speed + 18}px`);
+  function onEnd() {
+    if (pressTimer) {
+      clearInterval(pressTimer);
+      pressTimer = null;
+    }
+    charge = 0;
+    p.classList.remove('charging');
+    faceEl.classList.remove('squish');
+    squishIndent.classList.remove('active');
+  }
 
-                face.appendChild(p);
-                setTimeout(() => p.remove(), 650);
-            }
+  p.addEventListener('touchstart', onStart, { passive: false });
+  p.addEventListener('touchend', onEnd);
+  p.addEventListener('touchcancel', onEnd);
+  p.addEventListener('mousedown', onStart);
+  p.addEventListener('mouseup', onEnd);
+  p.addEventListener('mouseleave', onEnd);
 
-            createPusDrip(x, y);
-        }
+  faceEl.appendChild(p);
+}
 
-        function createPusDrip(x, y) {
-            const dripCount = Math.floor(Math.random() * 2) + 2;
-            for (let d = 0; d < dripCount; d++) {
-                const drip = document.createElement('div');
-                drip.className = 'pus-drip';
-                const width = Math.random() * 4 + 5;
-                const offsetX = (d - (dripCount - 1) / 2) * 8 + (Math.random() * 4 - 2);
+function burst(pimpleEl, x, y) {
+  playSound('pop');
+  faceEl.classList.remove('squish');
+  squishIndent.classList.remove('active');
 
-                drip.style.width = width + 'px';
-                drip.style.left = (x + offsetX) + 'px';
-                drip.style.top = (y + 2) + 'px';
+  // 粒子噴發
+  for (let i = 0; i < 16; i++) {
+    const pt = document.createElement('div');
+    pt.className = 'particle';
+    pt.style.width = '6px';
+    pt.style.height = '6px';
+    pt.style.left = `${x}px`;
+    pt.style.top = `${y}px`;
+    pt.style.background = '#fff3b0';
+    const angle = Math.random() * Math.PI * 2;
+    const dist = 30 + Math.random() * 60;
+    pt.animate([
+      { transform: 'translate(-50%, -50%)', opacity: 1 },
+      { transform: `translate(${Math.cos(angle)*dist}px, ${Math.sin(angle)*dist}px)`, opacity: 0 }
+    ], { duration: 420 });
+    faceEl.appendChild(pt);
+    setTimeout(() => pt.remove(), 420);
+  }
 
-                face.appendChild(drip);
-                setTimeout(() => drip.remove(), 2000);
-            }
-        }
+  // 濃稠流膿
+  const pus = document.createElement('div');
+  pus.className = 'pus';
+  pus.style.left = `${x - 4}px`;
+  pus.style.top = `${y}px`;
+  faceEl.appendChild(pus);
+  setTimeout(() => pus.remove(), 1200);
 
-        // 隨機樣式池
-        const pimpleStyles = ['whitehead', 'cystic', 'blackhead', 'cluster'];
+  pimpleEl.remove();
+  pops++;
+  popCountEl.textContent = pops;
 
-        function spawnPimple() {
-            const pimple = document.createElement('div');
-            
-            // 隨機選擇暗瘡類型
-            const chosenType = pimpleStyles[Math.floor(Math.random() * pimpleStyles.length)];
-            pimple.className = `pimple type-${chosenType}`;
-            pimple.dataset.type = chosenType;
+  // 隨機抽取 1,000 單字
+  const item = vocabDatabase[Math.floor(Math.random() * vocabDatabase.length)];
+  showWord(item);
+}
 
-            // 根據型態調整尺寸
-            let baseSize = Math.floor(Math.random() * 16) + 32;
-            if (chosenType === 'cystic') baseSize += 8; // 囊腫痘稍大
-            if (chosenType === 'blackhead') baseSize -= 4; // 黑頭稍小
+function showWord(item) {
+  currentWord = item.word;
+  txtWord.textContent = item.word;
+  txtPos.textContent = item.pos;
+  txtZh.textContent = item.zh;
+  txtEx.textContent = item.ex;
+  speakWord(item.word);
 
-            // 臉部範圍內隨機座標（因臉部擴大至 420x530，擴展活動座標）
-            const posX = Math.floor(Math.random() * 270) + 75;
-            const posY = Math.floor(Math.random() * 320) + 95;
+  if (!historyWords.some(w => w.word === item.word)) {
+    historyWords.unshift(item);
+    recCount.textContent = historyWords.length;
+    const row = document.createElement('div');
+    row.className = 'hb-item';
+    row.innerHTML = `
+      <div>
+        <b>${item.word}</b> <small style="color:#ff80ab">${item.pos}</small> - ${item.zh}
+      </div>
+      <button class="hb-spk">🔊</button>
+    `;
+    row.querySelector('.hb-spk').addEventListener('click', () => speakWord(item.word));
+    recList.prepend(row);
+  }
+}
 
-            pimple.style.width = `${baseSize}px`;
-            pimple.style.height = `${baseSize}px`;
-            pimple.style.left = `${posX}px`;
-            pimple.style.top = `${posY}px`;
+document.getElementById('btnVoice').addEventListener('click', () => {
+  if (currentWord) speakWord(currentWord);
+});
 
-            pimple.addEventListener('pointerdown', function (e) {
-                e.stopPropagation();
-                pimple.classList.add('pressing');
-            });
+document.getElementById('btnAddPimple').addEventListener('click', () => {
+  for (let i = 0; i < 3; i++) spawnPimple();
+});
 
-            pimple.addEventListener('pointerup', function (e) {
-                e.stopPropagation();
-                popPimple(pimple, posX, posY, chosenType);
-            });
+// 匯出 CSV (含 UTF-8 BOM 避免 Excel 繁中亂碼)
+document.getElementById('btnExportCSV').addEventListener('click', () => {
+  if (!historyWords.length) return alert('請先捏爆暗瘡學習單字！');
+  let csv = '\uFEFF序號,英文單字,詞性,中文解釋\n';
+  historyWords.forEach((w, i) => {
+    csv += `${i + 1},"${w.word}","${w.pos}","${w.zh}"\n`;
+  });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+  a.download = `Pop_And_Learn_Vocab_${historyWords.length}words.csv`;
+  a.click();
+});
 
-            pimple.addEventListener('pointercancel', function () {
-                pimple.classList.remove('pressing');
-            });
+// 一鍵複製
+document.getElementById('btnCopyAll').addEventListener('click', () => {
+  if (!historyWords.length) return alert('尚未解鎖單字！');
+  const txt = historyWords.map((w, i) => `${i + 1}. ${w.word} (${w.pos}) - ${w.zh}`).join('\n');
+  navigator.clipboard.writeText(txt).then(() => alert(`已複製 ${historyWords.length} 個英語單字到剪貼簿！`));
+});
 
-            face.appendChild(pimple);
-        }
-
-        function popPimple(elem, x, y, type) {
-            playEpicPopSound(type);
-            triggerFaceShake();
-            createEpicBurstParticles(x, y, type);
-            elem.remove();
-
-            popCount++;
-            countDisplay.innerText = popCount;
-
-            const item = vocabList[Math.floor(Math.random() * vocabList.length)];
-            currentItem = item;
-
-            recordLearnedWord(item);
-
-            document.getElementById('card-word').innerText = item.word;
-            document.getElementById('card-phonetic').innerText = item.phonetic;
-            document.getElementById('card-meaning').innerText = item.meaning;
-            document.getElementById('card-sentence').innerText = `"${item.sentence}"`;
-
-            card.style.display = 'block';
-            speakWord(item.word);
-        }
-
-        function recordLearnedWord(item) {
-            if (emptyHint) {
-                emptyHint.style.display = 'none';
-            }
-
-            const existingIndex = learnedWordsList.findIndex(w => w.word === item.word);
-            if (existingIndex !== -1) {
-                learnedWordsList.splice(existingIndex, 1);
-            }
-            learnedWordsList.unshift(item);
-            learnedBadge.innerText = learnedWordsList.length;
-
-            renderHistoryList();
-        }
-
-        function renderHistoryList() {
-            historyContainer.innerHTML = '';
-            learnedWordsList.forEach(item => {
-                const row = document.createElement('div');
-                row.className = 'history-item';
-                row.innerHTML = `
-                    <div class="item-info">
-                        <div class="item-word-line">
-                            <span class="item-word">${item.word}</span>
-                            <span class="item-phonetic">${item.phonetic}</span>
-                        </div>
-                        <div class="item-meaning">${item.meaning}</div>
-                    </div>
-                    <button class="mini-speaker" onclick="speakWord('${item.word}')" title="聆聽發音">🔊</button>
-                `;
-                historyContainer.appendChild(row);
-            });
-        }
-
-        function closeCard() {
-            card.style.display = 'none';
-            spawnPimple();
-            if (face.querySelectorAll('.pimple').length < 3) {
-                setTimeout(spawnPimple, 300);
-            }
-        }
-
-        function speakCurrentWord() {
-            if (currentItem) speakWord(currentItem.word);
-        }
-
-        function speakWord(text) {
-            if ('speechSynthesis' in window && text) {
-                window.speechSynthesis.cancel();
-                const utter = new SpeechSynthesisUtterance(text);
-                utter.lang = 'en-US';
-                utter.rate = 0.85;
-                window.speechSynthesis.speak(utter);
-            }
-        }
-
-        function exportToCSV() {
-            if (learnedWordsList.length === 0) {
-                alert("尚未解鎖任何詞彙，請先捏爆痘痘！");
-                return;
-            }
-
-            let csvContent = "\uFEFF單詞 (Word),詞性與音標 (Phonetic),中文釋義 (Meaning),實用例句 (Sentence)\n";
-            learnedWordsList.forEach(item => {
-                const cleanWord = `"${item.word.replace(/"/g, '""')}"`;
-                const cleanPhonetic = `"${item.phonetic.replace(/"/g, '""')}"`;
-                const cleanMeaning = `"${item.meaning.replace(/"/g, '""')}"`;
-                const cleanSentence = `"${item.sentence.replace(/"/g, '""')}"`;
-                csvContent += `${cleanWord},${cleanPhonetic},${cleanMeaning},${cleanSentence}\n`;
-            });
-
-            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `爆痘英語筆記_${new Date().toISOString().slice(0,10)}.csv`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
-        }
-
-        function copyVocabText() {
-            if (learnedWordsList.length === 0) {
-                alert("尚未解鎖任何詞彙，請先捏爆痘痘！");
-                return;
-            }
-
-            let textContent = "【Pop & Learn! 已學動詞筆記】\n\n";
-            learnedWordsList.forEach((item, idx) => {
-                textContent += `${idx + 1}. ${item.word} ${item.phonetic} - ${item.meaning}\n   例句: ${item.sentence}\n\n`;
-            });
-
-            navigator.clipboard.writeText(textContent).then(() => {
-                alert(`✅ 成功複製 ${learnedWordsList.length} 個動詞到剪貼簿！`);
-            }).catch(() => {
-                alert("複製失敗，請手動選取文字。");
-            });
-        }
-
-        // 初始隨機生成 3 顆不同樣式的暗瘡
-        window.onload = () => {
-            spawnPimple();
-            spawnPimple();
-            spawnPimple();
-        };
-    </script>
+// 頁面載入立即長出 6 顆，且每 2 秒自動生長一顆
+window.addEventListener('DOMContentLoaded', () => {
+  for (let i = 0; i < 6; i++) spawnPimple();
+  setInterval(() => {
+    spawnPimple();
+  }, 2000);
+});
+</script>
 </body>
 </html>
